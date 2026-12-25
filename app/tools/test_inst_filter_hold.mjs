@@ -112,6 +112,9 @@ const SNAP = `(() => {
 })()`;
 
 function assertHeld(snap, label) {
+  assert.equal(snap.fltfs, true, label + " filter is off");
+  assert.equal(snap.on, true, label + " #bInst is light");
+  assert.equal(snap.pressed, "true", label + " #bInst is not pressed");
   assert.equal(snap.closed, false, label + " directory list is closed");
   assert.equal(snap.name, "Starbucks", label + " name");
   assert.match(snap.geo, /United States|Pennsylvania|Montgomery/, label + " geo row " + JSON.stringify(snap.geo));
@@ -129,7 +132,7 @@ try {
     const t0 = Date.now();
     const t = setInterval(() => {
       const lbl = document.querySelector("#vtitle .udxBarLab");
-      const ready = document.body && document.body.dataset.full === "1" && lbl && lbl.textContent === "Starbucks" && document.body.classList.contains("locv");
+      const ready = document.body && document.body.dataset.full === "1" && lbl && lbl.textContent === "Starbucks" && document.body.classList.contains("fltfs") && document.body.classList.contains("locv");
       if (ready) { clearInterval(t); res(1); }
       else if (Date.now() - t0 > 25000) {
         clearInterval(t);
@@ -155,7 +158,7 @@ try {
     const t0 = Date.now();
     const t = setInterval(() => {
       const lbl = document.querySelector("#vtitle .udxBarLab");
-      const back = !document.getElementById("panel").classList.contains("closed") && lbl && lbl.textContent === "Starbucks" && !document.getElementById("instLbl").classList.contains("typing");
+      const back = !document.getElementById("panel").classList.contains("closed") && document.body.classList.contains("fltfs") && lbl && lbl.textContent === "Starbucks" && !document.getElementById("instLbl").classList.contains("typing");
       if (back) { clearInterval(t); res(1); }
       else if (Date.now() - t0 > 10000) {
         clearInterval(t);
@@ -170,8 +173,8 @@ try {
   await evaluate(`new Promise((res, rej) => {
     const t0 = Date.now();
     const t = setInterval(() => {
-      if (document.body.classList.contains("fltfs")) { clearInterval(t); res(1); }
-      else if (Date.now() - t0 > 4000) { clearInterval(t); rej(new Error("filter did not open")); }
+      if (!document.body.classList.contains("fltfs")) { clearInterval(t); res(1); }
+      else if (Date.now() - t0 > 4000) { clearInterval(t); rej(new Error("filter did not close")); }
     }, 30);
   })`);
   await evaluate(`document.getElementById("bInst").click()`);
@@ -179,9 +182,9 @@ try {
     const t0 = Date.now();
     const t = setInterval(() => {
       const lbl = document.querySelector("#vtitle .udxBarLab");
-      const on = !document.body.classList.contains("fltfs") && lbl && lbl.textContent === "Starbucks" && !document.getElementById("instLbl").classList.contains("typing");
+      const on = document.body.classList.contains("fltfs") && lbl && lbl.textContent === "Starbucks" && !document.getElementById("instLbl").classList.contains("typing");
       if (on) { clearInterval(t); res(1); }
-      else if (Date.now() - t0 > 4000) { clearInterval(t); rej(new Error("filter close name=" + (lbl && lbl.textContent) + " typing=" + document.getElementById("instLbl").classList.contains("typing"))); }
+      else if (Date.now() - t0 > 4000) { clearInterval(t); rej(new Error("filter reopen name=" + (lbl && lbl.textContent) + " typing=" + document.getElementById("instLbl").classList.contains("typing"))); }
     }, 30);
   })`);
   const reopened = await evaluate(SNAP);
@@ -200,7 +203,7 @@ try {
         const lbl = document.querySelector("#vtitle .udxBarLab");
         const sub = (document.getElementById("subN") || {}).textContent || "";
         const rows = document.querySelectorAll("#locList .lrow").length;
-        const ready = document.body && document.body.dataset.full === "1" && lbl && lbl.textContent === "Starbucks" && document.body.classList.contains("locv") && rows > 0 && /^48\\b/.test(sub.trim());
+        const ready = document.body && document.body.dataset.full === "1" && lbl && lbl.textContent === "Starbucks" && document.body.classList.contains("fltfs") && document.body.classList.contains("locv") && rows > 0 && /^48\\b/.test(sub.trim());
         if (ready) { clearInterval(t); res(1); }
         else if (Date.now() - t0 > 40000) {
           clearInterval(t);
