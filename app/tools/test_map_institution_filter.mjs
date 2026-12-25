@@ -11,7 +11,7 @@ import { openPage, startServer } from "./udx_page.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 assert.match(app, /function udxMapRows\(\)/);
 assert.match(app, /let n=udxMapRows\(\)/);
 assert.match(app, /let o=udxMapRows\(\)/);
@@ -113,7 +113,7 @@ try {
   const stateClear = await waitPaint("institution cleared", "n === 0 && painted === 0");
   assert.equal(Math.max(stateClear.n, stateClear.painted), 0, "clearing the institution left locations on the map");
 
-  console.log(`dex349 map filter: national parent ${base} -> one ${Math.max(one.n, one.painted)} -> typed ${Math.max(typed.n, typed.painted)} -> text cleared ${Math.max(untyped.n, untyped.painted)}; PA none 0 -> parent ${Math.max(stateParent.n, stateParent.painted)} -> cleared ${Math.max(stateClear.n, stateClear.painted)}`);
+  console.log(`dex350 map filter: national parent ${base} -> one ${Math.max(one.n, one.painted)} -> typed ${Math.max(typed.n, typed.painted)} -> text cleared ${Math.max(untyped.n, untyped.painted)}; PA none 0 -> parent ${Math.max(stateParent.n, stateParent.painted)} -> cleared ${Math.max(stateClear.n, stateClear.painted)}`);
 } finally {
   await page.close();
   await server.close();

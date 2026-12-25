@@ -1,4 +1,4 @@
-// dex349: standalone Directory boundary controls sit where the v4 Vote tab
+// dex350: standalone Directory boundary controls sit where the v4 Vote tab
 // puts them. Closed Boundaries and the open six-type row use mobile
 // (334, 692) and desktop (1384, 748), 8px from the right, on standalone.
 // Full-height ?embed=1 opened directly moves Boundaries down with the
@@ -17,8 +17,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(css, /\/\* dex345: standalone Directory boundary controls sit where the v4 Vote tab/);
 assert.match(css, /html:not\(\.udx-embed\) body\.d096\.d096 #rail2,\nhtml:not\(\.udx-embed\) body\.d096\.d096 #rail2:has\(#lyrRow:not\(\[hidden\]\)\) \{\n  right: calc\(8px \+ var\(--sar, 0px\)\) !important;\n  bottom: calc\(var\(--sab\) \+ 104px\) !important;/);
 assert.match(css, /html\.udx-embed body\.d096\.d096 #rail2,\nhtml\.udx-embed body\.d096\.d096 #rail2:has\(#lyrRow:not\(\[hidden\]\)\) \{\n  right: calc\(8px \+ var\(--sar, 0px\)\) !important;\n  bottom: calc\(var\(--sab\) \+ 104px\) !important;/);
@@ -202,7 +202,7 @@ try {
       }
     }
   }
-  console.log("dex349 standalone boundary vote placement ok");
+  console.log("dex350 standalone boundary vote placement ok");
 } finally {
   await browser.close();
   await server.close();

@@ -1,4 +1,4 @@
-// dex349: full-height ?embed=1 opened directly seats the bottom Geo bar
+// dex350: full-height ?embed=1 opened directly seats the bottom Geo bar
 // on the page floor. The 52px map band under that bar is gone on mobile
 // and desktop. Boundaries, the open boundary row, and the globe move
 // down with the bar and keep the same spacing above it. Standalone
@@ -17,8 +17,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(css, /\/\* dex348: full-height \?embed=1 opened directly seats the bottom Geo bar/);
 assert.match(css, /html\.udx-embed:not\(\.udx-embed-slot\) body\.d096 #barBottom,\nhtml\.udx-embed:not\(\.udx-embed-slot\) body\.d096\.listv\.sheeton:not\(\.locopen\):not\(\.fltfs\):not\(\.srchfs\):not\(\.geofs\) #barBottom \{\n  bottom: var\(--sab\) !important;/);
 assert.match(css, /html\.udx-embed:not\(\.udx-embed-slot\) body\.d096\.d096 #rail2,\nhtml\.udx-embed:not\(\.udx-embed-slot\) body\.d096\.d096 #rail2:has\(#lyrRow:not\(\[hidden\]\)\) \{\n  bottom: calc\(var\(--sab\) \+ 52px\) !important;/);
@@ -174,7 +174,7 @@ try {
       }
     }
   }
-  console.log("dex349 full-height embed Geo bar floor ok");
+  console.log("dex350 full-height embed Geo bar floor ok");
 } finally {
   await browser.close();
   await server.close();

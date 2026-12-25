@@ -1,4 +1,4 @@
-// dex349: Directory second-row geo field matches the v4 Vote tab.
+// dex350: Directory second-row geo field matches the v4 Vote tab.
 // Vote's United States flag is 30x22 at (12, 70). The label "United States"
 // starts at x=52. The 7px strip between the top row and the second row is
 // white. Standalone, full-height ?embed=1, and the Directory slot all use
@@ -17,9 +17,9 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
-assert.match(css, /\/\* dex349: Directory second-row geo field matches the v4 Vote tab\./);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
+assert.match(css, /\/\* dex350: Directory second-row geo field matches the v4 Vote tab\./);
 assert.match(app, /function udxRowGeoFlag\(/);
 assert.match(css, /html body\.d096:not\(\.srchfs\) #barSearch::after \{/);
 
@@ -161,7 +161,7 @@ try {
       }
     }
   }
-  console.log("dex349 second-row geo field vote align ok");
+  console.log("dex350 second-row geo field vote align ok");
 } finally {
   await browser.close();
   await server.close();

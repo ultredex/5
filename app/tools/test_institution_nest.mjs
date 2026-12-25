@@ -1,4 +1,4 @@
-// dex349: the institution field lists institutions nested in the category.
+// dex350: the institution field lists institutions nested in the category.
 // A parent with children adds one subsidiary step and lists only those
 // children. The category menu opens from the category row. The institution
 // button still opens and closes that sheet.
@@ -12,7 +12,7 @@ import { startServer } from "./udx_page.mjs";
 const CHROME = process.env.CHROME || "/opt/google/chrome/chrome";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 assert.equal(app.includes('q!=="catMenu"&&at("catMenu")'), false, "opening the institution sheet still opens the category menu");
 
 const parAt = app.indexOf("var UdxPar=") + "var UdxPar=".length;
@@ -261,7 +261,7 @@ try {
     } else {
       assert.equal(alone.sub.hidden, true, width + " a leaf institution grew a subsidiary row " + leaf);
     }
-    console.log(`dex349 institution nest ${width}: ${focused.n} institutions, ${subs.n} subsidiaries of ${parentId}, leaf ${leaf}`);
+    console.log(`dex350 institution nest ${width}: ${focused.n} institutions, ${subs.n} subsidiaries of ${parentId}, leaf ${leaf}`);
   }
 } finally {
   try { browser.close(); } catch {}

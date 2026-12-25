@@ -1,4 +1,4 @@
-// dex349: institution filter button and fullscreen menu.
+// dex350: institution filter button and fullscreen menu.
 // #bInst stays (334, 57, 48, 48) at 390x844 and (1384, 57, 48, 48) at 1440x900.
 // Fullscreen row 1 is one level. Text starts at x=54. No Brand, no clear x,
 // no logo on the search row or on location rows.
@@ -28,7 +28,7 @@ function shotDir() {
 }
 const shots = shotDir();
 
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 assert.equal(app.includes("fltfs.orgsel #bInst"), false, "orgsel still moves #bInst");
 assert.match(app, /ix&&\(ix\.hidden=!0\)/);
 assert.equal(app.includes('?"Brand"'), false, "a subtitle still says Brand");
@@ -569,7 +569,7 @@ try {
     await clickAllFrom("map", width, height);
   }
 
-  console.log("dex349 institution filter menu: #bInst locked, one-level headers, x=54, screenshots in " + shots);
+  console.log("dex350 institution filter menu: #bInst locked, one-level headers, x=54, screenshots in " + shots);
 } finally {
   try { browser.close(); } catch {}
   chrome.kill("SIGKILL");

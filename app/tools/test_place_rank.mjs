@@ -62,7 +62,7 @@ try {
       }));
       assert.equal(brand.title, "Ultredex");
       assert.match(brand.tip, /^Ultredex\b/);
-      assert.equal(brand.build, "dex349");
+      assert.equal(brand.build, "dex350");
       const found = {};
       for (const [q, id] of Object.entries(CITIES)) {
         found[q] = await query(page, q, `(() => { const el = document.querySelector("#geofsList .mi, #geoMenu .mi"); return !!(el && el.dataset.k === ${JSON.stringify(id)}); })()`);

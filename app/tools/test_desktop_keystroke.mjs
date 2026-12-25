@@ -14,8 +14,8 @@ const app = readFileSync(join(pub, "app.js"), "utf8");
 const html = readFileSync(join(pub, "index.html"), "utf8");
 const BANNED = ["/candidates.json", "/p/41.", "/p/8c.", "/p/c6.", "/p/c8.", "/p/f9."];
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(html, /<title>Ultredex<\/title>/);
 assert.match(app, /if\(!ua\(\)\|\|!i\.dex&&!i\.topic\)i\.q\.trim\(\)\.length<2\|\|uvCands\(\),!gt&&!ns&&Je\(\)/);
 assert.match(app, /function il\(\)\{if\(!\$\?\.shards\|\|navigator\.connection\?\.saveData\|\|i\.view!=="people"&&i\.q\.trim\(\)&&\(ua\(\)\|\|i\.q\.trim\(\)\.length<2\)\)return/);

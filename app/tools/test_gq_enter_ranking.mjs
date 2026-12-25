@@ -1,4 +1,4 @@
-// dex349: #gq + Enter opens the prominent place and keeps count, geo bar, and map in sync.
+// dex350: #gq + Enter opens the prominent place and keeps count, geo bar, and map in sync.
 // Paris stays France even when gx or municipality files arrive late. US, United States, and usa stay on the United States.
 import assert from "node:assert/strict";
 import { chromium } from "../node_modules/playwright/index.mjs";
@@ -173,7 +173,7 @@ try {
       await parisRace(browser, server.port, 390, 844, true, delay);
     }
   }
-  console.log("dex349 #gq Enter ranking: paris race, US aliases, springfield, miami, washington, ZIPs, texas, france; desktop and mobile");
+  console.log("dex350 #gq Enter ranking: paris race, US aliases, springfield, miami, washington, ZIPs, texas, france; desktop and mobile");
 } finally {
   await browser.close();
   await server.close();

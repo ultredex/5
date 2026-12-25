@@ -22,8 +22,8 @@ const PEOPLE = [
 ];
 const LIMIT = 60;
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(app, /t\.isTrusted\?udxArmKey\(\)/);
 assert.match(app, /function udxFireKey\(\)\{if\(!udxKeyHold\)return/);
 assert.match(app, /function qu\(\)\{let t=document\.getElementById\("listExtra"\)/);

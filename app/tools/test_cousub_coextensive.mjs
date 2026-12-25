@@ -11,8 +11,8 @@ import vm from "node:vm";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 
 // The 111 county-equivalents whose TIGER 2024 county subdivision is a single
 // polygon coextensive with the county (Alaska census subareas included).

@@ -1,4 +1,4 @@
-// dex349: State House follows v4. On the United States view, v4 draws
+// dex350: State House follows v4. On the United States view, v4 draws
 // state legislative lower-chamber district lines. Ultredex keeps its
 // per-state us-sldl-2024 files, and those files load for every state in
 // view even below zoom 7 with 10 or more states on screen. School
@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 
 const app = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 const start = app.indexOf("var bndCap=");
 const end = app.indexOf("function ad(", start);
 assert.ok(start > 0 && end > start, "viewport boundary loader missing");
@@ -152,4 +152,4 @@ sandbox.C.cur = "statehouse";
 await sandbox.rd();
 assert.deepEqual(calls, ["geo/us-sldl-2024/42.json.gz"], "one selected state still loads that state's state house file");
 
-console.log("dex349 State House: US view loads every state house file; school districts and US House still load; state senate keeps the low-zoom state outline");
+console.log("dex350 State House: US view loads every state house file; school districts and US House still load; state senate keeps the low-zoom state outline");

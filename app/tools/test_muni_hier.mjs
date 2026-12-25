@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 
 const app = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 assert.match(app, /postal:"Postal",towns:"Municipal",schools:"School district",statehouse:"State House",senate:"State Senate",ushouse:"US House"/);
 assert.equal(app.includes('postal:"Postal code"'), false);
 

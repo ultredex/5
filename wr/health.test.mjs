@@ -14,12 +14,12 @@ const pub = join(dirname(fileURLToPath(import.meta.url)), "../app/public");
 test("build id and dataset come from the shipped files", () => {
   const html = readFileSync(join(pub, "index.html"), "utf8");
   const src = scriptPath(html);
-  assert.equal(src, "/app.dex349.5dfccf03a511ca38aebf18c70a547260.js");
+  assert.equal(src, "/app.dex350.b3db0662509a9b97894c6dc1a434907e.js");
   const js = readFileSync(join(pub, src.slice(1)), "utf8");
   const current = readFileSync(join(pub, "current.json"), "utf8");
-  assert.equal(buildId(js), "dex349");
+  assert.equal(buildId(js), "dex350");
   assert.equal(datasetVersion(current), "udx046");
-  assert.deepEqual(healthBody(js, current), { ok: true, static: true, build: "dex349", dv: "udx046", db: null });
+  assert.deepEqual(healthBody(js, current), { ok: true, static: true, build: "dex350", dv: "udx046", db: null });
 });
 
 test("a missing marker is not replaced with a constant", () => {

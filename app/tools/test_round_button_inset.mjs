@@ -1,4 +1,4 @@
-// dex349: standalone Directory round map buttons sit 8px from the right
+// dex350: standalone Directory round map buttons sit 8px from the right
 // edge, matching the v4 Vote tab, on mobile and desktop. ?embed=1 already
 // uses that inset on the top-row buttons and stays unchanged. Top bars stay
 // 49 / 50 with a 7px gap. The standalone bottom place bar stays 50px.
@@ -14,8 +14,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(css, /html:not\(\.udx-embed\) \{\n  --udx-inset: calc\(8px \+ var\(--sar, 0px\)\);/);
 assert.match(css, /html:not\(\.udx-embed\) body\.d096 \{\n  --fabRight: calc\(8px \+ var\(--sar\)\);/);
 assert.equal(css.includes("html.udx-embed {\n  --udx-inset: calc(8px + var(--sar, 0px));"), false, "embed --udx-inset stays unchanged");
@@ -142,7 +142,7 @@ try {
       }
     }
   }
-  console.log("dex349 round button right inset ok");
+  console.log("dex350 round button right inset ok");
 } finally {
   await browser.close();
   await server.close();

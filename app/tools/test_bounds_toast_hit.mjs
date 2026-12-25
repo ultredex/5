@@ -13,10 +13,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const pub = join(here, "../public");
 const app = readFileSync(join(pub, "app.js"), "utf8");
 const html = readFileSync(join(pub, "index.html"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 assert.equal(app.includes("__boundsAc"), false, "shipped app.js must not expose the test hook");
 assert.match(app, /z-index:1004/);
-const src = html.match(/src="(\/app\.dex349\.[0-9a-f]{32}\.js)"/);
+const src = html.match(/src="(\/app\.dex350\.[0-9a-f]{32}\.js)"/);
 assert.ok(src, "dex279 script src");
 const hooked = app.replace(
   "boundsAnchor(o)}var boundsLy",

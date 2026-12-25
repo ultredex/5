@@ -11,7 +11,7 @@ import { startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const pub = join(here, "../public");
 const app = readFileSync(join(pub, "app.js"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 
 const BRANDS = [
   ["wikidata:Q113152195", "/img/logos/quality-inn-logo.b1dc573c.svg", "Quality Inn"],

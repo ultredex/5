@@ -15,7 +15,7 @@ import assert from "node:assert/strict";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 const start = app.indexOf("function Ku(");
 const end = app.indexOf("function udxLocNm(");
 const src = app.slice(start, end);

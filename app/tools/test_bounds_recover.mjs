@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 
 const app = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 const start = app.indexOf("var Le=new Map");
 const end = app.indexOf("var lc=4096", start);
 assert.ok(start > 0 && end > start, "boundary loader missing");
