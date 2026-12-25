@@ -21,8 +21,8 @@ const html = readFileSync(join(pub, "index.html"), "utf8");
 const pinch = app.slice(app.indexOf("function udxPinch"), app.indexOf("function wc()"));
 
 assert.ok(pinch.startsWith("function udxPinch"), "udxPinch missing");
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(html, /<title>Ultredex<\/title>/);
 assert.match(html, /id="build" title="Ultredex"/);
 assert.match(html, /name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/);
@@ -35,10 +35,10 @@ assert.match(pinch, /gopt=\{passive:!1,capture:!0\}/);
 assert.match(pinch, /scrollWheelZoom&&map\.scrollWheelZoom\.disable\(\)/);
 assert.equal(pinch.includes("touchZoom.disable"), false);
 assert.equal(app.includes("touchZoom:!1"), false);
-const src = html.match(/src="(\/app\.dex349\.[0-9a-f]{32}\.js)"/);
+const src = html.match(/src="(\/app\.dex350\.[0-9a-f]{32}\.js)"/);
 assert.ok(src, "hashed script missing");
 assert.equal(lstatSync(join(pub, src[1].slice(1))).isSymbolicLink(), false);
-assert.equal(readFileSync(join(pub, src[1].slice(1)), "utf8").includes('Qo="dex349"'), true);
+assert.equal(readFileSync(join(pub, src[1].slice(1)), "utf8").includes('Qo="dex350"'), true);
 
 const PROBE = `(() => {
   const map = window.__map;
@@ -195,8 +195,8 @@ function sameBars(a, b) {
 
 function check(engine, r) {
   assert.equal(r.title, "Ultredex", engine + " page title");
-  assert.equal(r.build, "dex349", engine + " build label");
-  assert.match(r.tip, /^Ultredex · app dex349 · snapshot /);
+  assert.equal(r.build, "dex350", engine + " build label");
+  assert.match(r.tip, /^Ultredex · app dex350 · snapshot /);
   assert.equal(r.touchZoom, true, engine + " touchZoom disabled");
   assert.equal(r.wheelZoom, false, engine + " scrollWheelZoom still zooms every wheel");
   assert.equal(r.snap0, r.snap1, engine + " zoomSnap not restored");

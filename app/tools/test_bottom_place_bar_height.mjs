@@ -1,4 +1,4 @@
-// dex349: Directory bottom place bar matches the v4 Vote tab.
+// dex350: Directory bottom place bar matches the v4 Vote tab.
 // #barBottom h=50 on mobile and desktop. Standalone keeps the bar 52px
 // above the viewport floor, directly above the bottom nav. Full-height
 // ?embed=1 opened directly seats the bar on the page floor. Top bars
@@ -15,8 +15,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(css, /\/\* dex343: Directory bottom place bar and globe match the v4 Vote tab\./);
 assert.match(css, /html body\.d096 #barBottom,\nhtml body\.d096\.listv\.sheeton:not\(\.locopen\):not\(\.fltfs\):not\(\.srchfs\):not\(\.geofs\) #barBottom \{\n  height: 50px !important;\n  min-height: 50px !important;\n  bottom: calc\(var\(--sab\) \+ 52px\) !important;/);
 assert.match(css, /body\.d096\{--bar: 64px;--gap: 12px;/);
@@ -112,7 +112,7 @@ try {
       }
     }
   }
-  console.log("dex349 bottom place bar height ok");
+  console.log("dex350 bottom place bar height ok");
 } finally {
   await browser.close();
   await server.close();

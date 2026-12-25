@@ -9,7 +9,7 @@ import { openPage, startServer } from "./udx_page.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const localHtml = readFileSync(join(here, "../public/index.html"), "utf8");
-const localScript = localHtml.match(/src="(\/app\.dex349\.[^"]+)"/)[1];
+const localScript = localHtml.match(/src="(\/app\.dex350\.[^"]+)"/)[1];
 const origin = process.env.UDX_ORIGIN || "https://ultredex.ultredex.workers.dev";
 const live = await fetch(origin + "/");
 assert.equal(live.status, 200);

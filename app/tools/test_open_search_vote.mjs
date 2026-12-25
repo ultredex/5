@@ -1,4 +1,4 @@
-// dex349: Directory open search field matches the v4 Vote tab.
+// dex350: Directory open search field matches the v4 Vote tab.
 // Vote's bordered field is (12, 10) 310x44 on mobile 390x844 and
 // (12, 10) 1360x44 on desktop 1440x900. Standalone, full-height
 // ?embed=1, and the Directory slot all use that box on mobile and
@@ -17,8 +17,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(css, /\/\* dex348: Directory open search field matches the v4 Vote tab\./);
 assert.match(css, /html body\.d096\.srchfs #barSearch > #qWrap \{\n  position: absolute !important;\n  left: calc\(12px \+ var\(--sal\)\) !important;\n  top: 10px !important;/);
 
@@ -153,7 +153,7 @@ try {
       }
     }
   }
-  console.log("dex349 open search vote align ok");
+  console.log("dex350 open search vote align ok");
 } finally {
   await browser.close();
   await server.close();

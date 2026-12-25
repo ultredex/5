@@ -1,4 +1,4 @@
-// dex349: Directory bottom place bar and globe match the v4 Vote tab.
+// dex350: Directory bottom place bar and globe match the v4 Vote tab.
 // Vote's visible place bar is 50px tall, top y=742 mobile / 798 desktop.
 // Globe is 48x48 at y=743 / 799, 8px from the right. Standalone keeps
 // that slot above the bottom nav. Full-height ?embed=1 opened directly
@@ -16,8 +16,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(css, /\/\* dex343: Directory bottom place bar and globe match the v4 Vote tab\./);
 assert.match(css, /html body\.d096 #barBottom,\nhtml body\.d096\.listv\.sheeton:not\(\.locopen\):not\(\.fltfs\):not\(\.srchfs\):not\(\.geofs\) #barBottom \{\n  height: 50px !important;\n  min-height: 50px !important;\n  bottom: calc\(var\(--sab\) \+ 52px\) !important;/);
 assert.match(css, /html\.udx-embed body\.d096 #barBottom,\nhtml\.udx-embed body\.d096\.listv\.sheeton:not\(\.locopen\):not\(\.fltfs\):not\(\.srchfs\):not\(\.geofs\) #barBottom \{\n  padding-right: calc\(8px \+ var\(--sar, 0px\)\) !important;/);
@@ -122,7 +122,7 @@ try {
       }
     }
   }
-  console.log("dex349 place bar vote align ok");
+  console.log("dex350 place bar vote align ok");
 } finally {
   await browser.close();
   await server.close();

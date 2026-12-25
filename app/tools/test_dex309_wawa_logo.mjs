@@ -1,4 +1,4 @@
-// dex349: Wawa uses the committed local logo in search rows, #th1, #th2,
+// dex350: Wawa uses the committed local logo in search rows, #th1, #th2,
 // and the profile header. The logo is served locally.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -11,7 +11,7 @@ const WAWA = "/img/logos/wawa-logo.6f7bd93d.svg";
 const ID = "wikidata:Q5936320";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 assert.match(app, /"wikidata:Q5936320":"\/img\/logos\/wawa-logo\.6f7bd93d\.svg"/);
 assert.equal(readFileSync(join(here, "../public/img/logos/wawa-logo.6f7bd93d.svg")).length, 8119);
 
@@ -89,7 +89,7 @@ try {
   assert.equal(slots.th2, WAWA);
   assert.equal(slots.profile, WAWA);
   assert.deepEqual(external, [], "external Wawa requests: " + external.join(" "));
-  console.log("dex349 Wawa logo: search row, #th1, #th2, and profile header use the local svg");
+  console.log("dex350 Wawa logo: search row, #th1, #th2, and profile header use the local svg");
 } finally {
   await browser.close();
   await server.close();

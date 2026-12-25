@@ -1,4 +1,4 @@
-// dex349: ?embed=1 inside Ultrevote's Directory slot matches the Vote tab.
+// dex350: ?embed=1 inside Ultrevote's Directory slot matches the Vote tab.
 // The slot frame is calc(100vh - 48px): mobile 796, desktop 852. Boundaries
 // closed and open sit at mobile y=692 and desktop y=748. Place bar top is
 // mobile 742 and desktop 798, height 50. Globe is mobile y=743 and desktop
@@ -18,8 +18,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(html, /udx-embed-slot/);
 assert.match(css, /\/\* dex345: \?embed=1 inside Ultrevote's Directory slot matches the Vote tab\./);
 assert.match(css, /html\.udx-embed\.udx-embed-slot body\.d096 #barBottom,\nhtml\.udx-embed\.udx-embed-slot body\.d096\.listv\.sheeton:not\(\.locopen\):not\(\.fltfs\):not\(\.srchfs\):not\(\.geofs\) #barBottom \{\n  bottom: calc\(var\(--sab\) \+ 4px\) !important;/);
@@ -175,7 +175,7 @@ try {
       }
     }
   }
-  console.log("dex349 embed Directory slot vote align ok");
+  console.log("dex350 embed Directory slot vote align ok");
 } finally {
   await browser.close();
   await server.close();

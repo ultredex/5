@@ -1,4 +1,4 @@
-// dex349: the active location-layer button hides plotted dots and cluster bubbles.
+// dex350: the active location-layer button hides plotted dots and cluster bubbles.
 // There is no #bHideDots button. Pennsylvania, desktop and phone, Chromium and
 // WebKit. Hiding sets visibility to none on every point, cluster, and
 // cluster-count layer, including a layer added after the toggle and dots drawn
@@ -16,7 +16,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const pub = join(here, "../public");
 const app = readFileSync(join(pub, "app.js"), "utf8");
 const id = app.match(/Qo="(dex\d+)"/)[1];
-assert.equal(id, "dex349");
+assert.equal(id, "dex350");
 assert.equal(app.includes("bHideDots"), false, "the hide-dots button is gone");
 assert.equal(app.includes("Hide plotted dots"), false);
 assert.match(app, /if\(!udxDotsOff\)\{udxDotsOff=!0;mark\(\);syncPane\(\)/);

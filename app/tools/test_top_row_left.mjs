@@ -1,4 +1,4 @@
-// dex349: Directory top-row left side matches the v4 Vote tab.
+// dex350: Directory top-row left side matches the v4 Vote tab.
 // Grid icon in the 30px slot, closed label "All" at 16px / 600 /
 // rgb(28, 25, 23) / x=52, on standalone and ?embed=1, mobile and desktop.
 // Clicking the label still opens #q. Typing searches the directory.
@@ -15,8 +15,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(app, /n\.innerHTML="All"/);
 assert.match(app, /udx-grid/);
 assert.match(app, /f\("vtitle"\)\.addEventListener\("click",\(\)=>Ot\(!0\)\)/);
@@ -136,7 +136,7 @@ try {
       }
     }
   }
-  console.log("dex349 top row left side ok");
+  console.log("dex350 top row left side ok");
 } finally {
   await browser.close();
   await server.close();

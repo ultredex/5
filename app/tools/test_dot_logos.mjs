@@ -11,7 +11,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const pts = readFileSync(join(here, "../public/listpts.js"), "utf8");
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 assert.match(pts, /udxLogoZ=8/);
 assert.match(pts, /setBrand\(t,i\)/);
 assert.match(pts, /this\._fill\|\|"#111"/);

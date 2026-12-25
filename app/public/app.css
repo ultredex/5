@@ -1729,7 +1729,7 @@ html.udx-embed:not(.udx-embed-slot) body.d096.d096 #rail2:has(#lyrRow:not([hidde
   bottom: calc(var(--sab) + 52px) !important;
 }
 
-/* dex349: Directory second-row geo field matches the v4 Vote tab.
+/* dex350: Directory second-row geo field matches the v4 Vote tab.
    Vote's United States flag is 30x22 at (12, 70). The label "United States"
    starts at x=52, 16px, weight 600, rgb(17, 17, 17). The 7px strip between
    the top row and the second row is white, so the two rows meet. Standalone,
@@ -1861,4 +1861,118 @@ html body.d096.srchfs #barSearch > #bSearch {
 }
 html.udx-embed body.d096.srchfs #barSearch > #qWrap {
   top: calc(10px + var(--sat)) !important;
+}
+
+/* dex350: constituent filter sits one slot above Boundaries in #rail2.
+   Same 48px circle, 12px gap, --fabRight inset, and left-opening FM1 row
+   as #bLyr / #lyrRow. The two left-opening rows never stay open together. */
+html body.d096.d096 #rail2,
+html body.d096.d096 #rail2:has(#lyrRow:not([hidden])),
+html body.d096.d096 #rail2:has(#cfRow:not([hidden])) {
+  height: auto !important;
+  min-height: 48px !important;
+  max-height: none !important;
+  gap: 3px !important;
+  overflow: visible !important;
+}
+html body.d096.d096 #rail2 #cfWrap,
+html body.d096.d096 #rail2 #bCf,
+html body.d096.d096 #rail2 #bCf.on,
+html body.d096.d096 #rail2 #bCf:not(.on),
+html body.d096.d096 #cfRow.xrow .lbtn,
+html body.d096.d096 #cfRow.xrow .lbtn.on,
+html body.d096.d096 #cfRow.xrow .lbtn:not(.on) {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  flex: 0 0 48px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  aspect-ratio: 1 / 1 !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  transform: none !important;
+}
+html body.d096.d096 #rail2 #cfWrap {
+  position: relative;
+}
+html body.d096 #bCf:not(.on) {
+  background: rgba(255,255,255,.94);
+  border-color: #111;
+}
+html body.d096 #bCf:not(.on) svg,
+html body.d096 #cfRow.xrow .lbtn:not(.on) svg {
+  stroke: #111 !important;
+  fill: none !important;
+}
+html body.d096 #bCf.on {
+  background: #000 !important;
+  border-color: #fff;
+}
+html body.d096 #bCf.on svg {
+  stroke: #fff !important;
+  fill: none;
+}
+html body.d096 #rail2 #cfRow.xrow {
+  position: absolute !important;
+  top: 0 !important;
+  right: calc(100% + 8px) !important;
+  gap: 8px !important;
+  margin-top: 0 !important;
+}
+html body.d096 #cfRow.xrow .lbtn svg {
+  width: 55% !important;
+  height: 55% !important;
+  max-width: 55% !important;
+  max-height: 55% !important;
+}
+#rail2:has(#cfRow:not([hidden])) { z-index: 1012 !important; }
+html body:has(#cfRow:not([hidden])) .udxCredits { visibility: hidden; }
+html body.cfopen .udxCredits { visibility: hidden; }
+@media (max-width: 700px) {
+  html body.d096.d096 #cfRow.xrow .lbtn,
+  html body.d096.d096 #cfRow.xrow .lbtn.on,
+  html body.d096.d096 #cfRow.xrow .lbtn:not(.on) {
+    --fit: min(48px, max(28px, calc((100vw - 48px - 8 * 8px - 8px - var(--sal, 0px) - var(--sar, 0px)) / 8)));
+    width: var(--fit) !important;
+    height: var(--fit) !important;
+    min-width: var(--fit) !important;
+    max-width: var(--fit) !important;
+    min-height: var(--fit) !important;
+    max-height: var(--fit) !important;
+    flex: 0 0 var(--fit) !important;
+    aspect-ratio: 1 / 1 !important;
+    margin-top: calc((48px - var(--fit)) / 2) !important;
+  }
+}
+
+/* dex350: keep the top-right search and 3-line filter circles fully round,
+   with the rings clear of the row edges. Cover the map sliver under the
+   standalone bottom geo bar so the white bar meets the bottom nav. */
+html body.d096 #barSearch,
+html body.d096 #barGeo {
+  overflow: visible !important;
+}
+html body.d096 #bSearch,
+html body.d096 #bInst {
+  overflow: visible !important;
+  border-radius: 50% !important;
+  aspect-ratio: 1 / 1 !important;
+}
+html body.d096 #barBottom {
+  background: #fff !important;
+}
+html:not(.udx-embed) body.d096 #barBottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: calc(4px + var(--sab));
+  background: #fff;
+  pointer-events: none;
 }

@@ -1,4 +1,4 @@
-// dex349: malformed #s= and restoreState fields fall back to the default
+// dex350: malformed #s= and restoreState fields fall back to the default
 // state types. A non-string q must not throw i.q.trim, on cold load or
 // on a warm restoreState, including a warm restore sent before any bad q.
 import { readFileSync } from "node:fs";
@@ -11,8 +11,8 @@ import { startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(app, /function udxCleanState\(/);
 assert.match(app, /function udxStateVal\(/);
 

@@ -12,7 +12,7 @@ import { openPage, startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const pub = join(here, "../public");
 const app = readFileSync(join(pub, "app.js"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 
 const flags = new Set(readdirSync(join(pub, "img/stateflags")).filter((n) => n.endsWith(".png")));
 const states = [

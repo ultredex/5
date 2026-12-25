@@ -11,7 +11,7 @@ import { startServer } from "./udx_page.mjs";
 const CHROME = process.env.CHROME || "/opt/google/chrome/chrome";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 
 const server = await startServer();
 const dir = `/tmp/udx-inst-picker-${Date.now()}`;

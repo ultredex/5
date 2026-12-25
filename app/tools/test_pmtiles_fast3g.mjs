@@ -1,4 +1,4 @@
-// dex349: the states PMTiles sidecar is seeded in the preload, so home boot
+// dex350: the states PMTiles sidecar is seeded in the preload, so home boot
 // does not fetch states_2024.*.pmtiles.r.json. Chunk reads that span more than
 // one 64 KiB part run together and rebuild the same bytes as the archive.
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
@@ -15,8 +15,8 @@ const { chromium } = require("playwright");
 const app = readFileSync(join(pub, "app.js"), "utf8");
 const html = readFileSync(join(pub, "index.html"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(html, /\(window\.__udxSide=window\.__udxSide\|\|\{\}\)\[u\]=\{size:2000783,chunk:65536\}/);
 assert.match(app, /window\.__udxSide&&window\.__udxSide\[t\]/);
 assert.match(app, /Promise\.all\(Array\.from\(\{length:d-c\+1\}/);
@@ -135,7 +135,7 @@ try {
     assert.equal(part.length, Math.min(65536, archive.length - at), name + " length");
     assert.ok(part.equals(archive.subarray(at, at + part.length)), name + " differs from the archive");
   }
-  console.log(`dex349 pmtiles: 0 states r.json, home ink ${homeInk}, zoom ink ${zoomInk}, chunks ${chunks.join(",")}, 000003/000004 overlapped`);
+  console.log(`dex350 pmtiles: 0 states r.json, home ink ${homeInk}, zoom ink ${zoomInk}, chunks ${chunks.join(",")}, 000003/000004 overlapped`);
   await page.close();
 } finally {
   await browser.close();

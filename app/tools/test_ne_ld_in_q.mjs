@@ -1,4 +1,4 @@
-// dex349: #q finds Nebraska legislative districts by the same LD aliases #gq
+// dex350: #q finds Nebraska legislative districts by the same LD aliases #gq
 // already resolves. Visible district labels stay NE State Senate District N
 // in the directory and NE SD-N in geo search.
 import assert from "node:assert/strict";
@@ -13,8 +13,8 @@ const { chromium } = require("playwright");
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(app, /function udxNeLdAlias\(/);
 assert.equal(app.includes('g=t==="sldu"?"SD":"HD"'), true);
 
@@ -112,7 +112,7 @@ try {
   }
 
   assert.deepEqual(errors, [], "page errors " + JSON.stringify(errors));
-  console.log("dex349 NE LD in #q: " + qCases.map(([q, id]) => q + "→" + id).join(" | "));
+  console.log("dex350 NE LD in #q: " + qCases.map(([q, id]) => q + "→" + id).join(" | "));
 } finally {
   await browser.close();
   await server.close();

@@ -1,4 +1,4 @@
-// dex349: Directory #dq stays visible after blur when it still has text,
+// dex350: Directory #dq stays visible after blur when it still has text,
 // and a visible round-trip re-syncs typing from #dq.value.trim().
 // Standalone and ?embed=1. Empty or whitespace clears drop typing and
 // restore the #instSum placeholder. Embed restoreState writes #dq from
@@ -14,8 +14,8 @@ import { startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(app, /function udxDqTypingSync\(/);
 
 const SNAP = `(() => {

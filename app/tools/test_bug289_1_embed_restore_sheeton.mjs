@@ -1,4 +1,4 @@
-// dex349: embed restore of an open profile adds body.sheeton and shows #panel.
+// dex350: embed restore of an open profile adds body.sheeton and shows #panel.
 // Restoring the list keeps the sheet consistent, and closing the panel drops sheeton.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -10,8 +10,8 @@ import { startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(app, /document\.body\.classList\.toggle\("sheeton", !loc\)/);
 
 function encodeState(diff) {

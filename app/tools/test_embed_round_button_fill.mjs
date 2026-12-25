@@ -1,4 +1,4 @@
-// dex349: ?embed=1 Directory unselected round map buttons use the v4 Vote
+// dex350: ?embed=1 Directory unselected round map buttons use the v4 Vote
 // tab see-through white liquid glass fill. Selected / on buttons stay
 // solid black. Standalone fills stay the dex334 glass. Right inset, icons,
 // boundary placement, bar heights, and the bottom place bar stay.
@@ -14,8 +14,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(css, /html\.udx-embed \{\n  --wlg-body: radial-gradient\(circle farthest-side at 50% 42%, rgba\(255,255,255,\.48\)/);
 assert.match(css, /html\.udx-embed body\.d096 #bSearch:not\(\.on\),/);
 assert.match(css, /html\.udx-embed body\.d096 #bInst:not\(\.on\),/);
@@ -165,7 +165,7 @@ try {
       }
     }
   }
-  console.log("dex349 embed round button fill ok");
+  console.log("dex350 embed round button fill ok");
 } finally {
   await browser.close();
   await server.close();

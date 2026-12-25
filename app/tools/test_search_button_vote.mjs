@@ -1,4 +1,4 @@
-// dex349: Directory top-row search button matches the v4 Vote tab.
+// dex350: Directory top-row search button matches the v4 Vote tab.
 // Vote's visible search button sits at y=4, 48x48, 8px from the right,
 // with a 22px icon. Standalone and ?embed=1 both use that slot on mobile
 // and desktop. Second row stays. Place bar and globe now use the Vote slot.
@@ -14,8 +14,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(css, /\/\* dex342: Directory top-row search button matches the v4 Vote tab\./);
 assert.match(css, /html body\.d096 #barSearch > #bSearch \{\n  position: relative !important;\n  top: 4px !important;\n  margin-top: 0 !important;\n  align-self: flex-start !important;/);
 assert.match(css, /html body\.d096 #barSearch > #bSearch svg \{\n  width: 22px !important;\n  height: 22px !important;\n  max-width: 22px !important;\n  max-height: 22px !important;/);
@@ -110,7 +110,7 @@ try {
       }
     }
   }
-  console.log("dex349 search button vote align ok");
+  console.log("dex350 search button vote align ok");
 } finally {
   await browser.close();
   await server.close();

@@ -1,4 +1,4 @@
-// dex349: v4 Unisearch hands a Directory pick to the embedded app.
+// dex350: v4 Unisearch hands a Directory pick to the embedded app.
 // Initial #dex/ paths and postMessage open / unisearch-query.
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";

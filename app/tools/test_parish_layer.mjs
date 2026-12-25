@@ -23,7 +23,7 @@ const packBuf = readFileSync(packPath);
 const pack = JSON.parse(packBuf.toString("utf8"));
 
 // --- wiring in the shipped bundle
-assert.match(app, /Qo="dex349"/);
+assert.match(app, /Qo="dex350"/);
 assert.match(app, /async function Du\(\)\{udxParSync\(\);/, "list render syncs the parish layer");
 assert.match(app, /ut=udxParTopics\(n\),/, "Church topic is added to the Dex filter list");
 assert.match(app, /udxParCount\(e\);let n=_c\(\),s=ut\.filter/, "Dex menu counts parishes");

@@ -1,4 +1,4 @@
-// dex349: Congress portraits never request unitedstates.github.io.
+// dex350: Congress portraits never request unitedstates.github.io.
 // A delayed cand-photos.json covers the in-flight race on a fresh search.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -10,8 +10,8 @@ import { startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(app, /unitedstates\.github\.io\/images\/congress\//);
 
 const QUERIES = [
@@ -147,7 +147,7 @@ try {
   assert.deepEqual(github, [], "unitedstates.github.io requests: " + github.join(" "));
   assert.deepEqual(broken.concat(profileBroken), [], "broken images: " + broken.concat(profileBroken).join(" "));
   assert.deepEqual(errors, [], "page errors: " + errors.join(" | "));
-  console.log(`dex349 congress portraits: ${QUERIES.length} searches, ${QUERIES.length} profiles, ${photos.length} pinned photos, 0 github.io`);
+  console.log(`dex350 congress portraits: ${QUERIES.length} searches, ${QUERIES.length} profiles, ${photos.length} pinned photos, 0 github.io`);
 } finally {
   await browser.close();
   await server.close();

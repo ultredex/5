@@ -1,4 +1,4 @@
-// dex349: the bottom location bar uses dd() bbox lookup. Toronto must not
+// dex350: the bottom location bar uses dd() bbox lookup. Toronto must not
 // resolve to New York, NYC City Hall must resolve to New York County, and
 // Attu must resolve across the antimeridian to Alaska. Xr() stays unchanged
 // so postal picking keeps the previous bbox behavior.
@@ -13,8 +13,8 @@ import { startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex349"/);
-assert.match(html, /<!-- dex349 -->/);
+assert.match(app, /Qo="dex350"/);
+assert.match(html, /<!-- dex350 -->/);
 assert.match(app, /function udxXrW\(/);
 assert.match(app, /function dd\(t,e,n\)\{let s=udxXrW\(e,n,T\.values\(\)\)/);
 assert.equal(app.includes("function Xr(t,e,n){let s=null,o=1/0;"), true, "Xr stays the postal bbox picker");
