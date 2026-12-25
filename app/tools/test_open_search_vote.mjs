@@ -1,4 +1,4 @@
-// dex350: Directory open search field matches the v4 Vote tab.
+// dex362: Directory open search field matches the v4 Vote tab.
 // Vote's bordered field is (12, 10) 310x44 on mobile 390x844 and
 // (12, 10) 1360x44 on desktop 1440x900. Standalone, full-height
 // ?embed=1, and the Directory slot all use that box on mobile and
@@ -17,8 +17,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(css, /\/\* dex348: Directory open search field matches the v4 Vote tab\./);
 assert.match(css, /html body\.d096\.srchfs #barSearch > #qWrap \{\n  position: absolute !important;\n  left: calc\(12px \+ var\(--sal\)\) !important;\n  top: 10px !important;/);
 
@@ -76,9 +76,9 @@ async function waitReady(frame) {
 function assertClosed(snap, view, mode, label) {
   const wantX = view.w === 390 ? 334 : 1384;
   const fullEmbed = mode === "embed";
-  const wantBarY = fullEmbed ? view.h - 50 : (view.h === 844 ? 742 : 798);
+  const wantBarY = fullEmbed ? view.h - 50 : (view.h === 844 ? 746 : 802);
   assert.equal(snap.search.x, wantX, label + " closed search x " + JSON.stringify(snap.search));
-  assert.equal(snap.search.y, 4, label + " closed search y " + JSON.stringify(snap.search));
+  assert.equal(snap.search.y, 0, label + " closed search y " + JSON.stringify(snap.search));
   assert.equal(snap.search.w, 48, label + " closed search w " + JSON.stringify(snap.search));
   assert.equal(snap.search.h, 48, label + " closed search h " + JSON.stringify(snap.search));
   assert.equal(snap.inst.y, 57, label + " Institution row y stayed " + JSON.stringify(snap.inst));
@@ -101,7 +101,7 @@ function assertOpen(snap, view, label) {
   assert.equal(snap.wrap.w, wantW, label + " open wrap w " + JSON.stringify(snap.wrap));
   assert.equal(snap.wrap.h, 44, label + " open wrap h " + JSON.stringify(snap.wrap));
   assert.equal(snap.search.x, wantX, label + " open search button x stayed " + JSON.stringify(snap.search));
-  assert.equal(snap.search.y, 4, label + " open search button y stayed " + JSON.stringify(snap.search));
+  assert.equal(snap.search.y, 0, label + " open search button y stayed " + JSON.stringify(snap.search));
   assert.equal(snap.time, false, label + " Time button stays off Dex");
   assert.equal(snap.margin, false, label + " Winning margin stays off Dex");
   assert.equal(snap.pct, false, label + " % button stays off Dex");
@@ -153,7 +153,7 @@ try {
       }
     }
   }
-  console.log("dex350 open search vote align ok");
+  console.log("dex362 open search vote align ok");
 } finally {
   await browser.close();
   await server.close();

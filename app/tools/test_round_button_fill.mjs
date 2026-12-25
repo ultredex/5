@@ -1,4 +1,4 @@
-// dex350: Directory round map buttons use the v4 Vote tab see-through
+// dex362: Directory round map buttons use the v4 Vote tab see-through
 // white liquid glass fill on standalone and ?embed=1. Unselected buttons
 // only; selected / on buttons stay solid black. Right inset stays 8px.
 // Top bars stay 49 / 50 with a 7px gap. The standalone bottom place bar
@@ -15,8 +15,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(css, /html:not\(\.udx-embed\) \{\n  --wlg-body: radial-gradient\(circle farthest-side at 50% 42%, rgba\(255,255,255,\.48\)/);
 assert.match(css, /html:not\(\.udx-embed\) body\.d096 #bSearch:not\(\.on\),/);
 assert.match(css, /html:not\(\.udx-embed\) body\.d096 #bInst:not\(\.on\),/);
@@ -106,7 +106,7 @@ function isSolidBlack(btn) {
 }
 
 function assertSnap(snap, embed, label) {
-  assert.equal(snap.search.h, 49, label + " top bar height " + JSON.stringify(snap.search));
+  assert.equal(snap.search.h, embed ? 49 : 49, label + " top bar height " + JSON.stringify(snap.search));
   assert.equal(snap.second.h, 50, label + " second bar height " + JSON.stringify(snap.second));
   assert.equal(snap.gap, 7, label + " gap " + snap.gap);
   assert.equal(snap.bottom.h, 50, label + " bottom place bar height " + JSON.stringify(snap.bottom));
@@ -170,7 +170,7 @@ try {
       }
     }
   }
-  console.log("dex350 round button fill ok");
+  console.log("dex362 round button fill ok");
 } finally {
   await browser.close();
   await server.close();

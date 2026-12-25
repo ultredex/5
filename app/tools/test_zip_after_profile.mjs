@@ -160,7 +160,7 @@ try {
 
   const desk = await run(1280, 800);
   const phone = await run(390, 844);
-  console.log(`dex350 zip after profile: desktop 10001 ${desk.ny}, 19103 ${desk.pa}; mobile 10001 ${phone.ny}, 19103 ${phone.pa}`);
+  console.log(`dex362 zip after profile: desktop 10001 ${desk.ny}, 19103 ${desk.pa}; mobile 10001 ${phone.ny}, 19103 ${phone.pa}`);
 } finally {
   await browser.close();
   await server.close();

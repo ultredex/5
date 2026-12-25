@@ -88,7 +88,7 @@ export async function buildBoot() {
   const cssMin = minifyCss(readFileSync(join(pub, "app.css"), "utf8"));
   const wadmMin = await minifyJs(readFileSync(join(pub, "wadm.js"), "utf8"), []);
   const appName = `app.${id}.${md5(Buffer.from(appMin))}.js`;
-  const cssName = `app.dex256.${blake3css(Buffer.from(cssMin))}.css`;
+  const cssName = `app.dex361.${blake3css(Buffer.from(cssMin))}.css`;
   const wadmName = `wadm.dex279.${md5(Buffer.from(wadmMin))}.js`;
   return {
     id,
@@ -100,7 +100,7 @@ export async function buildBoot() {
 
 function retarget(html, boot) {
   html = html.replace(/app\.dex\d+\.[0-9a-f]{32}\.js/g, boot.app.name);
-  html = html.replace(/app\.dex256\.[0-9a-f]{32}\.css/g, boot.css.name);
+  html = html.replace(/app\.dex(?:256|361)\.[0-9a-f]{32}\.css/g, boot.css.name);
   html = html.replace(/wadm\.dex279\.[0-9a-f]{32}\.js/g, boot.wadm.name);
   return html;
 }
@@ -113,7 +113,7 @@ export async function writeBoot(outDir, { rewriteIndex = true } = {}) {
   writeFileSync(join(outDir, boot.wadm.name), boot.wadm.body);
   for (const name of readdirSync(outDir)) {
     if (/^app\.dex\d+\.[0-9a-f]{32}\.js$/.test(name) && name !== boot.app.name) unlinkSync(join(outDir, name));
-    if (/^app\.dex256\.[0-9a-f]{32}\.css$/.test(name) && name !== boot.css.name) unlinkSync(join(outDir, name));
+    if (/^app\.dex(?:256|361)\.[0-9a-f]{32}\.css$/.test(name) && name !== boot.css.name) unlinkSync(join(outDir, name));
     if (/^wadm\.dex279\.[0-9a-f]{32}\.js$/.test(name) && name !== boot.wadm.name) unlinkSync(join(outDir, name));
   }
   const indexPath = join(outDir, "index.html");

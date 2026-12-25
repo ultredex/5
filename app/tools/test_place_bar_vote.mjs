@@ -1,4 +1,4 @@
-// dex350: Directory bottom place bar and globe match the v4 Vote tab.
+// dex362: Directory bottom place bar and globe match the v4 Vote tab.
 // Vote's visible place bar is 50px tall, top y=742 mobile / 798 desktop.
 // Globe is 48x48 at y=743 / 799, 8px from the right. Standalone keeps
 // that slot above the bottom nav. Full-height ?embed=1 opened directly
@@ -16,8 +16,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(css, /\/\* dex343: Directory bottom place bar and globe match the v4 Vote tab\./);
 assert.match(css, /html body\.d096 #barBottom,\nhtml body\.d096\.listv\.sheeton:not\(\.locopen\):not\(\.fltfs\):not\(\.srchfs\):not\(\.geofs\) #barBottom \{\n  height: 50px !important;\n  min-height: 50px !important;\n  bottom: calc\(var\(--sab\) \+ 52px\) !important;/);
 assert.match(css, /html\.udx-embed body\.d096 #barBottom,\nhtml\.udx-embed body\.d096\.listv\.sheeton:not\(\.locopen\):not\(\.fltfs\):not\(\.srchfs\):not\(\.geofs\) #barBottom \{\n  padding-right: calc\(8px \+ var\(--sar, 0px\)\) !important;/);
@@ -65,7 +65,7 @@ async function waitReady(page) {
 }
 
 function assertSnap(snap, view, embed, label) {
-  const floor = embed ? 0 : 52;
+  const floor = embed ? 0 : 48;
   const wantBarY = view.h - floor - 50;
   const wantGlobeX = view.w === 390 ? 334 : 1384;
   const wantGlobeY = wantBarY + 1;
@@ -78,9 +78,9 @@ function assertSnap(snap, view, embed, label) {
   assert.equal(snap.globe.w, 48, label + " globe w " + JSON.stringify(snap.globe));
   assert.equal(snap.globe.h, 48, label + " globe h " + JSON.stringify(snap.globe));
   assert.equal(snap.globe.inset, 8, label + " globe inset " + JSON.stringify(snap.globe));
-  assert.equal(snap.search.y, 4, label + " search y stayed " + JSON.stringify(snap.search));
+  assert.equal(snap.search.y, 0, label + " search y stayed " + JSON.stringify(snap.search));
   assert.equal(snap.search.inset, 8, label + " search inset stayed " + JSON.stringify(snap.search));
-  assert.equal(snap.inst.y, 57, label + " second-row button y stayed " + JSON.stringify(snap.inst));
+  assert.equal(snap.inst.y, embed ? 57 : 57, label + " second-row button y stayed " + JSON.stringify(snap.inst));
   if (embed) {
     assert.equal(snap.nav, null, label + " embed has no bottom nav");
     assert.equal(snap.lyr.inset, 8, label + " embed boundary inset " + JSON.stringify(snap.lyr));
@@ -122,7 +122,7 @@ try {
       }
     }
   }
-  console.log("dex350 place bar vote align ok");
+  console.log("dex362 place bar vote align ok");
 } finally {
   await browser.close();
   await server.close();

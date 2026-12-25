@@ -1,4 +1,4 @@
-// dex350: first keystroke in #q stays under 60 ms.
+// dex362: first keystroke in #q stays under 60 ms.
 // Latency is keydown -> requestAnimationFrame -> requestAnimationFrame.
 // Desktop 1280x800 and mobile 390x844, real key events, port 8863.
 import { createServer } from "node:http";
@@ -19,8 +19,8 @@ const CHARS = ["s", "m", "c", "h", "w", "t", "a", "b", "n", "p", "k", "d"];
 const LIMIT = 60;
 
 await ensureLocalBoot();
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(app, /let udxSeen=new Set\(J\.map\(b=>b\.i\)\);e\.here=e\.here\.filter\(a=>!udxSeen\.has\(a\.i\)\)/);
 assert.equal(app.includes("e.here=e.here.filter(a=>!J.some(b=>b.i===a.i))"), false);
 assert.match(app, /function udxToks\(t\)\{let g=Hn\(t\),m=te\.get\(g\)/);
@@ -153,7 +153,7 @@ try {
     for (const row of rows) assert.ok(row.ms < LIMIT, `${label} ${row.ch} first keystroke ${row.ms} ms`);
   }
   const fmt = (rows) => rows.map((r) => `${r.ch}:${r.ms}`).join(" ");
-  console.log(`dex350 first keystroke: desktop ${fmt(desktop)}; mobile ${fmt(mobile)}; 7-Eleven Inc. logo ok`);
+  console.log(`dex362 first keystroke: desktop ${fmt(desktop)}; mobile ${fmt(mobile)}; 7-Eleven Inc. logo ok`);
 } finally {
   await browser.close();
   await new Promise((r) => server.close(r));

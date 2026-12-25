@@ -11,8 +11,8 @@ import { openPage, startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.equal(app.includes("in total"), false, "the location count line is gone");
 
 const popup = app.slice(app.indexOf("function udxDotName("), app.indexOf("var k=null;async function Ad"));

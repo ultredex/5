@@ -35,7 +35,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const pub = join(here, "../public");
 const fixtures = join(here, "test-fixtures");
 const app = readFileSync(join(pub, "app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 assert.equal(createHash("sha256").update(readFileSync(join(pub, "uv-usstates.js"))).digest("hex"), SRC_STATES);
 
 function sha(text) {

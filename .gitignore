@@ -57,7 +57,6 @@ app/public/valid-to.json
 
 # Minified boot bundles. app/tools/minify_boot.mjs writes them into the deploy
 # stage, and --local writes gitignored copies here for tests. Not committed.
-app/public/app.dex349.*.js
-app/public/app.dex350.*.js
-app/public/app.dex256.*.css
+app/public/app.dex362.*.js
+app/public/app.dex361.*.css
 app/public/wadm.dex279.*.js

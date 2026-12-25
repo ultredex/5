@@ -14,7 +14,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const id = app.match(/Qo="(dex\d+)"/)[1];
-assert.equal(id, "dex350");
+assert.equal(id, "dex362");
 assert.match(html, /maximum-scale=1/);
 assert.match(html, /user-scalable=no/);
 assert.match(app, /document\.addEventListener\("gesturestart",gStart,\{passive:!1,capture:!0\}\)|document\.addEventListener\("gesturestart",gStart,gopt\)/);

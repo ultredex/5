@@ -12,8 +12,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(html, /id="bCf"/);
 assert.match(html, /id="cfRow"/);
 assert.match(app, /cf:""/);
@@ -149,8 +149,7 @@ async function runView(label, path, w, h) {
   if (path.includes("embed=1")) {
     assert.ok(Math.abs(align.barBottom - h) <= 1, label + " embed bar not flush to floor " + align.barBottom);
   } else {
-    assert.ok(align.afterH + 0.5 >= (align.navTop - align.barBottom), label + " geo bar filler " + JSON.stringify(align));
-    assert.match(align.afterBg, /rgb\(255,\s*255,\s*255\)/, label + " geo bar filler color " + align.afterBg);
+    assert.ok(Math.abs(align.barBottom - align.navTop) <= 1, label + " geo bar not flush on nav " + JSON.stringify(align));
   }
   assert.ok(closed.cf.bottom <= closed.lyr.y + 0.5, label + " constituent button is not above Boundaries");
   assert.equal(closed.railDisplay === "none", false, label + " rail2 hidden in map view");

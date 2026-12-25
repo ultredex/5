@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 
 const app = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 assert.match(app, /boundsGap=\[800,2500,6e3\]/);
 assert.match(app, /function boundsNoteHide\(\)/);
 assert.match(app, /setTimeout\(boundsNoteHide,6e3\)/);

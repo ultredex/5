@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 
 const app = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 assert.equal(app.includes("function udxSldYear("), true, "year reader missing");
 assert.equal(app.includes("function udxSldPlan("), true, "year plan picker missing");
 assert.equal(app.includes("function udxLegKey("), true, "legislative cache key missing");

@@ -8,7 +8,7 @@ import vm from "node:vm";
 import { injectHooks } from "./udx_page.mjs";
 
 const app = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 assert.equal(app.includes('if(k==="dots"){b.disabled'), false, "Dots is not a disabled stub");
 assert.equal(app.includes('aria-disabled","true"'), false);
 assert.match(app, /function udxDotsFrame\(/);

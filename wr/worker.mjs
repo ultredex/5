@@ -213,6 +213,85 @@ async function servePmtiles(request, env, url) {
   return new Response(streamChunks(env, url.origin, pathname, meta.chunk, start, end), { status: 206, headers });
 }
 
+// Gemini assist for unisearch. The Worker calls Google only when
+// GEMINI_API_KEY is already bound. This file does not invent a key, and a
+// missing key answers HTTP 200 {ok:false, gemini:false, missing:"GEMINI_API_KEY"} so the page can parse the query from the snapshot.
+async function unisearchAssist(request, env) {
+  const headers = {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "access-control-allow-origin": "*",
+  };
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        ...headers,
+        "access-control-allow-methods": "POST, OPTIONS",
+        "access-control-allow-headers": "content-type",
+      },
+    });
+  }
+  if (request.method !== "POST") {
+    return new Response(JSON.stringify({ ok: false, error: "method" }), { status: 405, headers: { ...headers, allow: "POST, OPTIONS" } });
+  }
+  const key = env && typeof env.GEMINI_API_KEY === "string" ? env.GEMINI_API_KEY.trim() : "";
+  if (!key) {
+    return new Response(JSON.stringify({
+      ok: false,
+      gemini: false,
+      missing: "GEMINI_API_KEY",
+      detail: "No Gemini API key is configured. Unisearch parses institution, area, address, and nearest from the Dex snapshot.",
+    }), { status: 200, headers });
+  }
+  let body;
+  try { body = await request.json(); } catch {
+    return new Response(JSON.stringify({ ok: false, error: "bad_json" }), { status: 400, headers });
+  }
+  const q = String(body && body.q || "").trim().slice(0, 200);
+  if (!q) return new Response(JSON.stringify({ ok: false, error: "empty" }), { status: 400, headers });
+  const geo = body && body.geo && typeof body.geo === "object" ? body.geo : {};
+  const prompt = [
+    "Interpret this Ultredex directory search. Reply with JSON only, no markdown.",
+    'Schema: {"institution":string,"area":string,"address":string,"mode":"nearest"|"within"|"plain"}',
+    "institution is the brand or organization. area is a place name or empty.",
+    "address is a street address or empty. mode is nearest, within, or plain.",
+    "plain means an ordinary name search with no place question.",
+    "Query: " + q,
+    "Current geo: " + JSON.stringify({ gs: geo.gs || "", gc: geo.gc || "", gd: geo.gd || "", place: geo.place || "" }),
+  ].join("\n");
+  try {
+    const gem = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash:generateContent?key=" + encodeURIComponent(key), {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0, responseMimeType: "application/json" },
+      }),
+    });
+    const payload = await gem.json();
+    const text = payload && payload.candidates && payload.candidates[0] && payload.candidates[0].content && payload.candidates[0].content.parts && payload.candidates[0].content.parts[0] && payload.candidates[0].content.parts[0].text;
+    let intent = null;
+    try { intent = JSON.parse(String(text || "")); } catch { intent = null; }
+    if (!gem.ok || !intent || typeof intent !== "object") {
+      return new Response(JSON.stringify({ ok: false, gemini: true, error: "gemini_failed" }), { status: 502, headers });
+    }
+    const mode = intent.mode === "nearest" || intent.mode === "within" || intent.mode === "plain" ? intent.mode : "plain";
+    return new Response(JSON.stringify({
+      ok: true,
+      gemini: true,
+      intent: {
+        institution: String(intent.institution || "").slice(0, 80),
+        area: String(intent.area || "").slice(0, 80),
+        address: String(intent.address || "").slice(0, 120),
+        mode,
+      },
+    }), { status: 200, headers });
+  } catch {
+    return new Response(JSON.stringify({ ok: false, gemini: true, error: "gemini_unreachable" }), { status: 502, headers });
+  }
+}
+
 async function spa(request, env, url) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD", "cache-control": "no-store" } });
@@ -229,6 +308,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === "/api/unisearch-assist") return unisearchAssist(request, env);
     if (path === "/api/health") {
       if (request.method !== "GET" && request.method !== "HEAD") {
         return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD", "cache-control": "no-store" } });

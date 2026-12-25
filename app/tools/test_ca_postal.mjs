@@ -1,4 +1,4 @@
-// dex350: a Canadian FSA or full postal code filters the list to that province.
+// dex362: a Canadian FSA or full postal code filters the list to that province.
 // m5v and k1a 0a6 are Ontario, from the geo picker and from the top search
 // bar #q, including while New York is selected. A US ZIP still filters to its state.
 import { spawn } from "node:child_process";
@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { startServer } from "./udx_page.mjs";
 
 const appSrc = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/app.js"), "utf8");
-assert.match(appSrc, /Qo="dex350"/);
+assert.match(appSrc, /Qo="dex362"/);
 assert.match(appSrc, /function udxQPostal\(q\)/);
 assert.match(appSrc, /ho=\(\)=>\{udxGeoRefresh\(\);i\.q\.trim\(\)&&la\(i\.q\)&&\(yt="",Dt\(\)\)\}/);
 
@@ -256,7 +256,7 @@ try {
   const qNyM5v = await topPostal("ny", ny, "m5v", "M5V");
   const qNyK1a = await topPostal("ny", ny, "k1a 0a6", "K1A");
 
-  console.log(`dex350 postal filter: m5v ${m5vMenu.text} -> Ontario; k1a 0a6 ${k1aMenu.text} -> Ontario; 19103 ${zipMenu.text} -> Pennsylvania (${shotM5v}, ${shotK1a}, ${shotZip}); #q fresh ${qFreshM5v} / ${qFreshK1a}; #q NY ${qNyM5v} / ${qNyK1a}`);
+  console.log(`dex362 postal filter: m5v ${m5vMenu.text} -> Ontario; k1a 0a6 ${k1aMenu.text} -> Ontario; 19103 ${zipMenu.text} -> Pennsylvania (${shotM5v}, ${shotK1a}, ${shotZip}); #q fresh ${qFreshM5v} / ${qFreshK1a}; #q NY ${qNyM5v} / ${qNyK1a}`);
 } finally {
   try { browser.close(); } catch {}
   chrome.kill("SIGKILL");

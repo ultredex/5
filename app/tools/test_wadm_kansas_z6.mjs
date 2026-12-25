@@ -17,8 +17,8 @@ const wadm = readFileSync(join(pub, "wadm.js"), "utf8");
 const app = readFileSync(join(pub, "app.js"), "utf8");
 const html = readFileSync(join(pub, "index.html"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(wadm, /if \(!best && US_CA\.some\(\(b\) => inBox\(b, c\.lng, c\.lat\)\)\) return "";/);
 assert.match(wadm, /function needIndex\(\) \{\n\s*if \(selectedCc\(\)\) return true;\n\s*const c = map\.getCenter\(\);\n\s*return !US_CA\.some\(\(b\) => inBox\(b, c\.lng, c\.lat\)\);/);
 

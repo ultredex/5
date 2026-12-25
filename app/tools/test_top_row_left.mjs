@@ -1,4 +1,4 @@
-// dex350: Directory top-row left side matches the v4 Vote tab.
+// dex362: Directory top-row left side matches the v4 Vote tab.
 // Grid icon in the 30px slot, closed label "All" at 16px / 600 /
 // rgb(28, 25, 23) / x=52, on standalone and ?embed=1, mobile and desktop.
 // Clicking the label still opens #q. Typing searches the directory.
@@ -15,8 +15,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(app, /n\.innerHTML="All"/);
 assert.match(app, /udx-grid/);
 assert.match(app, /f\("vtitle"\)\.addEventListener\("click",\(\)=>Ot\(!0\)\)/);
@@ -84,7 +84,7 @@ function assertLeft(snap, embed, label) {
   assert.equal(snap.slot.h, 30, label + " slot h " + JSON.stringify(snap.slot));
   assert.equal(snap.icon.w, 24, label + " icon w " + JSON.stringify(snap.icon));
   assert.equal(snap.icon.h, 24, label + " icon h " + JSON.stringify(snap.icon));
-  assert.equal(snap.searchH, 49, label + " top bar height " + snap.searchH);
+  assert.equal(snap.searchH, embed ? 49 : 49, label + " top bar height " + snap.searchH);
   assert.equal(snap.inst, "United States", label + " second row geo label " + snap.inst);
   assert.ok(Math.abs(snap.instX - 52) <= 1.5, label + " second row x " + snap.instX);
 }
@@ -136,7 +136,7 @@ try {
       }
     }
   }
-  console.log("dex350 top row left side ok");
+  console.log("dex362 top row left side ok");
 } finally {
   await browser.close();
   await server.close();

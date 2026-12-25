@@ -1,4 +1,4 @@
-// dex350: standalone Directory top rows match ?embed=1 and the v4 Vote tab.
+// dex362: standalone Directory top rows match ?embed=1 and the v4 Vote tab.
 // Search bar h=49, second row y=56 h=50, gap 7, on mobile and desktop.
 // ?embed=1 already had those heights and stays unchanged. Standalone bottom
 // place bar is 50px on standalone and ?embed=1.
@@ -14,8 +14,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(css, /html:not\(\.udx-embed\) body\.d096 #barSearch \{\n  height: 49px !important;/);
 assert.match(css, /html:not\(\.udx-embed\) body\.d096 #barGeo,\nhtml:not\(\.udx-embed\) body\.d096 #barCat \{\n  height: 50px !important;/);
 assert.match(css, /top: calc\(var\(--sat\) \+ 56px\) !important;/);
@@ -69,10 +69,11 @@ async function waitReady(page, label) {
 }
 
 function assertBars(snap, label) {
-  assert.equal(snap.search.h, 49, label + " top bar height " + JSON.stringify(snap.search));
+  const embed = snap.embed;
+  assert.equal(snap.search.h, embed ? 49 : 49, label + " top bar height " + JSON.stringify(snap.search));
   assert.equal(snap.search.y, 0, label + " top bar y " + JSON.stringify(snap.search));
   assert.equal(snap.second.h, 50, label + " second bar height " + JSON.stringify(snap.second));
-  assert.equal(snap.second.y, 56, label + " second bar y " + JSON.stringify(snap.second));
+  assert.equal(snap.second.y, embed ? 56 : 56, label + " second bar y " + JSON.stringify(snap.second));
   assert.equal(snap.second.bottom, 106, label + " second bar end " + JSON.stringify(snap.second));
   assert.equal(snap.gap, 7, label + " gap " + snap.gap);
   assert.equal(snap.bottom && snap.bottom.h, 50, label + " bottom bar height " + JSON.stringify(snap.bottom));
@@ -108,7 +109,7 @@ try {
       }
     }
   }
-  console.log("dex350 standalone bar heights ok");
+  console.log("dex362 standalone bar heights ok");
 } finally {
   await browser.close();
   await server.close();

@@ -1,4 +1,4 @@
-// dex350: a 1-character All search does not fetch candidates.json, the
+// dex362: a 1-character All search does not fetch candidates.json, the
 // candidate photo pins, or p/* profile shards. A 2-character query does.
 // Desktop and mobile.
 import { spawn } from "node:child_process";
@@ -22,8 +22,8 @@ const PEOPLE = [
   ["fetterman", "Fetterman"],
 ];
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(app, /if\(!ua\(\)\|\|!i\.dex&&!i\.topic\)i\.q\.trim\(\)\.length<2\|\|uvCands\(\),!gt&&!ns&&Je\(\)/);
 assert.match(app, /function il\(\)\{if\(!\$\?\.shards\|\|navigator\.connection\?\.saveData\|\|i\.view!=="people"&&i\.q\.trim\(\)&&\(ua\(\)\|\|i\.q\.trim\(\)\.length<2\)\)return/);
 assert.match(app, /A\("\/candidates\.json"\),A\("\/cand-photos\.json"\)/);
@@ -157,4 +157,4 @@ async function run(width, height) {
 const desktop = await run(1280, 800);
 const mobile = await run(390, 844);
 const fmt = (row) => row.n + " req / " + row.bytes + " B";
-console.log("dex350 1-char deferral: desktop s " + fmt(desktop.short.s) + ", c " + fmt(desktop.short.c) + ", wa " + fmt(desktop.wa) + "; mobile s " + fmt(mobile.short.s) + ", c " + fmt(mobile.short.c) + ", wa " + fmt(mobile.wa) + "; Walker Stapleton, Walt Maddox, bernie sanders, pelosi, biden, sununu, fetterman");
+console.log("dex362 1-char deferral: desktop s " + fmt(desktop.short.s) + ", c " + fmt(desktop.short.c) + ", wa " + fmt(desktop.wa) + "; mobile s " + fmt(mobile.short.s) + ", c " + fmt(mobile.short.c) + ", wa " + fmt(mobile.wa) + "; Walker Stapleton, Walt Maddox, bernie sanders, pelosi, biden, sununu, fetterman");

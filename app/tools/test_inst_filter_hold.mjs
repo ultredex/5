@@ -1,4 +1,4 @@
-// dex350: a selected institution stays filtered on after a shared #s= link
+// dex362: a selected institution stays filtered on after a shared #s= link
 // and after Map -> Directory. The name on that row is the value label
 // beside the logo, not placeholder text. Holding that filter must not
 // freeze #panel: Montgomery County PA (42091) scrolls through all 48
@@ -15,7 +15,7 @@ const SBX = "/img/logos/starbucks-siren.svg";
 const DEX = "wikidata:Q37158";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 assert.match(app, /udxFltHold/);
 assert.match(readFileSync(join(here, "../public/app.css"), "utf8"), /body\.d096\.fltfs:not\(\.locv\) \.panel/);
 
@@ -293,7 +293,7 @@ try {
     await openCounty(width);
     counts[label] = await scrollCounty(label + " " + width + "x" + height);
   }
-  console.log(`dex350 institution filter: shared link and Map -> Directory keep Starbucks on, ${returned.n} rows; Montgomery 42091 desktop ${counts.desktop.seen}/${counts.desktop.total} (first paint ${counts.desktop.startN}), mobile ${counts.mobile.seen}/${counts.mobile.total} (first paint ${counts.mobile.startN})`);
+  console.log(`dex362 institution filter: shared link and Map -> Directory keep Starbucks on, ${returned.n} rows; Montgomery 42091 desktop ${counts.desktop.seen}/${counts.desktop.total} (first paint ${counts.desktop.startN}), mobile ${counts.mobile.seen}/${counts.mobile.total} (first paint ${counts.mobile.startN})`);
 } finally {
   try { browser.close(); } catch {}
   chrome.kill("SIGKILL");

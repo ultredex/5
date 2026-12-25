@@ -88,10 +88,10 @@ export function injectFind(src, { ids = false } = {}) {
 }
 
 // Splice every test hook into a copy of the shipped script. The current
-// bundle (Qo="dex350") must still have each anchor; an older bundle skips
+// bundle (Qo="dex362") must still have each anchor; an older bundle skips
 // a hook whose anchor is gone.
 export function injectHooks(src, { ids = false, required } = {}) {
-  const must = required ?? src.includes('Qo="dex350"');
+  const must = required ?? src.includes('Qo="dex362"');
   let out = src;
   if (out.includes(FIND_ANCHOR) || out.includes("window.__udxFind=")) out = injectFind(out, { ids });
   else if (must) throw new Error("find anchor missing");
@@ -113,7 +113,7 @@ function serveJs(body, file = "") {
   if (/\/app\.dex\d+\.[0-9a-f]{32}\.js$/.test(file) && !src.includes(FIND_ANCHOR)) {
     src = readFileSync(join(pub, "app.js"), "utf8");
   }
-  if (!src.includes(FIND_ANCHOR) && !src.includes("window.__udxFind=") && !src.includes('Qo="dex350"')) return body;
+  if (!src.includes(FIND_ANCHOR) && !src.includes("window.__udxFind=") && !src.includes('Qo="dex362"')) return body;
   return Buffer.from(injectHooks(src));
 }
 const ORIGIN = process.env.UDX_ORIGIN || "https://ultredex.ultredex.workers.dev";

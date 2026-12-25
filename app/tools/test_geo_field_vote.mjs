@@ -1,4 +1,4 @@
-// dex350: Directory bottom Geo field matches the v4 Vote tab.
+// dex362: Directory bottom Geo field matches the v4 Vote tab.
 // Vote's United States silhouette is 30x22 at x=12. The place name
 // starts at x=52, 16px, weight 400, rgb(17, 17, 17). Standalone,
 // ?embed=1, and the Directory slot all use that slot on mobile and
@@ -20,8 +20,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(css, /\/\* dex348: Directory bottom Geo field matches the v4 Vote tab\./);
 assert.match(css, /html body\.d096 #barBottom \{\n  gap: 10px !important;/);
 assert.match(css, /html body\.d096 #gq \{\n  padding-left: 0 !important;\n  font-size: 16px !important;/);
@@ -89,7 +89,7 @@ async function waitReady(frame) {
 function assertVote(snap, view, label) {
   const wantX = view.w === 390 ? 334 : 1384;
   const fullEmbed = snap.embed && !snap.slot;
-  const wantBarY = fullEmbed ? view.h - 50 : (view.h === 844 ? 742 : 798);
+  const wantBarY = fullEmbed ? view.h - 50 : (view.h === 844 ? 746 : 802);
   const wantGlobeY = wantBarY + 1;
   const wantLyrY = wantBarY - 50;
   assert.equal(snap.placeholder, "United States", label + " placeholder " + snap.placeholder);
@@ -106,8 +106,8 @@ function assertVote(snap, view, label) {
   assert.ok(rgb.every((n) => n <= 17), label + " silhouette stays solid black " + snap.fill);
   assert.equal(snap.star, false, label + " United States icon has no star");
   assert.equal(snap.search.x, wantX, label + " search x stayed " + JSON.stringify(snap.search));
-  assert.equal(snap.search.y, 4, label + " search y stayed " + JSON.stringify(snap.search));
-  assert.equal(snap.inst.y, 57, label + " Institution row y stayed " + JSON.stringify(snap.inst));
+  assert.equal(snap.search.y, 0, label + " search y stayed " + JSON.stringify(snap.search));
+  assert.equal(snap.inst.y, snap.embed ? 57 : 57, label + " Institution row y stayed " + JSON.stringify(snap.inst));
   assert.equal(snap.lyr.x, wantX, label + " Boundaries x stayed " + JSON.stringify(snap.lyr));
   assert.equal(snap.lyr.y, wantLyrY, label + " Boundaries y stayed " + JSON.stringify(snap.lyr));
   assert.equal(snap.bottom.y, wantBarY, label + " place bar y stayed " + JSON.stringify(snap.bottom));
@@ -158,7 +158,7 @@ try {
       }
     }
   }
-  console.log("dex350 bottom Geo field vote align ok");
+  console.log("dex362 bottom Geo field vote align ok");
 } finally {
   await browser.close();
   await server.close();

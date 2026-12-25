@@ -1,4 +1,4 @@
-// dex350: a ZIP in #q sets a temporary state filter. A later non-ZIP query
+// dex362: a ZIP in #q sets a temporary state filter. A later non-ZIP query
 // leaves that ZIP state even when a few local rows match. An explicit
 // California pick in #gq still scopes the later query to California.
 import assert from "node:assert/strict";
@@ -132,7 +132,7 @@ try {
   assert.ok(num(view.count) > 0 && num(view.count) < 20, "California chicago stayed local " + view.count);
 
   assert.deepEqual(errors, [], "page errors: " + errors.join(" | "));
-  console.log("dex350 zip escape: 90210 chicago national, 10001 harvard/chicago national, explicit California stays");
+  console.log("dex362 zip escape: 90210 chicago national, 10001 harvard/chicago national, explicit California stays");
   await page.close();
 } finally {
   await browser.close();

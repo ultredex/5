@@ -13,8 +13,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const pts = readFileSync(join(here, "../public/listpts.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(html, /<title>Ultredex<\/title>/);
 assert.equal(app.includes("window.__udxFind"), false);
 assert.equal(app.includes('if(k==="dots"){b.disabled'), false);
@@ -106,7 +106,7 @@ try {
   assert.ok(after.zoom < homeZoom, "the map zoomed out");
   assert.ok(after.painted > 0, "dots stay on the map");
   assert.ok(after.max < 200, `pan long task ${after.max} ms`);
-  assert.match(after.title, /^Ultredex · app dex350 · snapshot /);
+  assert.match(after.title, /^Ultredex · app dex362 · snapshot /);
   console.log(`dex279 dots perf: national zoom ${homeZoom} stays on dots, pan long task ${Math.round(after.max)} ms, zoomed to ${after.zoom}, heap ${after.heap}`);
 } finally {
   try { browser.close(); } catch {}
