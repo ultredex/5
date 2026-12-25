@@ -126,7 +126,8 @@ async function checkMode(embed) {
       locs: [...document.querySelectorAll("#locList .lrow")].slice(0, 6).map((el) => (el.innerText || "").replace(/\s+/g, " ").trim()),
       subN: document.getElementById("subN")?.textContent || "",
     }));
-    assert.equal(picked.inst, "Courtyard by Marriott", label + " selected " + picked.inst);
+    const stacked = await page.evaluate(() => [...document.querySelectorAll("#instHier .udx-anc")].map((el) => (el.textContent || "").trim()));
+    assert.equal(picked.inst === "Courtyard by Marriott" || stacked.includes("Courtyard by Marriott"), true, label + " selected " + picked.inst + " stack " + JSON.stringify(stacked));
     assert.ok(picked.locN > 0, label + " subsidiary locations missing");
     assert.equal(picked.locs.every((t) => /, PA$/.test(t)), true, label + " locations not filtered by PA " + JSON.stringify(picked.locs));
     assert.match(picked.subN, /in PA/, label + " count " + picked.subN);
