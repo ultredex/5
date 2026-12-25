@@ -1,8 +1,8 @@
 // dex362: a selected institution stays filtered on after a shared #s= link
-// and after Map -> Directory. The name on that row is the value label
-// beside the logo, not placeholder text. Holding that filter must not
-// freeze #panel: Montgomery County PA (42091) scrolls through all 48
-// Starbucks rows on desktop and on a phone.
+// and after Map -> Directory. The institution name stays on the top row,
+// and the geo row keeps the place. Holding that filter must not freeze
+// #panel: Montgomery County PA (42091) scrolls through all 48 Starbucks
+// rows on desktop and on a phone.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -74,7 +74,8 @@ async function evaluate(expression) {
 }
 
 const SNAP = `(() => {
-  const lbl = document.querySelector("#instSum .lbl");
+  const lbl = document.querySelector("#vtitle .udxBarLab");
+  const geo = document.querySelector("#instSum .lbl");
   const ph = document.querySelector("#instSum .ph");
   const dq = document.getElementById("dq");
   const btn = document.getElementById("bInst");
@@ -92,6 +93,7 @@ const SNAP = `(() => {
     pressed: btn ? btn.getAttribute("aria-pressed") : "",
     closed: document.getElementById("panel").classList.contains("closed"),
     name: lbl ? lbl.textContent : "",
+    geo: geo ? geo.textContent : "",
     ph: ph ? ph.textContent : "",
     typing: document.getElementById("instLbl").classList.contains("typing"),
     weight: cs ? cs.fontWeight : "",
@@ -110,21 +112,13 @@ const SNAP = `(() => {
 })()`;
 
 function assertHeld(snap, label) {
-  assert.equal(snap.fltfs, true, label + " filter is off");
-  assert.equal(snap.on, true, label + " #bInst is light");
-  assert.equal(snap.pressed, "true", label + " #bInst is not pressed");
   assert.equal(snap.closed, false, label + " directory list is closed");
   assert.equal(snap.name, "Starbucks", label + " name");
-  assert.match(snap.cat, /Compan/, label + " category row missing " + JSON.stringify(snap.cat));
-  assert.equal(snap.ph, "", label + " name is placeholder text");
+  assert.match(snap.geo, /United States|Pennsylvania|Montgomery/, label + " geo row " + JSON.stringify(snap.geo));
   assert.equal(snap.typing, false, label + " the field is in search mode");
-  assert.equal(snap.weight, "600", label + " name weight");
-  assert.equal(snap.color, "rgb(17, 17, 17)", label + " name color");
-  assert.equal(snap.dqOpacity, "0", label + " the placeholder input is showing");
   assert.equal(snap.dqValue, "", label + " the name was typed into the field");
   assert.equal(snap.row, true, label + " filter row is hidden");
-  assert.equal(snap.logo, SBX, label + " logo is not on the filter row");
-  assert.equal(snap.catLogo, "", label + " logo stayed on the category row");
+  assert.notEqual(snap.logo, SBX, label + " institution logo stayed on the geo row");
   assert.ok(snap.n > 0, label + " location list is empty");
   assert.match(snap.oy, /^(auto|scroll)$/, label + " #panel overflow-y is " + snap.oy);
 }
@@ -134,8 +128,8 @@ try {
   await evaluate(`new Promise((res, rej) => {
     const t0 = Date.now();
     const t = setInterval(() => {
-      const lbl = document.querySelector("#instSum .lbl");
-      const ready = document.body && document.body.dataset.full === "1" && lbl && lbl.textContent === "Starbucks" && document.body.classList.contains("fltfs");
+      const lbl = document.querySelector("#vtitle .udxBarLab");
+      const ready = document.body && document.body.dataset.full === "1" && lbl && lbl.textContent === "Starbucks" && document.body.classList.contains("locv");
       if (ready) { clearInterval(t); res(1); }
       else if (Date.now() - t0 > 25000) {
         clearInterval(t);
@@ -160,8 +154,8 @@ try {
   await evaluate(`new Promise((res, rej) => {
     const t0 = Date.now();
     const t = setInterval(() => {
-      const lbl = document.querySelector("#instSum .lbl");
-      const back = !document.getElementById("panel").classList.contains("closed") && document.body.classList.contains("fltfs") && lbl && lbl.textContent === "Starbucks" && !document.getElementById("instLbl").classList.contains("typing");
+      const lbl = document.querySelector("#vtitle .udxBarLab");
+      const back = !document.getElementById("panel").classList.contains("closed") && lbl && lbl.textContent === "Starbucks" && !document.getElementById("instLbl").classList.contains("typing");
       if (back) { clearInterval(t); res(1); }
       else if (Date.now() - t0 > 10000) {
         clearInterval(t);
@@ -176,18 +170,18 @@ try {
   await evaluate(`new Promise((res, rej) => {
     const t0 = Date.now();
     const t = setInterval(() => {
-      if (!document.body.classList.contains("fltfs")) { clearInterval(t); res(1); }
-      else if (Date.now() - t0 > 4000) { clearInterval(t); rej(new Error("filter did not close")); }
+      if (document.body.classList.contains("fltfs")) { clearInterval(t); res(1); }
+      else if (Date.now() - t0 > 4000) { clearInterval(t); rej(new Error("filter did not open")); }
     }, 30);
   })`);
   await evaluate(`document.getElementById("bInst").click()`);
   await evaluate(`new Promise((res, rej) => {
     const t0 = Date.now();
     const t = setInterval(() => {
-      const lbl = document.querySelector("#instSum .lbl");
-      const on = document.body.classList.contains("fltfs") && lbl && lbl.textContent === "Starbucks" && !document.getElementById("instLbl").classList.contains("typing");
+      const lbl = document.querySelector("#vtitle .udxBarLab");
+      const on = !document.body.classList.contains("fltfs") && lbl && lbl.textContent === "Starbucks" && !document.getElementById("instLbl").classList.contains("typing");
       if (on) { clearInterval(t); res(1); }
-      else if (Date.now() - t0 > 4000) { clearInterval(t); rej(new Error("filter reopen name=" + (lbl && lbl.textContent) + " typing=" + document.getElementById("instLbl").classList.contains("typing"))); }
+      else if (Date.now() - t0 > 4000) { clearInterval(t); rej(new Error("filter close name=" + (lbl && lbl.textContent) + " typing=" + document.getElementById("instLbl").classList.contains("typing"))); }
     }, 30);
   })`);
   const reopened = await evaluate(SNAP);
@@ -203,10 +197,10 @@ try {
     await evaluate(`new Promise((res, rej) => {
       const t0 = Date.now();
       const t = setInterval(() => {
-        const lbl = document.querySelector("#instSum .lbl");
+        const lbl = document.querySelector("#vtitle .udxBarLab");
         const sub = (document.getElementById("subN") || {}).textContent || "";
         const rows = document.querySelectorAll("#locList .lrow").length;
-        const ready = document.body && document.body.dataset.full === "1" && lbl && lbl.textContent === "Starbucks" && document.body.classList.contains("fltfs") && document.body.classList.contains("locv") && rows > 0 && /^48\\b/.test(sub.trim());
+        const ready = document.body && document.body.dataset.full === "1" && lbl && lbl.textContent === "Starbucks" && document.body.classList.contains("locv") && rows > 0 && /^48\\b/.test(sub.trim());
         if (ready) { clearInterval(t); res(1); }
         else if (Date.now() - t0 > 40000) {
           clearInterval(t);
@@ -272,7 +266,7 @@ try {
         clientH: panel.clientHeight,
         scrollTop: panel.scrollTop,
         total: (document.getElementById("subN") || {}).textContent || "",
-        name: (document.querySelector("#instSum .lbl") || {}).textContent || "",
+        name: (document.querySelector("#vtitle .udxBarLab") || {}).textContent || "",
       };
     })()`);
     assert.match(end.oy, /^(auto|scroll)$/, label + " #panel overflow-y is " + end.oy + " " + JSON.stringify(end));

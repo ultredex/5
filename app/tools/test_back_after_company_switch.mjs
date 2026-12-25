@@ -49,7 +49,7 @@ async function view(page) {
     })();
     return {
       q: (document.getElementById("q") || {}).value || "",
-      inst: (document.getElementById("instSum") || {}).textContent || "",
+      inst: ((document.querySelector("#vtitle .udxBarLab") || {}).textContent || "").trim(),
       count: (document.getElementById("count") || {}).textContent || "",
       legendHidden: !leg || leg.hidden,
       legend: leg ? (leg.innerText || "").replace(/\s+/g, " ").trim() : "",
@@ -85,12 +85,12 @@ async function pick(page, brand, mobile) {
   await page.waitForFunction((sel) => document.querySelector(sel), row, { timeout: 15000 });
   if (mobile) await page.locator(row).first().tap();
   else await page.locator(row).first().click();
-  await page.waitForFunction((name) => ((document.getElementById("instSum") || {}).textContent || "").includes(name), brand.name, { timeout: 15000 });
+  await page.waitForFunction((name) => ((document.querySelector("#vtitle .udxBarLab") || {}).textContent || "").includes(name), brand.name, { timeout: 15000 });
   await showMap(page, mobile);
 }
 
 async function expectCompany(page, brand, label) {
-  await page.waitForFunction((name) => ((document.getElementById("instSum") || {}).textContent || "").includes(name), brand.name, { timeout: 15000 });
+  await page.waitForFunction((name) => ((document.querySelector("#vtitle .udxBarLab") || {}).textContent || "").includes(name), brand.name, { timeout: 15000 });
   await page.waitForFunction((fill) => {
     let n = 0;
     for (const p of document.querySelectorAll(".leaflet-overlay-pane path")) {
@@ -116,7 +116,7 @@ async function expectCompany(page, brand, label) {
 
 async function expectHome(page, label) {
   await page.waitForFunction(() => {
-    const inst = (document.getElementById("instSum") || {}).textContent || "";
+    const inst = ((document.querySelector("#vtitle .udxBarLab") || {}).textContent || "").trim();
     const leg = document.getElementById("dexHeatLeg");
     let filled = 0;
     for (const p of document.querySelectorAll(".leaflet-overlay-pane path")) {

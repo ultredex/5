@@ -99,7 +99,7 @@ function assertAlign(snap, mode, label) {
   assert.equal(snap.inst.h, 48, label + " filter height");
   assert.equal(snap.inst.y + 1 >= snap.geo.y, true, label + " filter stays on the second row " + JSON.stringify(snap.inst));
   for (const hit of snap.dividerHits) {
-    assert.equal(["barGeo", "barCat", "th2", "instLbl", "instSum", "bInst"].includes(hit), true, label + " hairline stays on the second-row edge at " + JSON.stringify(snap.dividerHits));
+    assert.equal(["barGeo", "barCat", "th2", "instLbl", "instSum", "gqRow", "bInst"].includes(hit), true, label + " hairline stays on the second-row edge at " + JSON.stringify(snap.dividerHits));
   }
   assert.equal(snap.search.right, 390, label + " top bar is full width");
   assert.equal(snap.geo.w, 390, label + " second row is full width");

@@ -399,10 +399,11 @@ try {
   let collapsed = await evaluate(MEASURE);
   expectBtn(collapsed, 390);
   assert.equal(collapsed.fltfs, false);
-  assert.equal(collapsed.inst.text, "Starbucks");
+  assert.equal((await evaluate(`(document.querySelector("#vtitle .udxBarLab") || {}).textContent || ""`)).trim(), "Starbucks");
+  assert.match(collapsed.inst.text, /Montgomery|Pennsylvania|PA/);
   assert.equal(/<img/.test(collapsed.th1), false, collapsed.th1.slice(0, 80));
   const th2 = await evaluate(`(document.querySelector("#th2 img") || {}).getAttribute && document.querySelector("#th2 img").getAttribute("src")`);
-  assert.equal(th2, SBX, "collapsed row 2 logo");
+  assert.notEqual(th2, SBX, "collapsed geo row kept the institution logo");
   await shot("11-collapsed-starbucks.png");
 
   await evaluate(`document.getElementById("bInst").click()`);

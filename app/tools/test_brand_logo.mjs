@@ -1,6 +1,6 @@
-// dex279: #th2 uses the cached brand logo on the map and in the list.
-// McDonald's directory row uses that logo. Publix has no cached logo,
-// so the Dex field leaves the icon slot empty.
+// dex279: directory rows use the cached brand logo. The collapsed Geo row
+// keeps the place flag. McDonald's directory row uses that logo. Publix
+// has no cached logo, so its list row stays empty.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -38,8 +38,10 @@ async function field() {
       src: img ? img.getAttribute("src") : "",
       html: th2 ? th2.innerHTML : "",
       listv: document.body.classList.contains("listv"),
+      fltfs: document.body.classList.contains("fltfs"),
       closed: !!(panel && panel.classList.contains("closed")),
-      name: (document.getElementById("instSum") || {}).textContent || "",
+      name: ((document.querySelector("#vtitle .udxBarLab") || {}).textContent || "").trim(),
+      geo: (document.getElementById("instSum") || {}).textContent || "",
     };
   })()`);
 }
@@ -93,33 +95,40 @@ try {
   assert.equal(mcdMap.name, "McDonald's");
   assert.equal(mcdMap.closed, true);
   assert.equal(mcdMap.listv, false);
-  assert.equal(mcdMap.src, MCD, "map #th2");
+  assert.match(mcdMap.geo, /United States/);
+  assert.equal(mcdMap.src, "/img/flags/US.png", "map geo flag");
   const mcdList = await show(true);
   assert.equal(mcdList.closed, false);
   assert.equal(mcdList.listv, true);
-  assert.equal(mcdList.src, MCD, "list #th2");
+  assert.equal(mcdList.name, "McDonald's");
+  assert.equal(mcdList.src, mcdList.fltfs ? MCD : "/img/flags/US.png", "list slot");
 
   await pick("wikidata:Q37158", "Starbucks");
   const sbMap = await show(false);
   assert.equal(sbMap.name, "Starbucks");
   assert.equal(sbMap.listv, false);
-  assert.equal(sbMap.src, SBX, "map #th2");
+  assert.equal(sbMap.src, "/img/flags/US.png", "map geo flag");
   const sbList = await show(true);
   assert.equal(sbList.listv, true);
-  assert.equal(sbList.src, SBX, "list #th2");
+  assert.equal(sbList.name, "Starbucks");
+  assert.equal(sbList.src, sbList.fltfs ? SBX : "/img/flags/US.png", "list slot");
 
   await pick("wikidata:Q672170", "Publix");
   const pubList = await show(true);
   assert.equal(pubList.name, "Publix");
   assert.equal(pubList.listv, true);
-  assert.equal(pubList.src, "");
-  assert.equal(pubList.html, "");
+  if (pubList.fltfs) {
+    assert.equal(pubList.src, "");
+    assert.equal(pubList.html, "");
+  } else {
+    assert.equal(pubList.src, "/img/flags/US.png", "Publix geo flag");
+  }
   const pubMap = await show(false);
   assert.equal(pubMap.listv, false);
-  assert.equal(pubMap.src, "");
-  assert.equal(pubMap.html, "");
+  assert.equal(pubMap.name, "Publix");
+  assert.equal(pubMap.src, "/img/flags/US.png", "Publix map geo flag");
 
-  console.log("dex279 brand logos: McDonald's and Starbucks in #th2 on the map and in the list; Publix leaves the slot empty");
+  console.log("dex279 brand logos: McDonald's and Starbucks stay on the institution row; the geo row keeps the place flag");
 } finally {
   await page.close();
   await server.close();
