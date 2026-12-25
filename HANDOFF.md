@@ -73,3 +73,33 @@ George, Dec 24, 2026, 3:45 PM ET, in Captain Dex's chat. At 3:45:43 PM ET he wro
 George's words:
 
 > companies and public figures so yeah. i change my mind about dex4 not having people. yes it will have all of the candidates for office that we have covered in ultrevote. public figures and elected officials. they will be listed all and filtered effectively by the institutions they belong to. but we will not have a "People" filter yet is what i mean. We will have instead a constituent filter for v5 and dex5, which will filter the various types of attributes that people are constituent to
+
+## Where things left off (Thu Dec 24, 2026, 7:23 PM ET — pre-reset wind-down)
+
+Recorded at George's request (Captain Dex's chat, Dec 24, 2026, 7:23 PM ET) ahead of usage reset (8% usage remaining). Live channel and in-flight worker status below was relayed by Captain Dex at 7:23 PM ET unless marked verified.
+
+- **Repo `main` tips (verified 7:22 PM ET):**
+  - `ultredex/ultredex`: `5ff98916` (PR #467, `handoff/SIZE.md` synced through PR #465 / `dex360` at `c4e20b66`).
+  - `ultredex/3`: `d5916a3e` (PR #2, `dex300` snapshot `c67352c6` + handoff docs through PR #461 / `c163e27f`).
+  - `ultredex/4`: `971207cb` (PR #2, `dex4` mirror through PR #461 / `c163e27f`).
+  - `ultredex/5`: `620cd863` (PR #2, bootstrapped from `ultredex/ultredex@641631b7` + `wr/wrangler.dex5a.toml`).
+- **Live channels (relayed by Captain Dex, 7:23 PM ET):**
+  - `dex4a`: on `dex360` (`c4e20b66`; includes `#442` institution filter, `#459` logos, `#462` removal of `"· no locations on the map"`, and `#465` geo filter).
+  - `dex4b` and `dex4c`: on `dex356` (`dexB` has `dex360` → `dex4b` deploy in flight).
+- **Active priority work finishing before reset (relayed by Captain Dex, 7:23 PM ET):**
+  1. `Fixer` + `dexA`: fixing the remaining `dex4_` vs `v4a` mobile alignment bugs (clipped top of 3-line filter button under the search button, oversized gap under floating black 3-dot button above the boundary row, and thin map sliver under the bottom geo bar).
+  2. `dex5a` on `ultredex/5`: implementing the constituent filter (one slot above the boundary menu) plus matching mobile alignment, and bringing `dex5a.ultredex.workers.dev` live (27 large `.pmtiles` files require Wrangler/direct upload).
+- **Post-reset top priority queue (right behind `dex4_` alignment and `dex5a`, caught by George 7:24–7:26 PM ET):**
+  1. **Institution filter input & menu broken (relayed by Captain Dex, 7:26 PM ET):** clicking or trying to type into the Institution filter treats it like the Geo filter, shows no text cursor and no typed text, and does not open the Figma hierarchical Institution filter menu (`All` → category/industry/group → parent institution/company → child/subsidiary with indented brand logos and locations below, never showing the word "Brand", and selecting `All` closes the menu and inserts `All` in the inst filter field). Must be fixed cleanly alongside separating Geo from Institution and wiring all Marriott brand logos. Acceptance criterion (George, 7:26 PM ET, relayed by Captain Dex): typing "Marriott" in the Institution filter must show a live text cursor/input and list Marriott's subsidiaries in the menu below (with their brand logos); selecting a subsidiary brand must then show its locations filtered by whatever Geo filter is currently applied.
+  2. **Geo vs. Institution filter mixup (verified in screenshot, 7:24–7:25 PM ET):** typing `"Marriott"` into the bottom Geo field returns a `COMPANIES` section (`Marriott Hotels & Resorts`, `Marriott Vacation Club International`, `Residence Inn by Marriott`, `Courtyard by Marriott`, `Fairfield by Marriott`) inside the Geo dropdown alongside `Marriott-Slaterville`, while the second top bar shows `All countries` with the US silhouette. Keep Geo strictly geographic and keep companies in the Institution filter.
+  3. **Missing Marriott brand logos (verified in screenshot, 7:24–7:25 PM ET):** despite PR #459 (`dex356`), `Marriott Hotels & Resorts`, `Marriott Vacation Club International`, `Residence Inn by Marriott`, and `Fairfield by Marriott` still render the generic gray building icon (only `Courtyard by Marriott` shows a logo). Audit why those brand keys missed the logo map or why those rows are not using it, and wire every Marriott brand logo cleanly.
+- **Pipeline, rules, and wind-down state:**
+  - George added a Settings Auto-review Allow rule (verified in Hander instructions) allowing Ultredex bots to deploy Cloudflare Workers (via Cloudflare tools or Wrangler) on account `70fb78652c6b23388e9701fdc675342d` and merge pull requests across `ultredex/ultredex`, `ultredex/3`, `ultredex/4`, and `ultredex/5` without asking.
+  - Captain Dex's 5-minute Admiral check (`admiral-message-check`) and 30-minute line watchdog (`ultredex-line-watchdog`) routines are paused (verified in Captain Dex's transcript).
+  - All non-priority bots are wound down; nothing durable is kept only on the box. `ultredex@gmail.com` Drive mirror (`1hEmWA2BCorT7lIA52UwImBwObhr3qhGE`) is synced byte-identically to `ultredex/ultredex` `main`.
+- **Parked / pending items (relayed by Captain Dex, 7:23 PM ET):**
+  - Ping `ge0r9b/v4#403` once `#442` and the `"· no locations on the map"` removal are live on `dex4c`, and again when `dex5a` goes live.
+  - PR #261 Starbucks pack pointer (draft).
+  - `ge0r9b/v3#2719` candidate photos waiting on George.
+  - `GEMINI_API_KEY` is not bound.
+  - Production Neon writes (`cold-union-25061003`) still require George's direct OK.
