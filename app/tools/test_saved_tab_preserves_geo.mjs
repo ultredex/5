@@ -35,9 +35,8 @@ async function read(page) {
 
 async function chooseInstitutions(page) {
   await page.locator("#bInst").click();
-  await page.locator("#catBtn").click();
   await page.locator('#catMenu button.mi[data-a="fam:institution"]').click();
-  await page.waitForFunction(() => /4,450 entries/.test(document.getElementById("count")?.textContent || ""), null, { timeout: 15000 });
+  await page.waitForFunction(() => /Institutions/.test(document.getElementById("instSum")?.textContent || "") && /entries/.test(document.getElementById("count")?.textContent || ""), null, { timeout: 15000 });
   await page.locator("#bGlobe").click();
   await page.waitForTimeout(250);
 }
@@ -210,7 +209,7 @@ const browser = await chromium.launch({
 try {
   await run(browser, server.port, 1440, 900, false);
   await run(browser, server.port, 390, 844, true);
-  console.log("dex350 saved tab preserves geo: France list, Chicago, Illinois, Texas, institutions; desktop and mobile");
+  console.log("dex362 saved tab preserves geo: France list, Chicago, Illinois, Texas, institutions; desktop and mobile");
 } finally {
   await browser.close();
   await server.close();

@@ -17,8 +17,8 @@ const MISS = /\/lp\/[^/]+\/s(?:34|42)\.json$/;
 
 const app = readFileSync(join(pub, "app.js"), "utf8");
 const html = readFileSync(join(pub, "index.html"), "utf8");
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(app, /Wt\.miss/);
 assert.match(app, /startsWith\("404"\)/);
 
@@ -57,7 +57,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(200, { "content-type": type, "cache-control": "no-cache" });
     if (file.endsWith(".js") || file.endsWith(".html") || file.endsWith(".css")) {
       const text = readFileSync(file, "utf8");
-      res.end(file.endsWith(".js") && text.includes('Qo="dex350"') ? injectHooks(text) : text);
+      res.end(file.endsWith(".js") && text.includes('Qo="dex362"') ? injectHooks(text) : text);
     } else createReadStream(file).pipe(res);
   } catch (err) {
     res.writeHead(502);

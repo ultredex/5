@@ -12,8 +12,8 @@ import { startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(html, /<title>Ultredex<\/title>/);
 assert.match(readFileSync(join(here, "../public/wadm.js"), "utf8"), /function zoomSettled\(\)/);
 
@@ -155,7 +155,7 @@ try {
       }, 40);
     })`);
     assert.equal(boot.title, "Ultredex", `${w}x${h} page title`);
-    assert.match(boot.tip, /^Ultredex · app dex350 · snapshot /);
+    assert.match(boot.tip, /^Ultredex · app dex362 · snapshot /);
     const bootBad = bad(boot.req);
     assert.deepEqual(bootBad, [], `${w}x${h} boot z=${boot.z} requested wadm below 4: ${JSON.stringify(bootBad)}`);
     if (boot.z < 4) {

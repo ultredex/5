@@ -11,7 +11,7 @@ import { startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const pub = join(here, "../public");
 const app = readFileSync(join(pub, "app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 
 const BRANDS = [
   ["wikidata:Q113152195", "/img/logos/quality-inn-logo.b1dc573c.svg", "Quality Inn"],
@@ -33,7 +33,7 @@ const BRANDS = [
 const local = app.match(/function _udxLocalLogo\(t\)\{let e=(\{.*?\});/);
 assert.ok(local, "local logo map missing");
 const map = JSON.parse(local[1]);
-assert.equal(Object.keys(map).length, 17, "local logo map size");
+assert.equal(Object.keys(map).length, 38, "local logo map size");
 assert.equal(map["wikidata:Q37158"], "/img/logos/starbucks-siren.svg");
 assert.equal(map["wikidata:Q38076"], "/img/logos/mcdonalds-golden-arches.svg");
 assert.equal(map["wikidata:Q5936320"], "/img/logos/wawa-logo.6f7bd93d.svg");

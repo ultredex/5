@@ -1,4 +1,4 @@
-// dex350: full-height ?embed=1 opened directly seats the bottom Geo bar
+// dex362: full-height ?embed=1 opened directly seats the bottom Geo bar
 // on the page floor. The 52px map band under that bar is gone on mobile
 // and desktop. Boundaries, the open boundary row, and the globe move
 // down with the bar and keep the same spacing above it. Standalone
@@ -17,8 +17,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(css, /\/\* dex348: full-height \?embed=1 opened directly seats the bottom Geo bar/);
 assert.match(css, /html\.udx-embed:not\(\.udx-embed-slot\) body\.d096 #barBottom,\nhtml\.udx-embed:not\(\.udx-embed-slot\) body\.d096\.listv\.sheeton:not\(\.locopen\):not\(\.fltfs\):not\(\.srchfs\):not\(\.geofs\) #barBottom \{\n  bottom: var\(--sab\) !important;/);
 assert.match(css, /html\.udx-embed:not\(\.udx-embed-slot\) body\.d096\.d096 #rail2,\nhtml\.udx-embed:not\(\.udx-embed-slot\) body\.d096\.d096 #rail2:has\(#lyrRow:not\(\[hidden\]\)\) \{\n  bottom: calc\(var\(--sab\) \+ 52px\) !important;/);
@@ -111,21 +111,21 @@ function assertMode(snap, view, mode, label) {
     assert.equal(snap.bottom.bottom, view.h, label + " no map band under the bar " + JSON.stringify(snap.bottom));
     assert.equal(snap.globe.y, view.h - 49, label + " globe moved with the bar " + JSON.stringify(snap.globe));
     assert.equal(snap.lyr.y, view.h - 100, label + " Boundaries moved with the bar " + JSON.stringify(snap.lyr));
-    assert.equal(snap.bottom.y - snap.lyr.bottom, 2, label + " Boundaries keep the 2px gap above the bar");
+    assert.equal(snap.globe.y - snap.lyr.bottom, 3, label + " Boundaries keep the Vote 3px gap above the globe");
   } else if (mode === "slot") {
     assert.equal(snap.slot, true, label + " slot class");
     assert.equal(snap.vh, view.h - 48, label + " slot frame height " + snap.vh);
-    assert.equal(snap.bottom.y, view.h === 844 ? 742 : 798, label + " slot place bar y " + JSON.stringify(snap.bottom));
-    assert.equal(snap.bottom.bottom, snap.vh - 4, label + " slot keeps the 4px strip " + JSON.stringify(snap.bottom));
-    assert.equal(snap.globe.y, view.h === 844 ? 743 : 799, label + " slot globe y " + JSON.stringify(snap.globe));
-    assert.equal(snap.lyr.y, view.h === 844 ? 692 : 748, label + " slot Boundaries y " + JSON.stringify(snap.lyr));
+    assert.equal(snap.bottom.y, view.h === 844 ? 746 : 802, label + " slot place bar y " + JSON.stringify(snap.bottom));
+    assert.equal(snap.bottom.bottom, snap.vh, label + " slot geo bar sits on the iframe floor " + JSON.stringify(snap.bottom));
+    assert.equal(snap.globe.y, view.h === 844 ? 747 : 803, label + " slot globe y " + JSON.stringify(snap.globe));
+    assert.equal(snap.lyr.y, view.h === 844 ? 696 : 752, label + " slot Boundaries y " + JSON.stringify(snap.lyr));
   } else {
     assert.equal(snap.embed, false, label + " standalone");
     assert.ok(snap.nav && snap.nav.h > 1, label + " standalone nav present");
-    assert.equal(snap.bottom.y, view.h === 844 ? 742 : 798, label + " standalone place bar y " + JSON.stringify(snap.bottom));
-    assert.equal(snap.bottom.bottom, view.h - 52, label + " standalone bar stays above the nav " + JSON.stringify(snap.bottom));
-    assert.equal(snap.globe.y, view.h === 844 ? 743 : 799, label + " standalone globe y " + JSON.stringify(snap.globe));
-    assert.equal(snap.lyr.y, view.h === 844 ? 692 : 748, label + " standalone Boundaries y " + JSON.stringify(snap.lyr));
+    assert.equal(snap.bottom.y, view.h === 844 ? 746 : 802, label + " standalone place bar y " + JSON.stringify(snap.bottom));
+    assert.equal(snap.bottom.bottom, view.h - 48, label + " standalone bar sits on the nav " + JSON.stringify(snap.bottom));
+    assert.equal(snap.globe.y, view.h === 844 ? 747 : 803, label + " standalone globe y " + JSON.stringify(snap.globe));
+    assert.equal(snap.lyr.y, view.h === 844 ? 696 : 752, label + " standalone Boundaries y " + JSON.stringify(snap.lyr));
   }
 }
 
@@ -174,7 +174,7 @@ try {
       }
     }
   }
-  console.log("dex350 full-height embed Geo bar floor ok");
+  console.log("dex362 full-height embed Geo bar floor ok");
 } finally {
   await browser.close();
   await server.close();

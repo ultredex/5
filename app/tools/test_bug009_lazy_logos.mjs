@@ -1,4 +1,4 @@
-// dex350: directory org, school, and child-brand logos use data-src until
+// dex362: directory org, school, and child-brand logos use data-src until
 // the panel observer promotes them. Off-screen rows must not fetch a logo
 // on the initial list or after typing "s". A profile header stays eager.
 import { readFileSync } from "node:fs";
@@ -14,8 +14,8 @@ const app = readFileSync(join(pub, "app.js"), "utf8");
 const html = readFileSync(join(pub, "index.html"), "utf8");
 const ru = app.slice(app.indexOf("function Ru("), app.indexOf("function Lo("));
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(ru, /_udxLogo\(t\)\|\|_udxChildLogo\(t\)/);
 assert.match(ru, /data-src="\$\{h\(s\)\}"/);
 assert.equal(ru.split('data-src="${h(s)}"').join("").includes('src="${h(s)}"'), false);
@@ -111,7 +111,7 @@ const browser = await chromium.launch();
 try {
   const desk = await run(browser, 1280, 800);
   const phone = await run(browser, 390, 844);
-  console.log(`dex350 lazy logos: desktop boot ${desk.bootWiki} / s ${desk.typed} wiki (far ${desk.far}, promoted ${desk.near}->${desk.after}); mobile boot ${phone.bootWiki} / s ${phone.typed} wiki (far ${phone.far}, promoted ${phone.near}->${phone.after})`);
+  console.log(`dex362 lazy logos: desktop boot ${desk.bootWiki} / s ${desk.typed} wiki (far ${desk.far}, promoted ${desk.near}->${desk.after}); mobile boot ${phone.bootWiki} / s ${phone.typed} wiki (far ${phone.far}, promoted ${phone.near}->${phone.after})`);
 } finally {
   await browser.close();
   await server.close();

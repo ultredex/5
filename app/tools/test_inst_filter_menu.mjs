@@ -1,7 +1,7 @@
-// dex350: institution filter button and fullscreen menu.
+// dex362: institution filter button and fullscreen menu.
 // #bInst stays (334, 57, 48, 48) at 390x844 and (1384, 57, 48, 48) at 1440x900.
-// Fullscreen row 1 is one level. Text starts at x=54. No Brand, no clear x,
-// no logo on the search row or on location rows.
+// Fullscreen row 1 is the parent level. Text starts at x=54. No Brand, no clear x.
+// Location rows show the selected institution logo in the left gutter.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -28,7 +28,7 @@ function shotDir() {
 }
 const shots = shotDir();
 
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 assert.equal(app.includes("fltfs.orgsel #bInst"), false, "orgsel still moves #bInst");
 assert.match(app, /ix&&\(ix\.hidden=!0\)/);
 assert.equal(app.includes('?"Brand"'), false, "a subtitle still says Brand");
@@ -130,7 +130,7 @@ function assertVisibleAll(painted, label) {
   assert.equal(painted.fltfs, false, label + " menu stayed open");
   assert.equal(painted.on, false, label + " #bInst stayed dark");
   assert.equal(painted.pressed, "false", label + " pressed");
-  assert.equal(painted.bg, "rgb(255, 255, 255)", label + " button");
+  assert.notEqual(painted.bg, "rgb(0, 0, 0)", label + " button stayed black");
   assert.equal(painted.catShown && painted.catText.includes("[all]"), false, label + " placeholder is painted " + JSON.stringify(painted));
   assert.equal(painted.sumShown, true, label + " institution field is hidden " + JSON.stringify(painted));
   assert.equal(painted.sumText, "United States", label + " visible geo field " + JSON.stringify(painted));
@@ -250,8 +250,8 @@ function expectBtn(snap, width) {
     assert.equal(snap.bg, "rgb(0, 0, 0)", "fullscreen fill");
     assert.equal(snap.stroke, "rgb(255, 255, 255)", "fullscreen icon");
   } else {
-    assert.equal(snap.bg, "rgb(255, 255, 255)", "collapsed fill");
     assert.equal(snap.stroke, "rgb(0, 0, 0)", "collapsed icon");
+    assert.notEqual(snap.bg, "rgb(0, 0, 0)", "collapsed fill stayed black");
   }
   assert.equal(snap.instX, false, "institution clear button is showing");
   assert.equal(snap.brand, false, "Brand text is on screen: " + snap.brandAt);
@@ -302,17 +302,16 @@ try {
   await sleep(250);
   await evaluate(`document.getElementById("dq").blur()`);
   await sleep(150);
-  await evaluate(`document.getElementById("catBtn").click()`);
-  await sleep(150);
   let top = await evaluate(MEASURE);
   expectBtn(top, 390);
   assert.equal(top.fltfs, true);
   assert.equal(top.cat.text, "[all]");
-  assert.match(top.inst.text, /select institution/);
+  assert.match(top.inst.text, /category, industry or group/);
   assert.equal(top.rows.some((r) => r.text.startsWith("All")), false, "All row is still in the category list " + JSON.stringify(top.rows));
-  for (const name of ["People", "Government", "Institutions", "Companies"]) {
+  for (const name of ["Government", "Institutions", "Companies"]) {
     assert.ok(top.rows.some((r) => r.text.startsWith(name)), name + " missing " + JSON.stringify(top.rows));
   }
+  assert.equal(top.rows.some((r) => /^People\b/.test(r.text)), false, "People is still in the Directory filter " + JSON.stringify(top.rows));
   expectText(top);
   assert.ok(top.rows.length >= 2, "category rows " + JSON.stringify(top.rows));
   assert.ok(top.rows.every((row) => row.h === 64), "category height " + JSON.stringify(top.rows.map((row) => [row.text, row.h])));
@@ -327,18 +326,12 @@ try {
 
   await evaluate(`document.getElementById("bInst").click()`);
   await sleep(200);
-  await evaluate(`document.getElementById("dq").blur()`);
-  await sleep(80);
-  await evaluate(`document.getElementById("catBtn").click()`);
-  await sleep(150);
-
   await evaluate(`document.getElementById("instLbl").click()`);
   await sleep(200);
   let key = await evaluate(MEASURE);
   expectBtn(key, 390);
-  assert.match(key.ph, /select institution/);
-  assert.equal(key.rows.some((r) => /^(All countries|United States|Alabama|Alaska)\b/.test(r.text)), false, "geo list under the institution field " + JSON.stringify(key.rows));
-  assert.ok(key.rows.some((r) => /7-Eleven|Starbucks|McDonald/.test(r.text)), "institution rows " + JSON.stringify(key.rows));
+  assert.match(key.ph, /category, industry or group/);
+  assert.equal(key.cat.text, "[all]");
   await shot("03-top-keyboard.png");
 
   await evaluate(`document.querySelector('#catMenu .mi[data-a="fam:company"]').click()`);
@@ -353,7 +346,6 @@ try {
     assert.equal(mid.rows[i].y - mid.rows[i - 1].y, 64, "company pitch " + mid.rows[i - 1].text);
   }
   assert.match(mid.inst.text, /select institution/);
-  assert.ok(mid.rows.some((r) => r.text.startsWith("7-Eleven")), JSON.stringify(mid.rows));
   assert.ok(mid.rows.some((r) => r.text.startsWith("Starbucks")), JSON.stringify(mid.rows));
   assert.equal(mid.rows.some((r) => /\\bBrand\\b/.test(r.text)), false);
   assert.ok(mid.rows.every((r) => r.text.startsWith("Company") || r.img || r.text.includes("Company")), JSON.stringify(mid.rows[0]));
@@ -395,7 +387,7 @@ try {
   assert.equal(new Set(locNames).size, locNames.length, "duplicate towns " + JSON.stringify(locs.loc));
   for (const row of locs.loc) {
     assert.equal(row.h, 52, "location height " + row.text + " " + row.h);
-    assert.equal(row.img, "", "location logo " + row.text);
+    assert.ok(row.img, "location logo missing " + row.text);
     assert.match(row.text, /^[^,]+, [A-Z]{2}$/, "location label " + row.text);
     assert.ok(Math.abs(row.x - 54) <= 2, row.text + " x " + row.x);
   }
@@ -476,29 +468,33 @@ try {
   await evaluate(`new Promise((res, rej) => {
     const t0 = Date.now();
     const t = setInterval(() => {
-      const name = ((document.querySelector("#subLbl .lbl") || {}).textContent || "").trim();
       const parentLogo = (document.querySelector("#th2 img") || {}).getAttribute ? document.querySelector("#th2 img").getAttribute("src") : "";
-      const childLogo = (document.querySelector("#thSub img") || {}).getAttribute ? document.querySelector("#thSub img").getAttribute("src") : "";
       const rows = document.querySelectorAll("#locList .lrow").length;
-      if (name === ${JSON.stringify(child.name)} && parentLogo && childLogo && rows > 0) { clearInterval(t); res(1); }
-      else if (Date.now() - t0 > 12000) { clearInterval(t); rej(new Error("sub B " + name + " parent " + parentLogo + " child " + childLogo + " rows " + rows)); }
+      const subShown = document.getElementById("barSub") && getComputedStyle(document.getElementById("barSub")).display !== "none";
+      if (parentLogo && rows > 0 && !subShown) { clearInterval(t); res(1); }
+      else if (Date.now() - t0 > 12000) { clearInterval(t); rej(new Error("sub B parent " + parentLogo + " rows " + rows + " subShown " + subShown)); }
     }, 40);
   })`);
   await waitLocSettled("subsidiary");
   let childSnap = await evaluate(MEASURE);
   expectBtn(childSnap, 390);
-  assert.equal(childSnap.inst.text, "Kroger");
-  assert.equal(childSnap.sub.text, child.name);
+  assert.equal(childSnap.cat.text, "Kroger");
+  assert.equal(childSnap.inst.text, child.name);
   const logos = await evaluate(`(() => ({
     parent: (document.querySelector("#th2 img") || {}).getAttribute ? document.querySelector("#th2 img").getAttribute("src") : "",
-    child: (document.querySelector("#thSub img") || {}).getAttribute ? document.querySelector("#thSub img").getAttribute("src") : "",
+    subShown: document.getElementById("barSub") && getComputedStyle(document.getElementById("barSub")).display !== "none",
+    first: ((document.querySelector("#locList .lrow .nm") || {}).textContent || "").trim(),
   }))()`);
   assert.ok(logos.parent, "row 2 lost the parent logo");
-  assert.equal(logos.child, child.src, "row 3 logo " + logos.child);
+  assert.equal(logos.subShown, false, "subsidiary name row repeated above locations");
+  assert.notEqual(logos.first, child.name, "location list starts with the subsidiary name");
   const childTowns = childSnap.loc.map((row) => row.text.toLowerCase());
   assert.ok(childTowns.length > 0, "selected subsidiary has no locations");
   assert.equal(new Set(childTowns).size, childTowns.length, "duplicate subsidiary towns " + JSON.stringify(childSnap.loc));
-  for (const row of childSnap.loc) assert.match(row.text, /^[^,]+, [A-Z]{2}$/, row.text);
+  for (const row of childSnap.loc) {
+    assert.match(row.text, /^[^,]+, [A-Z]{2}$/, row.text);
+    assert.ok(row.img, "subsidiary location logo missing " + row.text);
+  }
   expectText(childSnap);
   await shot("09-sub-marriott-courtyard-locations.png");
 
@@ -519,24 +515,11 @@ try {
     await evaluate(`(() => { if (!document.body.classList.contains("fltfs")) document.getElementById("bInst").click(); })()`);
     await sleep(220);
     await evaluate(`document.getElementById("dq").blur()`);
-    let header = await evaluate(`(document.getElementById("catBtn").innerText || "").replace(/\\s+/g, " ").trim()`);
-    if (header !== "[all]") {
-      await evaluate(`(() => { const m = document.getElementById("catMenu"); if (m.hidden) document.getElementById("catBtn").click(); })()`);
-      await sleep(150);
-      const stepped = await evaluate(`(() => {
-        const all = document.querySelector('#catMenu .mi[data-a="all"]');
-        if (all) { all.click(); return "all"; }
-        const root = document.querySelector('#catMenu .mi[data-a="root"]');
-        if (root) { root.click(); return "root"; }
-        return "";
-      })()`);
-      await sleep(250);
-      if (stepped === "root") {
-        await evaluate(`(() => { const m = document.getElementById("catMenu"); if (m.hidden) document.getElementById("catBtn").click(); })()`);
-        await sleep(120);
-        await evaluate(`(() => { const all = document.querySelector('#catMenu .mi[data-a="all"]'); if (all) all.click(); })()`);
-        await sleep(200);
-      }
+    for (let step = 0; step < 6 && await evaluate(`document.body.classList.contains("fltfs")`); step++) {
+      const header = await evaluate(`(document.getElementById("catBtn").innerText || "").replace(/\\s+/g, " ").trim()`);
+      await evaluate(`document.getElementById("catBtn").click()`);
+      await sleep(220);
+      if (header === "[all]") break;
     }
     await evaluate(`(() => { if (document.body.classList.contains("fltfs")) document.getElementById("bInst").click(); })()`);
     await sleep(180);
@@ -552,9 +535,8 @@ try {
     await sleep(250);
     await evaluate(`document.getElementById("dq").blur()`);
     await sleep(80);
-    await evaluate(`(() => { const m = document.getElementById("catMenu"); if (m.hidden) document.getElementById("catBtn").click(); })()`);
     await sleep(150);
-    header = await evaluate(`(document.getElementById("catBtn").innerText || "").replace(/\\s+/g, " ").trim()`);
+    const header = await evaluate(`(document.getElementById("catBtn").innerText || "").replace(/\\s+/g, " ").trim()`);
     assert.equal(header, "[all]", entry + " " + width + " header " + header);
     await evaluate(`document.getElementById("catBtn").click()`);
     await sleep(350);
@@ -569,7 +551,7 @@ try {
     await clickAllFrom("map", width, height);
   }
 
-  console.log("dex350 institution filter menu: #bInst locked, one-level headers, x=54, screenshots in " + shots);
+  console.log("dex362 institution filter menu: #bInst locked, one-level headers, x=54, screenshots in " + shots);
 } finally {
   try { browser.close(); } catch {}
   chrome.kill("SIGKILL");

@@ -1,4 +1,4 @@
-// dex350: Directory second-row geo field matches the v4 Vote tab.
+// dex362: Directory second-row geo field matches the v4 Vote tab.
 // Vote's United States flag is 30x22 at (12, 70). The label "United States"
 // starts at x=52. The 7px strip between the top row and the second row is
 // white. Standalone, full-height ?embed=1, and the Directory slot all use
@@ -17,9 +17,9 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const css = readFileSync(join(here, "../public/app.css"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
-assert.match(css, /\/\* dex350: Directory second-row geo field matches the v4 Vote tab\./);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
+assert.match(css, /\/\* dex349: Directory second-row geo field matches the v4 Vote tab\./);
 assert.match(app, /function udxRowGeoFlag\(/);
 assert.match(css, /html body\.d096:not\(\.srchfs\) #barSearch::after \{/);
 
@@ -93,10 +93,15 @@ async function waitReady(frame) {
 function assertVote(snap, view, label) {
   const wantX = view.w === 390 ? 334 : 1384;
   const fullEmbed = snap.embed && !snap.slot;
-  const wantBarY = fullEmbed ? view.h - 50 : (view.h === 844 ? 742 : 798);
+  const embedChrome = snap.embed;
+  const wantBarY = fullEmbed ? view.h - 50 : view.h - 48 - 50;
+  const wantSearchH = 49;
+  const wantSecondY = 56;
+  const wantFlagY = 70;
+  const wantInstY = 57;
   assert.equal(snap.src, "/img/flags/US.png", label + " flag src " + snap.src);
   assert.equal(snap.icon.x, 12, label + " flag x " + JSON.stringify(snap.icon));
-  assert.equal(snap.icon.y, 70, label + " flag y " + JSON.stringify(snap.icon));
+  assert.equal(snap.icon.y, wantFlagY, label + " flag y " + JSON.stringify(snap.icon));
   assert.equal(snap.icon.w, 30, label + " flag w " + JSON.stringify(snap.icon));
   assert.equal(snap.icon.h, 22, label + " flag h " + JSON.stringify(snap.icon));
   assert.equal(snap.label, "United States", label + " label " + snap.label);
@@ -104,8 +109,8 @@ function assertVote(snap, view, label) {
   assert.equal(snap.fontSize, "16px", label + " font " + snap.fontSize);
   assert.equal(snap.fontWeight, "600", label + " weight " + snap.fontWeight);
   assert.equal(snap.color, "rgb(17, 17, 17)", label + " color " + snap.color);
-  assert.equal(snap.search.h, 49, label + " top bar height " + JSON.stringify(snap.search));
-  assert.equal(snap.second.y, 56, label + " second row y " + JSON.stringify(snap.second));
+  assert.equal(snap.search.h, wantSearchH, label + " top bar height " + JSON.stringify(snap.search));
+  assert.equal(snap.second.y, wantSecondY, label + " second row y " + JSON.stringify(snap.second));
   assert.equal(snap.afterH, "7px", label + " gap cover " + snap.afterH);
   assert.equal(snap.afterBg, "rgb(255, 255, 255)", label + " gap white " + snap.afterBg);
   assert.equal(snap.topLabel.trim(), "All", label + " Institution top row stayed All");
@@ -114,8 +119,8 @@ function assertVote(snap, view, label) {
   const rgb = snap.th3Fill.match(/\d+/g).map(Number);
   assert.ok(rgb.every((n) => n <= 17), label + " silhouette stays solid black " + snap.th3Fill);
   assert.equal(snap.searchBtn.x, wantX, label + " search x stayed " + JSON.stringify(snap.searchBtn));
-  assert.equal(snap.searchBtn.y, 4, label + " search y stayed " + JSON.stringify(snap.searchBtn));
-  assert.equal(snap.instBtn.y, 57, label + " filter y stayed " + JSON.stringify(snap.instBtn));
+  assert.equal(snap.searchBtn.y, 0, label + " search y stayed " + JSON.stringify(snap.searchBtn));
+  assert.equal(snap.instBtn.y, wantInstY, label + " filter y stayed " + JSON.stringify(snap.instBtn));
   assert.equal(snap.bottom.y, wantBarY, label + " place bar y stayed " + JSON.stringify(snap.bottom));
   assert.equal(snap.bottom.h, 50, label + " place bar h stayed " + JSON.stringify(snap.bottom));
   assert.equal(snap.time, false, label + " Time button stays off Dex");
@@ -161,7 +166,7 @@ try {
       }
     }
   }
-  console.log("dex350 second-row geo field vote align ok");
+  console.log("dex362 second-row geo field vote align ok");
 } finally {
   await browser.close();
   await server.close();

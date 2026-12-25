@@ -146,7 +146,7 @@ async function listed(overlays, queries) {
 }
 const curHtml = readFileSync(join(here, "../public/index.html"), "utf8");
 const curJs = withIds(readFileSync(join(here, "../public/app.js"), "utf8"));
-const curScript = curHtml.match(/src="(\/app\.dex350\.[^"]+)"/)[1];
+const curScript = curHtml.match(/src="(\/app\.dex362\.[^"]+)"/)[1];
 const now = await listed({ "/": curHtml, "/index.html": curHtml, [curScript]: curJs }, ["mt st", "mount st"]);
 const oldHtml = gitFile("80ed1ab", "app/public/index.html").toString("utf8");
 const oldJs = withIds(gitFile("80ed1ab", "app/public/app.js").toString("utf8"));

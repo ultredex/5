@@ -11,7 +11,7 @@ import { startServer } from "./udx_page.mjs";
 const CHROME = process.env.CHROME || "/opt/google/chrome/chrome";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 
 const server = await startServer();
 const dir = `/tmp/udx-inst-picker-${Date.now()}`;
@@ -115,6 +115,24 @@ try {
   })`);
   await evaluate(`document.getElementById("navDir").click()`);
   await evaluate(`(() => { const g = document.getElementById("bGlobe"); if (g && !g.classList.contains("on")) g.click(); })()`);
+  await evaluate(`document.getElementById("bInst").click()`);
+  await evaluate(`new Promise((res, rej) => {
+    const t0 = Date.now();
+    const t = setInterval(() => {
+      const menu = document.getElementById("catMenu");
+      if (document.body.classList.contains("fltfs") && menu && !menu.hidden) { clearInterval(t); res(1); }
+      else if (Date.now() - t0 > 15000) { clearInterval(t); rej(new Error("picker top")); }
+    }, 40);
+  })`);
+  await evaluate(`document.querySelector('#catMenu .mi[data-a="fam:company"]').click()`);
+  await evaluate(`new Promise((res, rej) => {
+    const t0 = Date.now();
+    const t = setInterval(() => {
+      const n = document.querySelectorAll("#list li[data-id]").length;
+      if (n > 8 && document.getElementById("catMenu").hidden) { clearInterval(t); res(n); }
+      else if (Date.now() - t0 > 15000) { clearInterval(t); rej(new Error("companies " + n)); }
+    }, 40);
+  })`);
   await evaluate(`document.getElementById("instLbl").click()`);
   await evaluate(`new Promise((res, rej) => {
     const t0 = Date.now();

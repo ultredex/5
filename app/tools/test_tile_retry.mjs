@@ -15,8 +15,8 @@ const { chromium, webkit } = require("playwright");
 const pub = join(here, "../public");
 const app = readFileSync(join(pub, "app.js"), "utf8");
 const html = readFileSync(join(pub, "index.html"), "utf8");
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.equal(html.match(/<title>[^<]*<\/title>/)[0], "<title>Ultredex</title>");
 const fn = app.slice(app.indexOf("function udxAddEsriBasemap"), app.indexOf("function udxInstallCredits"));
 assert.match(fn, /tileerror/);
@@ -87,7 +87,7 @@ async function brazil(engine, name) {
     await page.waitForFunction(() => document.body && document.body.dataset.map === "1" && document.body.dataset.basemap === "1", null, { timeout: 40000 });
     assert.equal(await page.title(), "Ultredex");
     const tip = await page.locator("#build").getAttribute("title");
-    assert.match(tip, /^Ultredex · app dex350 · snapshot /);
+    assert.match(tip, /^Ultredex · app dex362 · snapshot /);
     await page.evaluate(() => {
       const m = window.__map;
       m.setView([12, -70], 3, { animate: true });

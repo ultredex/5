@@ -11,7 +11,7 @@ import vm from "node:vm";
 const here = dirname(fileURLToPath(import.meta.url));
 const pub = join(here, "../public");
 const app = readFileSync(join(pub, "app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 assert.match(app, /A\("\/geo\/postal\.json"\)/);
 const start = app.indexOf("var bndCap=");
 const end = app.indexOf("function ad(", start);

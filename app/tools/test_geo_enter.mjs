@@ -1,7 +1,9 @@
-// dex279: Enter in the geo picker goes to the top result, including a non-US
+// dex362: Enter in the geo picker goes to the top result, including a non-US
 // place whose row is still loading. Tokyo is subdivision:jp-13. London and
 // Chicago assert only that Enter opens the same id a click on the top row
 // opens. That id changes when place ranking changes, so it is not pinned.
+// Norristown + Enter opens Norristown borough, PA, not Norristown CDP in
+// Emanuel County, GA.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -143,7 +145,20 @@ try {
   const london = await enterMatchesClick("london");
   const chicago = await enterMatchesClick("chicago");
 
-  console.log(`geo enter: tokyo -> subdivision:jp-13; london Enter ${london.id} matches click on ${london.top}; chicago Enter ${chicago.id} matches click on ${chicago.top}`);
+  await reset();
+  await typeQuery("Norristown");
+  const norrisRows = await until((s) => !s.wait && s.items.some((it) => it.k === "x:muni:place:4254656") && s.items.some((it) => it.k === "x:muni:place:1355944"));
+  assert.match(norrisRows.items[0].t, /Norristown borough/i, "Norristown top " + JSON.stringify(norrisRows.items));
+  assert.doesNotMatch(norrisRows.items[0].t, /CDP|Emanuel/i, "Norristown top " + JSON.stringify(norrisRows.items));
+  await pressEnter();
+  const norris = await until((s) => arrived(s) && /Norristown/i.test(s.h1 + " " + s.ph + " " + s.crumbs));
+  const norrisId = placeId(norris.hash);
+  assert.equal(norrisId, "muni:place:4254656", JSON.stringify(norris));
+  assert.match(norris.h1 || norris.ph, /Norristown borough/);
+  assert.doesNotMatch(norris.h1 + " " + norris.ph + " " + norris.crumbs, /Emanuel|Norristown CDP/i, JSON.stringify(norris));
+  assert.match(norris.ph + " " + norris.crumbs + " " + norris.h1, /PA|Pennsylvania|Montgomery/i, JSON.stringify(norris));
+
+  console.log(`geo enter: tokyo -> subdivision:jp-13; london Enter ${london.id} matches click on ${london.top}; chicago Enter ${chicago.id} matches click on ${chicago.top}; Norristown -> ${norrisId}`);
 } finally {
   await page.close();
   await server.close();

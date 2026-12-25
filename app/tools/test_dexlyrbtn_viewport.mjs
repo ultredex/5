@@ -118,7 +118,7 @@ try {
   const a = await run(browser, server.port, 1280, 800);
   const b = await run(browser, server.port, 1440, 900);
   const c = await run(browser, server.port, 390, 844);
-  console.log("dex350 layer button viewport: 1280 " + JSON.stringify(a) + "; 1440 " + JSON.stringify(b) + "; 390 " + JSON.stringify(c));
+  console.log("dex362 layer button viewport: 1280 " + JSON.stringify(a) + "; 1440 " + JSON.stringify(b) + "; 390 " + JSON.stringify(c));
 } finally {
   await browser.close();
   await server.close();

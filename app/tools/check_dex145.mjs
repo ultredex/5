@@ -1,4 +1,4 @@
-// dex350: the committed public frontend. Asset ids are blake3(base64(bytes) +
+// dex362: the committed public frontend. Asset ids are blake3(base64(bytes) +
 // extension) truncated to 32 hex chars (the same function as deploy/dex135/hash.mjs).
 // SHA-256 locks those bytes without that dependency. app.js, app.css, and wadm.js
 // stay the editable sources. The hashed names index.html loads are the minified
@@ -14,19 +14,19 @@ const pub = join(dirname(fileURLToPath(import.meta.url)), "../public");
 
 const files = {
   "app.js": {
-    bytes: 466461,
-    sha256: "d8072285d77b34827f57c12722df4813535f1fd0f67c261a9b9a270488d15779",
-    blake3: "fe3485c4fcab35aa9f89e199ceee4d30",
+    bytes: 492628,
+    sha256: "3d5e42fd2320709121994f0cb354a0d3f530fcf575012e6a5c32a3aef9094332",
+    blake3: "d44c88795cc4bc5119f63e4cef5ab4f5",
   },
   "app.css": {
-    bytes: 117387,
-    sha256: "c5b76dc8dc71125538f1788474406c934e13180f367c50b2cfc14cc9e57102ea",
-    blake3: "fb7b7cc21e016acd8508177e4d027cc5",
+    bytes: 121892,
+    sha256: "96684f4cbe8213d15459019648c28802b6be96676d4c86d6029abad6f355e4ac",
+    blake3: "a8bbd91cf20c10b6159b170a19fcd9ad",
   },
   "index.html": {
     bytes: 7938,
-    sha256: "13d46efd29ff0e08a37c1a304ac3a469b05f315f2987a20895738f5daa02d87e",
-    blake3: "ef135a8b7609479cd5506752623b2a12",
+    sha256: "f81b778d596f8b76aec2055c9247c621148d9576acc936392487132639b5a436",
+    blake3: "36f3abaa89cbdfb4547be378ad1c9807",
   },
   "candidates.json": {
     bytes: 202642,
@@ -46,13 +46,13 @@ const files = {
 };
 
 const links = {
-  "app.dex350.b3db0662509a9b97894c6dc1a434907e.js": {
-    bytes: 408020,
-    sha256: "c5291041f6b911bcdfddfbf3abd0d9dc045bb650daffc28f539c187e94dfc9e1",
+  "app.dex362.19bcbfc4ac06d5114483593ce257a1cd.js": {
+    bytes: 426590,
+    sha256: "b26cc564b23b4b6085eb9edd74aa060162fdda8c51d42525f83943f004e8a7da",
   },
-  "app.dex256.f7b7ab5d2f2c646056c76eec068d9181.css": {
-    bytes: 87436,
-    sha256: "89d09528b5e6fa1d641ff32d09579c3855484b1dc642c397463e6a1e661dd834",
+  "app.dex361.ca4e2314ce36db35b12992ae8c477d82.css": {
+    bytes: 90835,
+    sha256: "a5f69f3ea0ba7c0107589e86fb590f6b7353a93c98b798008f10fb3eee874e07",
   },
 };
 
@@ -104,7 +104,7 @@ const html = readFileSync(join(pub, "index.html"), "utf8");
 for (const name of Object.keys(links)) {
   if (!html.includes("/" + name)) bad(`index.html missing /${name}`);
 }
-if (!html.includes("<!-- dex350 -->")) bad("index.html missing dex350 marker");
+if (!html.includes("<!-- dex362 -->")) bad("index.html missing dex362 marker");
 const wadmName = "wadm.dex279.60c70c1416c04b38e3629cbee270d44c.js";
 const wadmBuf = readFileSync(join(pub, "wadm.js"));
 const wadmMd5 = createHash("md5").update(wadmBuf).digest("hex");
@@ -120,7 +120,7 @@ if (cur.dv !== "udx046" || cur.v !== 1 || cur.manifest !== "/snap/udx046/manifes
 if (Object.keys(cur).length !== 4) bad("current.json has fields the live file does not");
 
 const js = readFileSync(join(pub, "app.js"), "utf8");
-if (!js.includes('Qo="dex350"')) bad("app.js build id is not dex350");
+if (!js.includes('Qo="dex362"')) bad("app.js build id is not dex362");
 if (js.includes("window.__udxFind")) bad("app.js defines window.__udxFind");
 for (const hit of shippedHookHits(js)) bad(`app.js has test hook ${hit}`);
 if (!js.includes('A("/gcities.json")')) bad("app.js does not load gcities.json");
@@ -157,4 +157,4 @@ if (failed) {
   console.error(`${failed} check(s) failed`);
   process.exit(1);
 }
-console.log("dex350 public frontend matches the hash lock");
+console.log("dex362 public frontend matches the hash lock");

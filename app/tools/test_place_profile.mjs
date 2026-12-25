@@ -12,8 +12,8 @@ const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
 const src = readFileSync(join(here, "../src/web/main.ts"), "utf8");
 
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.equal(app.includes("detail subset"), false);
 assert.equal(src.includes("detail subset"), false);
 assert.match(app, /Census functional status/);

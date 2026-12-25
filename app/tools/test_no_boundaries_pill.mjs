@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { openPage, startServer } from "./udx_page.mjs";
 
 const app = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 assert.equal(app.includes('["boundaries","Boundaries"]'), false, "Boundaries pill is still built");
 assert.match(app, /\["dots","Dots"\],\["heat","Heat map"\],\["bubbles","Bubbles"\]\]/);
 

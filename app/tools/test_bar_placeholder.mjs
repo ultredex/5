@@ -1,4 +1,4 @@
-// dex350: the search row never shows an institution logo. The 30px gutter
+// dex362: the search row never shows an institution logo. The 30px gutter
 // holds the Vote grid icon, and the closed label is All. A selected
 // logo is on #th2. The place bar (#th3) keeps a solid black geographic silhouette.
 import assert from "node:assert/strict";
@@ -11,7 +11,7 @@ const MCD = "/img/logos/mcdonalds-golden-arches.svg";
 const HOUSE = "M3 21h18";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 
 const server = await startServer();
 const page = await openPage(server.port, { find: false });
@@ -122,7 +122,7 @@ try {
   assert.equal(on.th1.w, 30);
   assert.equal(on.th2.w, 30);
 
-  console.log("dex350 bar slots: #th1 holds the grid icon; #th2 holds the logo; the place bar keeps the state silhouette");
+  console.log("dex362 bar slots: #th1 holds the grid icon; #th2 holds the logo; the place bar keeps the state silhouette");
 } finally {
   await page.close();
   await server.close();

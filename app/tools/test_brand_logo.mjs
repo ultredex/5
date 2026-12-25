@@ -11,7 +11,7 @@ const MCD = "/img/logos/mcdonalds-golden-arches.svg";
 const SBX = "/img/logos/starbucks-siren.svg";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 assert.match(app, /function _udxLocalLogo\(t\)/);
 assert.match(app, /mcdonalds-golden-arches\.svg/);
 assert.match(app, /starbucks-siren\.svg/);

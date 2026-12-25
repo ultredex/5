@@ -479,3 +479,38 @@ and 0023 to 0029 it loads 5 brands (47 thumbs, 92 change rows), leaves every oth
 brands out of `dex_api.v1_image`; that the line-717 condition as it is today drops all 5 and the proposed one passes all 5;
 that a rerun is a no-op, 0030 alone and then 0029 give one shared source row and 16 fair-use images, an already-thumbed
 Comfort Inn is left alone, and a wrong database fails closed. Nobody was contacted.
+
+# Brand logos, batch 7: eleven Marriott and Hilton brands (migration 0050)
+
+Written 2026-12-24 (America/New_York). Migration `migrations/0050_brand_logos_fair_use_marriott_hilton.sql`; files
+`app/public/img/logos/` (in the same patch; deploy them before the migration). Citations are only in the table below.
+
+## What changed
+
+Same policy, format and hosting as batches 5 and 6 (fair use for identification, `dex.image` url
+`https://ultredex.ultredex.workers.dev/img/logos/<brand>-logo.<sha8>.<svg|webp>`, `sha256` stored). The 11 brands had no
+logo image in production. Graduate by Hilton and Waldorf Astoria are also 0025 targets (Commons files); 0025 is not applied
+on production, and both migrations skip a brand that already has a thumb, so either order is safe.
+
+Not changed: Marriott Hotels & Resorts, Element Hotels, Fairfield by Marriott, Four Points by Sheraton, Le Méridien,
+Residence Inn by Marriott, W Hotels and the parent company "Marriott" already have a public Commons logo row in production
+that passes the exporter join on main. The live udx046 snapshot (built 2026-11-10) does not show the seven brands.
+
+Depends on `migrations/0028_fair_use_logo_public.sql` (checked by the migration), the files deployed, and the exporter
+condition that lets fair-use rows through (draft PR #175, not on main). Production does not have 0028 yet.
+
+## Loaded (11): migration 0050
+
+| Brand | License | Attribution | Source |
+|---|---|---|---|
+| City Express | fair-use (Marriott's own brand-logo icon font, glyph City_Express_New, converted to SVG) | © Marriott International, Inc.; trademark of Marriott International, Inc. | [mi-brand-logo-icons.svg](https://cache.marriott.com/aka-fonts/mi-brand-logo-icons/mi-brand-logo-icons.svg) |
+| Gaylord Hotels | fair-use (the brand's own current file) | © Marriott International, Inc.; trademark of Marriott International, Inc. | [gaylordhotels.com logo SVG](https://www.gaylordhotels.com/resourcefiles/svg-icons/gaylord-hotel-logo.svg) |
+| Marriott Vacation Club International | fair-use (the brand's own current file, 240 px WebP) | © Marriott Vacations Worldwide Corporation; trademark of Marriott Vacations Worldwide Corporation | [marriottvacationclubs.com MVC logo PNG](https://www.marriottvacationclubs.com/content/dam/tmvcs/Images/Logos/MVC_logo_black_16_9.png) |
+| The Luxury Collection | fair-use (Marriott's own brand-logo icon font, glyph TLC_black, converted to SVG) | © Marriott International, Inc.; trademark of Marriott International, Inc. | [mi-brand-logo-icons.svg](https://cache.marriott.com/aka-fonts/mi-brand-logo-icons/mi-brand-logo-icons.svg) |
+| Tribute Portfolio | fair-use (the brand's own current file) | © Marriott International, Inc.; trademark of Marriott International, Inc. | [tribute-portfolio.marriott.com header SVG](https://tribute-portfolio.marriott.com/wp-content/themes/tribute/assets/img/tribute-black.svg) |
+| Graduate by Hilton | fair-use (hilton.com brand asset GU.svg) | © Hilton Worldwide Holdings Inc.; trademark of Hilton Worldwide Holdings Inc. | [hilton.com GU.svg](https://www.hilton.com/modules/assets/svgs/logos/GU.svg) |
+| LXR Hotels & Resorts | fair-use (hilton.com brand asset OL.svg) | © Hilton Worldwide Holdings Inc.; trademark of Hilton Worldwide Holdings Inc. | [hilton.com OL.svg](https://www.hilton.com/modules/assets/svgs/logos/OL.svg) |
+| Motto by Hilton | fair-use (hilton.com brand asset UA.svg) | © Hilton Worldwide Holdings Inc.; trademark of Hilton Worldwide Holdings Inc. | [hilton.com UA.svg](https://www.hilton.com/modules/assets/svgs/logos/UA.svg) |
+| Signia by Hilton | fair-use (hilton.com brand asset SA.svg) | © Hilton Worldwide Holdings Inc.; trademark of Hilton Worldwide Holdings Inc. | [hilton.com SA.svg](https://www.hilton.com/modules/assets/svgs/logos/SA.svg) |
+| Tempo by Hilton | fair-use (hilton.com brand asset PO.svg) | © Hilton Worldwide Holdings Inc.; trademark of Hilton Worldwide Holdings Inc. | [hilton.com PO.svg](https://www.hilton.com/modules/assets/svgs/logos/PO.svg) |
+| Waldorf Astoria Hotels and Resorts | fair-use (hilton.com brand asset WA.svg) | © Hilton Worldwide Holdings Inc.; trademark of Hilton Worldwide Holdings Inc. | [hilton.com WA.svg](https://www.hilton.com/modules/assets/svgs/logos/WA.svg) |

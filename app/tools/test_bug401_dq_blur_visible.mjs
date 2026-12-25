@@ -1,4 +1,4 @@
-// dex350: Directory #dq stays visible after blur when it still has text,
+// dex362: Directory #dq stays visible after blur when it still has text,
 // and a visible round-trip re-syncs typing from #dq.value.trim().
 // Standalone and ?embed=1. Empty or whitespace clears drop typing and
 // restore the #instSum placeholder. Embed restoreState writes #dq from
@@ -14,8 +14,8 @@ import { startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(app, /function udxDqTypingSync\(/);
 
 const SNAP = `(() => {
@@ -34,7 +34,7 @@ const SNAP = `(() => {
     opacity: style ? style.opacity : "",
     pointerEvents: style ? style.pointerEvents : "",
     disabled: !!(dq && (dq.disabled || dq.readOnly)),
-    sum: sum ? (sum.innerText || "").replace(/\\s+/g, " ").trim() : "",
+    sum: sum ? (sum.textContent || "").replace(/\\s+/g, " ").trim() : "",
     sumVis: sumStyle ? sumStyle.visibility : "",
     cat: ((document.getElementById("catBtn") || {}).textContent || "").replace(/\\s+/g, " ").trim(),
     active: document.activeElement && document.activeElement.id,
@@ -74,15 +74,6 @@ async function openGovernment(page, embed) {
     const dq = document.getElementById("dq");
     if (dq) dq.blur();
   });
-  await sleep(140);
-  await page.evaluate(() => document.getElementById("catBtn").click());
-  await sleep(140);
-  await page.evaluate(() => {
-    const all = document.querySelector('#catMenu .mi[data-a="all"]');
-    if (all) all.click();
-  });
-  await sleep(180);
-  await page.evaluate(() => document.getElementById("catBtn").click());
   await sleep(140);
   await page.evaluate(() => {
     const gov = [...document.querySelectorAll("#catMenu .mi")].find((el) => /^Government/.test((el.textContent || "").trim()));
@@ -148,7 +139,8 @@ async function exercise(browser, base, embed) {
     await openGovernment(page, embed);
     const opened = await page.evaluate(SNAP);
     assert.equal(opened.fltfs, true, label + " filter open");
-    assert.match(opened.cat, /Government/, label + " Government " + opened.cat);
+    assert.equal(opened.cat, "Government", label + " parent row " + opened.cat);
+    assert.match(opened.sum, /select institution/, label + " Government " + opened.sum);
 
     await typeDq(page, "senate");
     await blurDq(page);

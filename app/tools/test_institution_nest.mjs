@@ -1,4 +1,4 @@
-// dex350: the institution field lists institutions nested in the category.
+// dex362: the institution field lists institutions nested in the category.
 // A parent with children adds one subsidiary step and lists only those
 // children. The category menu opens from the category row. The institution
 // button still opens and closes that sheet.
@@ -12,7 +12,7 @@ import { startServer } from "./udx_page.mjs";
 const CHROME = process.env.CHROME || "/opt/google/chrome/chrome";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 assert.equal(app.includes('q!=="catMenu"&&at("catMenu")'), false, "opening the institution sheet still opens the category menu");
 
 const parAt = app.indexOf("var UdxPar=") + "var UdxPar=".length;
@@ -144,24 +144,35 @@ function genericMenu(snap) {
 try {
   for (const width of WIDTHS) {
     await boot(width);
-    await evaluate(`document.getElementById("instLbl").click()`);
+    await evaluate(`document.getElementById("bInst").click()`);
+    await evaluate(`new Promise((res, rej) => {
+      const t0 = Date.now();
+      const t = setInterval(() => {
+        const menu = document.getElementById("catMenu");
+        const open = menu && !menu.hidden && /Government/.test(menu.innerText || "") && !/\bPeople\b/.test(menu.innerText || "");
+        if (document.body.classList.contains("fltfs") && open) { clearInterval(t); res(1); }
+        else if (Date.now() - t0 > 15000) {
+          clearInterval(t);
+          rej(new Error("top menu fltfs " + document.body.classList.contains("fltfs")));
+        }
+      }, 50);
+    })`);
+    await evaluate(`document.querySelector('#catMenu .mi[data-a="fam:company"]').click()`);
     await evaluate(`new Promise((res, rej) => {
       const t0 = Date.now();
       const t = setInterval(() => {
         const n = document.querySelectorAll("#list li[data-id]").length;
-        const focused = document.activeElement && document.activeElement.id === "dq";
-        if (document.body.classList.contains("fltfs") && focused && n > 0) { clearInterval(t); res(n); }
+        if (document.body.classList.contains("fltfs") && n > 0 && document.getElementById("catMenu").hidden) { clearInterval(t); res(n); }
         else if (Date.now() - t0 > 15000) {
           clearInterval(t);
-          rej(new Error("institution list " + n + " fltfs " + document.body.classList.contains("fltfs") + " active " + (document.activeElement && document.activeElement.id)));
+          rej(new Error("institution list " + n));
         }
       }, 50);
     })`);
     const focused = await evaluate(SNAP);
     assert.equal(focused.fltfs, true, width + " institution focus did not open the sheet");
     assert.equal(focused.pressed, "true", width + " institution button");
-    assert.equal(focused.active, "dq", width + " institution field is not focused");
-    assert.equal(focused.menuHidden, true, width + " category menu opened on focus");
+    assert.equal(focused.menuHidden, true, width + " category menu stayed open after Companies");
     assert.equal(genericMenu(focused), false, width + " generic category menu is showing");
     assert.equal(focused.cat.hidden, false, width + " category row is hidden");
     assert.equal(focused.geo.hidden, false, width + " institution row is hidden");
@@ -172,6 +183,7 @@ try {
     const leaf = focused.ids.find((id) => /^(ipeds|wikidata|school|church):/.test(id) && !kidsOf[id] && !udxPar[id])
       || kidsOf[parentId].find((id) => !kidsOf[id]);
 
+    await evaluate(`document.getElementById("instLbl").click()`);
     await evaluate(`document.getElementById("dq").value = "zzzznotaninstitution"; document.getElementById("dq").dispatchEvent(new Event("input", { bubbles: true }))`);
     await evaluate(`new Promise((res, rej) => {
       const t0 = Date.now();
@@ -207,14 +219,12 @@ try {
     })`);
     const reopened = await evaluate(SNAP);
     assert.equal(reopened.fltfs, true, width + " filter button did not reopen the sheet");
-    assert.equal(reopened.menuHidden, true, width + " filter button opened the category menu");
+    assert.equal(reopened.menuHidden, true, width + " Companies reopen opened the top category menu");
     assert.ok(reopened.n > 0, width + " reopened sheet has no institution list");
-
     await evaluate(`document.getElementById("catBtn").click()`);
-    await evaluate("new Promise(r => setTimeout(r, 100))");
-    const choosing = await evaluate(SNAP);
-    assert.equal(choosing.menuHidden, false, width + " category row did not open the menu");
-    assert.ok(/People/.test(choosing.menuText) && /Government/.test(choosing.menuText), width + " category menu is " + choosing.menuText);
+    const stepped = await evaluate(SNAP);
+    assert.equal(stepped.fltfs, true, width + " Companies row closed the sheet instead of stepping up");
+    assert.equal(stepped.menuHidden, false, width + " Companies row did not return to the top category list");
     await evaluate(`document.getElementById("catBtn").click()`);
     const dismissed = await evaluate(SNAP);
     assert.equal(dismissed.fltfs, false, width + " [all] did not collapse the sheet");
@@ -223,12 +233,13 @@ try {
     await evaluate(`new Promise((res, rej) => {
       const t0 = Date.now();
       const t = setInterval(() => {
-        if (document.body.classList.contains("fltfs") && document.querySelectorAll("#list li[data-id]").length > 0) { clearInterval(t); res(1); }
+        const menu = document.getElementById("catMenu");
+        if (document.body.classList.contains("fltfs") && menu && !menu.hidden) { clearInterval(t); res(1); }
         else if (Date.now() - t0 > 10000) { clearInterval(t); rej(new Error("filter reopen after all")); }
       }, 40);
     })`);
 
-    await evaluate(`window.__udxSetParent(${JSON.stringify(parentId)})`);
+    await evaluate(`(() => { const m = document.getElementById("catMenu"); if (m) m.hidden = true; window.__udxSetParent(${JSON.stringify(parentId)}); })()`);
     await evaluate(`new Promise((res, rej) => {
       const t0 = Date.now();
       const t = setInterval(() => {
@@ -261,7 +272,7 @@ try {
     } else {
       assert.equal(alone.sub.hidden, true, width + " a leaf institution grew a subsidiary row " + leaf);
     }
-    console.log(`dex350 institution nest ${width}: ${focused.n} institutions, ${subs.n} subsidiaries of ${parentId}, leaf ${leaf}`);
+    console.log(`dex362 institution nest ${width}: ${focused.n} institutions, ${subs.n} subsidiaries of ${parentId}, leaf ${leaf}`);
   }
 } finally {
   try { browser.close(); } catch {}

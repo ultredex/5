@@ -1,4 +1,4 @@
-// dex350: the 51 state flag images stay off the network until state outlines
+// dex362: the 51 state flag images stay off the network until state outlines
 // paint. After that they load with a non-zero naturalWidth and no page errors.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -10,8 +10,8 @@ import { startServer } from "./udx_page.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, "../public/app.js"), "utf8");
 const html = readFileSync(join(here, "../public/index.html"), "utf8");
-assert.match(app, /Qo="dex350"/);
-assert.match(html, /<!-- dex350 -->/);
+assert.match(app, /Qo="dex362"/);
+assert.match(html, /<!-- dex362 -->/);
 assert.match(app, /udxAfterOutlines\(udxPromote\)/);
 assert.match(app, /\/img\/stateflags\//);
 

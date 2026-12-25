@@ -1,4 +1,4 @@
-// dex350: School district follows v4. On the United States view, v4 loads
+// dex362: School district follows v4. On the United States view, v4 loads
 // /data/ussch.js and draws the district lines. Ultredex keeps its per-state
 // us-school-unified-2024 files, and those files load for every state in view
 // even below zoom 7 with 10 or more states on screen. US House now loads
@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 
 const app = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/app.js"), "utf8");
-assert.match(app, /Qo="dex350"/);
+assert.match(app, /Qo="dex362"/);
 const start = app.indexOf("var bndCap=");
 const end = app.indexOf("function ad(", start);
 assert.ok(start > 0 && end > start, "viewport boundary loader missing");
@@ -143,4 +143,4 @@ sandbox.C.cur = "schools";
 await sandbox.rd();
 assert.deepEqual(calls, ["geo/us-school-unified-2024/42.json.gz"], "one selected state still loads that state's school file");
 
-console.log("dex350 school districts: US view loads every state school file; US House loads congressional files; state house loads state house files");
+console.log("dex362 school districts: US view loads every state school file; US House loads congressional files; state house loads state house files");
