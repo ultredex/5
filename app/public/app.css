@@ -2222,3 +2222,53 @@ html body.d096.udx-gq-on #geoMenu {
   max-width: none !important;
   z-index: 1300 !important;
 }
+#instHier {
+  display: none;
+}
+html body.d096.fltfs.udx-inst-stack #instHier {
+  display: block !important;
+  position: fixed !important;
+  top: calc(var(--sat) + 49px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1292 !important;
+  background: #fff !important;
+  border-bottom: 1px solid rgba(28, 25, 23, .12);
+  max-height: 40vh;
+  overflow: auto;
+}
+html body.d096.fltfs.udx-inst-stack #instHier[hidden] {
+  display: none !important;
+}
+html body.d096 #instHier .udx-anc {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px 0 54px;
+  border: 0;
+  border-bottom: 1px solid rgba(28, 25, 23, .08);
+  background: #fff;
+  color: #1c1917;
+  font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+html body.d096 #instHier .udx-anc.on {
+  background: #f5f5f4;
+}
+html body.d096.fltfs.udx-inline-inst.udx-inst-stack .panel,
+html body.d096.listv.fltfs.udx-inline-inst.udx-inst-stack:not(.srchfs):not(.geofs) .panel {
+  top: calc(var(--sat) + 49px + var(--udx-stack-h, 0px)) !important;
+}
+html body.d096.fltfs.udx-inline-inst.udx-inst-stack #catMenu:not([hidden]) {
+  top: calc(var(--sat) + 49px + var(--udx-stack-h, 0px)) !important;
+}
+html body.d096.fltfs #list li.udx-self {
+  min-height: 64px;
+  background: #fff;
+}
+html body.d096.fltfs #list .mh[data-hier][hidden] {
+  display: none !important;
+}

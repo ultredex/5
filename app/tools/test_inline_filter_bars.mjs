@@ -172,7 +172,7 @@ async function check(view, embed) {
       const row = [...document.querySelectorAll("#list li[data-id]")].find((el) => ((el.querySelector(".nm") || {}).textContent || "").trim() === "Marriott");
       row?.click();
     });
-    await page.waitForFunction(() => /Marriott/.test(document.querySelector("#vtitle .udxBarLab")?.textContent || "") && !document.body.classList.contains("udx-iq-on"), null, { timeout: 8000 });
+    await page.waitForFunction(() => [...document.querySelectorAll("#instHier .udx-anc")].map((el) => el.textContent.trim()).includes("Marriott"), null, { timeout: 8000 });
     await page.locator("#iq").click({ force: true });
     await page.waitForFunction(() => document.activeElement?.id === "iq" && document.getElementById("iq")?.value === "", null, { timeout: 4000 });
     await page.locator("#iq").press("Escape");
