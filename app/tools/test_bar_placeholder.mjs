@@ -44,7 +44,8 @@ async function bars() {
       search: document.getElementById("vtitle").textContent,
       ph: document.getElementById("dq").placeholder,
       place: document.getElementById("gq").placeholder,
-      name: document.getElementById("instSum").textContent,
+      name: (document.querySelector("#vtitle .udxBarLab") || document.getElementById("instSum")).textContent,
+      geo: document.getElementById("instSum").textContent,
       vx: x("vtitle"),
       ix: x("instLbl"),
       th1: slot("th1"),
@@ -62,7 +63,8 @@ try {
   assert.equal(empty.list, false);
   assert.equal(empty.search, "All");
   assert.equal(empty.ph, "[select institution]");
-  assert.equal(empty.name, "United States");
+  assert.equal(empty.name, "All");
+  assert.equal(empty.geo, "United States");
   assert.equal(empty.th1.svg, true);
   assert.equal(empty.th1.src, "");
   assert.equal(empty.th1.html.includes("udx-grid"), true);
@@ -102,23 +104,24 @@ try {
   let picked = null;
   for (let i = 0; i < 50; i++) {
     picked = await bars();
-    if (picked.name === "McDonald's" && picked.list && picked.th2.src === MCD && !picked.th1.src) break;
+    if (picked.name === "McDonald's" && picked.list && !picked.th1.src) break;
     await sleep(100);
   }
   assert.equal(picked.name, "McDonald's");
   assert.equal(picked.list, true, "directory list");
   assert.equal(picked.th1.src, "");
   assert.equal(picked.th1.html.includes("<img"), false, "search bar has no logo while the institution row shows it");
-  assert.equal(picked.th2.src, MCD);
   await page.evaluate(`__udxSheet(false); document.getElementById("bBack").click()`);
   await sleep(80);
   const on = await bars();
   assert.equal(on.name, "McDonald's");
+  assert.equal(on.geo, "Pennsylvania");
   assert.equal(on.srch, false);
   assert.equal(on.list, false);
   assert.equal(on.th1.src, "");
   assert.equal(on.th1.html.includes("<img"), false, "collapsed search row leaked the logo");
-  assert.equal(on.th2.src, MCD);
+  assert.notEqual(on.th2.src, MCD, "collapsed geo row kept the institution logo");
+  assert.equal(/stateflags|\/img\/flags\//.test(on.th2.src + on.th2.html), true, "collapsed geo row shows the place flag " + on.th2.src);
   assert.equal(on.th1.w, 30);
   assert.equal(on.th2.w, 30);
 

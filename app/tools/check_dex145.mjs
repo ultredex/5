@@ -14,19 +14,19 @@ const pub = join(dirname(fileURLToPath(import.meta.url)), "../public");
 
 const files = {
   "app.js": {
-    bytes: 492628,
-    sha256: "3d5e42fd2320709121994f0cb354a0d3f530fcf575012e6a5c32a3aef9094332",
-    blake3: "d44c88795cc4bc5119f63e4cef5ab4f5",
+    bytes: 507834,
+    sha256: "5868bf787bfa2856b55b9c4fb8f2ec67a84a40efc54505ce1a8307a7eab927e1",
+    blake3: "ec1781ade0da4c8b59917b2e96e69a3a",
   },
   "app.css": {
-    bytes: 121892,
-    sha256: "96684f4cbe8213d15459019648c28802b6be96676d4c86d6029abad6f355e4ac",
-    blake3: "a8bbd91cf20c10b6159b170a19fcd9ad",
+    bytes: 126203,
+    sha256: "5f8185aa7cdc9c3f3b2d844e1923765c7b43cef965630ebd34cd7e0a2d68ea7a",
+    blake3: "b47879f47be4bf244186789d97f25869",
   },
   "index.html": {
     bytes: 7938,
-    sha256: "f81b778d596f8b76aec2055c9247c621148d9576acc936392487132639b5a436",
-    blake3: "36f3abaa89cbdfb4547be378ad1c9807",
+    sha256: "35792de16e58726ef639efca72e168292e2de85d7343d4c0f9be28d99bcca1da",
+    blake3: "34bc735d88c0beeed1450ef62d923d0c",
   },
   "candidates.json": {
     bytes: 202642,
@@ -46,13 +46,13 @@ const files = {
 };
 
 const links = {
-  "app.dex362.19bcbfc4ac06d5114483593ce257a1cd.js": {
-    bytes: 426590,
-    sha256: "b26cc564b23b4b6085eb9edd74aa060162fdda8c51d42525f83943f004e8a7da",
+  "app.dex362.6a7881b04ae9e781230e17ef99c9031b.js": {
+    bytes: 435813,
+    sha256: "bb4f097428971a0ba4315a101784bbaba8934610dd3a44aa18fb76e9d1d47941",
   },
-  "app.dex361.ca4e2314ce36db35b12992ae8c477d82.css": {
-    bytes: 90835,
-    sha256: "a5f69f3ea0ba7c0107589e86fb590f6b7353a93c98b798008f10fb3eee874e07",
+  "app.dex361.c942f7973a8e234f0d3443885234c874.css": {
+    bytes: 94533,
+    sha256: "d821694198eade2f2c43760aab00ff2df1d3ca616d1fbaef397c34e5edc02b9e",
   },
 };
 

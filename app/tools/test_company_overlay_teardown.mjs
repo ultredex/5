@@ -49,7 +49,7 @@ async function overlay(page) {
       }
     }
     return {
-      inst: (document.getElementById("instSum") || {}).textContent || "",
+      inst: ((document.querySelector("#vtitle .udxBarLab") || document.getElementById("instSum") || {}).textContent || "").trim(),
       layer: document.body.dataset.dexLayer || "",
       legendHidden: !leg || leg.hidden,
       legend: leg ? (leg.innerText || "").replace(/\s+/g, " ").trim() : "",
@@ -79,7 +79,7 @@ async function pick(page, brand) {
   }, brand.q);
   await page.waitForFunction((id) => document.querySelector(`#list li[data-id="${id}"]`), brand.id, { timeout: 15000 });
   await page.locator(`#list li[data-id="${brand.id}"]`).click();
-  await page.waitForFunction((name) => ((document.getElementById("instSum") || {}).textContent || "").includes(name), brand.name, { timeout: 15000 });
+  await page.waitForFunction((name) => ((document.querySelector("#vtitle .udxBarLab") || {}).textContent || "").includes(name), brand.name, { timeout: 15000 });
 }
 
 async function showMap(page, mobile) {
@@ -178,7 +178,7 @@ async function goHome(page) {
     location.hash = "";
   });
   await page.waitForFunction(() => {
-    const inst = (document.getElementById("instSum") || {}).textContent || "";
+    const inst = ((document.querySelector("#vtitle .udxBarLab") || {}).textContent || "").trim();
     const hash = location.hash || "";
     let dex = "";
     const m = /#s=([A-Za-z0-9_-]+)/.exec(hash);

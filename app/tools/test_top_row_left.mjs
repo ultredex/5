@@ -1,7 +1,7 @@
 // dex362: Directory top-row left side matches the v4 Vote tab.
 // Grid icon in the 30px slot, closed label "All" at 16px / 600 /
 // rgb(28, 25, 23) / x=52, on standalone and ?embed=1, mobile and desktop.
-// Clicking the label still opens #q. Typing searches the directory.
+// Clicking the label focuses the inline Institution input. The search button still opens #q.
 // Second-row geo label starts at x=52, matching Vote. Bar heights stay 49 / 50.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -19,7 +19,7 @@ assert.match(app, /Qo="dex362"/);
 assert.match(html, /<!-- dex362 -->/);
 assert.match(app, /n\.innerHTML="All"/);
 assert.match(app, /udx-grid/);
-assert.match(app, /f\("vtitle"\)\.addEventListener\("click",\(\)=>Ot\(!0\)\)/);
+assert.match(app, /f\("vtitle"\)\.addEventListener\("click"/);
 assert.match(app, /e\.placeholder=t\?"\[search people\]":"Search"/);
 assert.match(css, /html body\.d096:not\(\.srchfs\) #barSearch > #vtitle \{\n  font-size: 16px !important;\n  font-weight: 600 !important;\n  color: rgb\(28, 25, 23\) !important;/);
 assert.match(css, /html:not\(\.udx-embed\) body\.d096:not\(\.srchfs\) #barSearch > #th1 \{\n  margin-right: 10px !important;/);
@@ -35,7 +35,7 @@ const MEASURE = `(() => {
     r.setEnd(n, Math.min(1, n.textContent.length));
     return Math.round(r.getBoundingClientRect().x * 10) / 10;
   };
-  const vt = document.getElementById("vtitle");
+  const vt = document.querySelector("#vtitle .udxBarLab") || document.getElementById("vtitle");
   const th1 = document.getElementById("th1");
   const svg = th1 && th1.querySelector("svg.udx-grid");
   const icon = svg && svg.getBoundingClientRect();
@@ -65,7 +65,7 @@ const MEASURE = `(() => {
 async function waitReady(page) {
   await page.waitForFunction(() => document.body && document.body.dataset.ready === "1", null, { timeout: 20000 });
   await page.waitForFunction(() => {
-    const vt = document.getElementById("vtitle");
+    const vt = document.querySelector("#vtitle .udxBarLab") || document.getElementById("vtitle");
     const svg = document.querySelector("#th1 svg.udx-grid");
     return vt && vt.textContent.trim() === "All" && svg && svg.getBoundingClientRect().width > 1;
   }, null, { timeout: 10000 });
@@ -110,6 +110,12 @@ try {
         assertLeft(snap, embed, label);
 
         await page.click("#vtitle");
+        await page.waitForFunction(() => document.activeElement?.id === "iq" && document.getElementById("iq").value === "", null, { timeout: 5000 });
+        assert.equal(await page.evaluate(() => document.body.classList.contains("srchfs")), false, label + " institution tap opened directory search");
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(() => (document.querySelector("#vtitle .udxBarLab")?.textContent || document.getElementById("vtitle").textContent || "").trim() === "All", null, { timeout: 4000 });
+
+        await page.click("#bSearch");
         await page.waitForFunction(() => document.body.classList.contains("srchfs"), null, { timeout: 5000 });
         const q = page.locator("#q");
         await q.waitFor({ state: "visible", timeout: 5000 });

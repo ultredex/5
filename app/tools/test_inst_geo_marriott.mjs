@@ -47,31 +47,29 @@ async function checkMode(embed) {
   try {
     await boot(page, embed);
 
-    await page.locator("#instLbl").click();
-    await page.waitForFunction(() => {
-      const dq = document.getElementById("dq");
-      const inst = document.getElementById("instLbl");
-      return document.activeElement === dq && inst.contains(document.activeElement) && getComputedStyle(dq).opacity === "1";
-    }, null, { timeout: 5000 });
+    await page.locator("#iq").click({ force: true });
+    await page.waitForFunction(() => document.activeElement?.id === "iq" && document.getElementById("iq").value === "", null, { timeout: 5000 });
     const focused = await page.evaluate(() => ({
       active: document.activeElement?.id || "",
-      inInst: document.getElementById("instLbl").contains(document.activeElement),
-      gqActive: document.activeElement?.id === "gq",
+      inInst: document.getElementById("vtitle").contains(document.activeElement),
+      gqActive: document.activeElement?.id === "gq" || document.activeElement?.id === "gqRow",
     }));
-    assert.equal(focused.active, "dq", label + " active element " + focused.active);
+    assert.equal(focused.active, "iq", label + " active element " + focused.active);
     assert.equal(focused.inInst, true, label + " caret is not inside the Inst field");
-    assert.equal(focused.gqActive, false, label + " Inst tap focused the bottom Geo input");
+    assert.equal(focused.gqActive, false, label + " Inst tap focused the Geo input");
 
     await page.keyboard.type("Marriott");
-    await page.waitForFunction(() => document.getElementById("dq")?.value === "Marriott", null, { timeout: 4000 });
+    await page.waitForFunction(() => document.getElementById("iq")?.value === "Marriott", null, { timeout: 4000 });
     const typed = await page.evaluate(() => ({
-      dq: document.getElementById("dq").value,
+      dq: document.getElementById("iq").value,
       gq: document.getElementById("gq").value,
+      gqRow: document.getElementById("gqRow").value,
       active: document.activeElement?.id || "",
     }));
     assert.equal(typed.dq, "Marriott", label + " Inst field " + typed.dq);
     assert.equal(typed.gq, "", label + " Inst typing leaked into Geo: " + typed.gq);
-    assert.equal(typed.active, "dq", label + " typing left the Inst field");
+    assert.equal(typed.gqRow, "", label + " Inst typing leaked into the Geo bar: " + typed.gqRow);
+    assert.equal(typed.active, "iq", label + " typing left the Inst field");
     await page.screenshot({ path: join(shots, `dex362-inst-marriott-${label}-390x844.png`) });
 
     await page.waitForFunction(() => {
@@ -111,19 +109,19 @@ async function checkMode(embed) {
     });
     await page.waitForFunction(() => /Pennsylvania/.test(document.getElementById("gq")?.placeholder || ""), null, { timeout: 8000 });
 
-    await page.locator("#instLbl").click();
+    await page.locator("#iq").click({ force: true });
     await page.waitForTimeout(200);
     await page.evaluate(() => {
-      const dq = document.getElementById("dq");
-      dq.focus();
-      dq.value = "Marriott";
-      dq.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: "Marriott" }));
+      const iq = document.getElementById("iq");
+      iq.focus();
+      iq.value = "Marriott";
+      iq.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: "Marriott" }));
     });
     await page.waitForFunction(() => [...document.querySelectorAll("#list li[data-id] .nm")].some((el) => (el.textContent || "").trim() === "Courtyard by Marriott"), null, { timeout: 8000 });
     await page.evaluate(() => document.querySelector('#list li[data-id="wikidata:Q1053170"]')?.click());
     await page.waitForFunction(() => document.querySelectorAll("#locList .lrow").length > 0, null, { timeout: 15000 });
     const picked = await page.evaluate(() => ({
-      inst: ((document.querySelector("#instSum .lbl") || {}).textContent || "").trim(),
+      inst: ((document.querySelector("#vtitle .udxBarLab") || {}).textContent || "").trim(),
       locN: document.querySelectorAll("#locList .lrow").length,
       locs: [...document.querySelectorAll("#locList .lrow")].slice(0, 6).map((el) => (el.innerText || "").replace(/\s+/g, " ").trim()),
       subN: document.getElementById("subN")?.textContent || "",
