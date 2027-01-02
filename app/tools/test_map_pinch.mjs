@@ -1,9 +1,9 @@
 // dex279: a trackpad pinch over the map zooms the map, anchored at the cursor,
 // and does not zoom the page. Chromium/Edge/Firefox deliver that pinch as a
-// wheel event with ctrlKey. Safari delivers gesturestart/change/end. A wheel
-// without ctrlKey still pans. The same pinch on a fixed bar or round button
-// is handled too. A ctrl+wheel on the list is left alone. Finger pinch stays
-// on Leaflet touchZoom.
+// wheel event with ctrlKey. Safari delivers gesturestart/change/end. A mouse
+// wheel or trackpad scroll over the map also zooms. The same pinch on a fixed
+// bar or round button is handled too. A ctrl+wheel on the list is left alone.
+// Finger pinch stays on Leaflet touchZoom.
 import assert from "node:assert/strict";
 import { lstatSync, mkdirSync, readFileSync, readlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -113,6 +113,8 @@ const PROBE = `(() => {
     prevented: panPrevented, dz: zoom() - zPan,
     dx: p1.x - p0.x, dy: p1.y - p0.y,
   };
+  map.setZoom(zPan, { animate: false });
+  map.setView([cPan.lat, cPan.lng], zPan, { animate: false });
 
   const j = je();
   const expected = 120 / (j * 60);
@@ -205,9 +207,7 @@ function check(engine, r) {
   sameBars(r.bars0, r.bars1);
 
   assert.equal(r.pan.prevented, true, engine + " plain wheel default not prevented");
-  near(r.pan.dz, 0, 1e-6, engine + " plain wheel changed zoom");
-  near(r.pan.dx, -30, 2, engine + " pan x");
-  near(r.pan.dy, -180, 2, engine + " pan y");
+  assert.ok(r.pan.dz < -0.05, engine + " plain wheel did not zoom out");
 
   assert.equal(r.wheel.prevented, true, engine + " ctrl+wheel default not prevented");
   near(r.wheel.dz, r.wheel.expected, 0.05, engine + " ctrl+wheel zoom");
@@ -238,7 +238,7 @@ function check(engine, r) {
   console.log(
     `${engine}: ctrl+wheel dz ${r.wheel.dz.toFixed(3)} (je ${r.je}) anchor ${r.wheel.px.toFixed(2)}px; ` +
     `gesture dz ${r.gesture.dz.toFixed(3)} anchor ${r.gesture.px.toFixed(2)}px; ` +
-    `pan ${r.pan.dx.toFixed(1)},${r.pan.dy.toFixed(1)}; ` +
+    `wheel dz ${r.pan.dz.toFixed(3)}; ` +
     `bar pinch dz ${r.overlayWheel.dz.toFixed(3)}; button gesture dz ${r.overlayGesture.dz.toFixed(3)}; ` +
     `outside prevented ${r.outside.prevented}; scale ${r.scale1}; touchZoom on`,
   );
@@ -317,4 +317,4 @@ try {
   await server.close();
 }
 
-console.log("dex279 map pinch: chromium ctrl+wheel and webkit gesture both zoom the map; plain wheel pans; outside wheel is not hijacked");
+console.log("dex279 map pinch: chromium ctrl+wheel and webkit gesture both zoom the map; plain wheel zooms; outside wheel is not hijacked");
