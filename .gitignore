@@ -46,6 +46,9 @@ app/public/muni-gov/
 app/public/geo/uszip*.json.gz
 
 # Fetched ZCTA pin (ge0r9b/v3 v3/app/public/data/uszcta.js). Not committed.
+# US ZCTA5 outline PMTiles. Built by tools/postal/build_us_zcta_pmtiles.sh.
+data/postal/zcta-pmtiles/
+
 data/postal/cache/
 
 # Fetched past-year state legislative lines (ge0r9b/v4). Not committed.
