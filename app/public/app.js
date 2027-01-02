@@ -942,6 +942,8 @@ function udxV4Handoff(){
     i.gc = "";
     i.gd = "";
     i.gl = "";
+    udxMuniPick = "";
+    udxMuniLab = "";
     udxLegShape = null;
     clearSearchBox();
     Re(row.i, true);
@@ -2000,6 +2002,7 @@ udxEmbedDqSync();
   let geoPrior = null;
   let instPicked = 0;
   let geoPicked = 0;
+  let instFocusAt = 0;
   let geoMenuHome = null;
 
   function dirOpen(){
@@ -2096,18 +2099,12 @@ udxEmbedDqSync();
   }
   function openInst(){
     if (!dirOpen() && !document.body.classList.contains("udx-inline-inst")) return;
+    instFocusAt = Date.now();
     document.body.classList.add("udx-inline-inst");
     document.body.classList.remove("udx-gq-on", "udx-iq-on");
     closeGeoMenu(false);
     const dq = f("dq");
     const lbl = f("instLbl");
-    if (lbl) lbl.classList.add("typing");
-    if (dq && document.activeElement !== dq) {
-      dq.value = "";
-      dq.placeholder = "";
-    } else if (dq) {
-      dq.placeholder = "";
-    }
     if (document.body.classList.contains("srchfs")) Ot(false);
     if (!document.body.classList.contains("fltfs")) udxFlt(true, true);
     else {
@@ -2115,10 +2112,21 @@ udxEmbedDqSync();
       if (udxMenuTop()) at("catMenu");
     }
     if (udxMenuTop()) at("catMenu");
+    if (lbl) lbl.classList.add("typing");
+    if (dq && document.activeElement !== dq) {
+      dq.value = "";
+      dq.placeholder = "";
+    } else if (dq) {
+      dq.placeholder = "";
+    }
     document.body.classList.toggle("udx-iq-menu", !!udxMenuTop() && !(dq && dq.value.trim()));
-    if (dq) {
+    if (dq && document.activeElement !== dq) {
       try { dq.focus({ preventScroll: true }); } catch (e) { try { dq.focus(); } catch (err) {} }
-      requestAnimationFrame(() => { try { dq.focus({ preventScroll: true }); } catch (e) {} });
+      requestAnimationFrame(() => {
+        if (document.body.classList.contains("udx-inline-inst") && document.activeElement !== dq) {
+          try { dq.focus({ preventScroll: true }); } catch (e) {}
+        }
+      });
     }
   }
   function closeInst(restore){
@@ -2275,7 +2283,8 @@ udxEmbedDqSync();
     if (t.closest("#barGeo") && !t.closest("#geoMenu, #bInst, #bGeo, #instX")) {
       if (!instPrior) instPrior = snapInst();
       instPicked = 0;
-      openInst();
+      // Let native tap/click focus #dq on iOS WebKit instead of mutating DOM during pointerdown
+      return;
     }
   }, true);
 
@@ -2346,14 +2355,14 @@ udxEmbedDqSync();
   document.addEventListener("click", (ev) => {
     const t = ev.target;
     if (!t || !t.closest) return;
-    if (!sheetInst() && dirOpen() && t.closest("#barGeo") && !t.closest("#bInst, #geoMenu, #bGeo, #instX")) {
-      if (t.id === "dq" || (t.closest && t.closest("#dq"))) {
-        if (!document.body.classList.contains("fltfs") || !document.body.classList.contains("udx-inline-inst")) openInst();
-        return;
-      }
-      ev.preventDefault();
+    if (!sheetInst() && (dirOpen() || document.body.classList.contains("udx-inline-inst")) && t.closest("#barGeo") && !t.closest("#bInst, #geoMenu, #bGeo, #instX")) {
       ev.stopPropagation();
       if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      if (t.id === "dq" || (t.closest && t.closest("#dq"))) {
+        const lbl = f("instLbl");
+        if (!document.body.classList.contains("fltfs") || !document.body.classList.contains("udx-inline-inst") || (lbl && !lbl.classList.contains("typing"))) openInst();
+        return;
+      }
       if (!instPrior) instPrior = snapInst();
       instPicked = 0;
       openInst();
@@ -2416,10 +2425,13 @@ udxEmbedDqSync();
     if (!t) return;
     if (t.id === "dq" || t.id === INST_ID) {
       setTimeout(() => {
-        if (document.activeElement && (document.activeElement.id === "dq" || document.activeElement.id === INST_ID || (document.activeElement.closest && document.activeElement.closest("#list, #catMenu, #barGeo, #instHier, #locList")))) return;
         const dq = f("dq");
+        if (Date.now() - instFocusAt < 300) return;
+        if (document.activeElement && (document.activeElement.id === "dq" || document.activeElement.id === INST_ID || (document.activeElement.closest && document.activeElement.closest("#list, #catMenu, #barGeo, #instHier, #locList")))) return;
+        if (typeof Qt === "function" && Qt()) return;
         const empty = !dq || !String(dq.value || "").trim();
-        closeInst(empty && !instPicked);
+        if (!empty) return;
+        closeInst(!instPicked);
       }, 140);
     } else if (t.id === GEO_ID) {
       setTimeout(() => {

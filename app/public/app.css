@@ -2343,6 +2343,26 @@ html body.d096 #barGeo > #instLbl #instSum .lbl {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+html body.d096 #instLbl #dq {
+  position: absolute !important;
+  inset: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  font: inherit !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 0;
+  pointer-events: auto !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  caret-color: #111;
+}
 html body.d096 #instLbl.typing #dq,
 html body.d096 #instLbl:focus-within #dq {
   opacity: 1 !important;
