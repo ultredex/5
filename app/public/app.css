@@ -2357,3 +2357,5 @@ html body.d096 #barSearch > #dexBtn,
 html body.d096 #barSearch > .menuwrap {
   display: none !important;
 }
+body.d096.fltfs.locv #barBottom > .fieldwrap { display: flex !important; }
+body.d096.fltfs.locv #geoCap { display: none !important; }
