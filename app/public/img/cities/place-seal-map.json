@@ -1,0 +1,705 @@
+{
+  "note": "Census place code to city seal file. Directory ids are muni:place:<place_geoid>. A null seal means that city keeps its current icon.",
+  "cities": [
+    {
+      "place_geoid": "3651000",
+      "directory_id": "muni:place:3651000",
+      "city": "New York",
+      "state": "NY",
+      "seal": "img/cities/3651000.png"
+    },
+    {
+      "place_geoid": "0644000",
+      "directory_id": "muni:place:0644000",
+      "city": "Los Angeles",
+      "state": "CA",
+      "seal": "img/cities/0644000.png"
+    },
+    {
+      "place_geoid": "1714000",
+      "directory_id": "muni:place:1714000",
+      "city": "Chicago",
+      "state": "IL",
+      "seal": "img/cities/1714000.png"
+    },
+    {
+      "place_geoid": "4835000",
+      "directory_id": "muni:place:4835000",
+      "city": "Houston",
+      "state": "TX",
+      "seal": "img/cities/4835000.png"
+    },
+    {
+      "place_geoid": "0455000",
+      "directory_id": "muni:place:0455000",
+      "city": "Phoenix",
+      "state": "AZ",
+      "seal": null
+    },
+    {
+      "place_geoid": "4260000",
+      "directory_id": "muni:place:4260000",
+      "city": "Philadelphia",
+      "state": "PA",
+      "seal": "img/cities/4260000.png"
+    },
+    {
+      "place_geoid": "4865000",
+      "directory_id": "muni:place:4865000",
+      "city": "San Antonio",
+      "state": "TX",
+      "seal": "img/cities/4865000.png"
+    },
+    {
+      "place_geoid": "0666000",
+      "directory_id": "muni:place:0666000",
+      "city": "San Diego",
+      "state": "CA",
+      "seal": "img/cities/0666000.png"
+    },
+    {
+      "place_geoid": "4819000",
+      "directory_id": "muni:place:4819000",
+      "city": "Dallas",
+      "state": "TX",
+      "seal": "img/cities/4819000.png"
+    },
+    {
+      "place_geoid": "4827000",
+      "directory_id": "muni:place:4827000",
+      "city": "Fort Worth",
+      "state": "TX",
+      "seal": "img/cities/4827000.png"
+    },
+    {
+      "place_geoid": "1235000",
+      "directory_id": "muni:place:1235000",
+      "city": "Jacksonville",
+      "state": "FL",
+      "seal": "img/cities/1235000.png"
+    },
+    {
+      "place_geoid": "4805000",
+      "directory_id": "muni:place:4805000",
+      "city": "Austin",
+      "state": "TX",
+      "seal": "img/cities/4805000.png"
+    },
+    {
+      "place_geoid": "0668000",
+      "directory_id": "muni:place:0668000",
+      "city": "San Jose",
+      "state": "CA",
+      "seal": "img/cities/0668000.png"
+    },
+    {
+      "place_geoid": "3712000",
+      "directory_id": "muni:place:3712000",
+      "city": "Charlotte",
+      "state": "NC",
+      "seal": "img/cities/3712000.png"
+    },
+    {
+      "place_geoid": "3918000",
+      "directory_id": "muni:place:3918000",
+      "city": "Columbus",
+      "state": "OH",
+      "seal": "img/cities/3918000.png"
+    },
+    {
+      "place_geoid": "1836003",
+      "directory_id": "muni:place:1836003",
+      "city": "Indianapolis",
+      "state": "IN",
+      "seal": "img/cities/1836003.png"
+    },
+    {
+      "place_geoid": "0667000",
+      "directory_id": "muni:place:0667000",
+      "city": "San Francisco",
+      "state": "CA",
+      "seal": "img/cities/0667000.png"
+    },
+    {
+      "place_geoid": "5363000",
+      "directory_id": "muni:place:5363000",
+      "city": "Seattle",
+      "state": "WA",
+      "seal": "img/cities/5363000.png"
+    },
+    {
+      "place_geoid": "0820000",
+      "directory_id": "muni:place:0820000",
+      "city": "Denver",
+      "state": "CO",
+      "seal": "img/cities/0820000.png"
+    },
+    {
+      "place_geoid": "4752006",
+      "directory_id": "muni:place:4752006",
+      "city": "Nashville",
+      "state": "TN",
+      "seal": "img/cities/4752006.png"
+    },
+    {
+      "place_geoid": "4055000",
+      "directory_id": "muni:place:4055000",
+      "city": "Oklahoma City",
+      "state": "OK",
+      "seal": "img/cities/4055000.png"
+    },
+    {
+      "place_geoid": "1150000",
+      "directory_id": "muni:place:1150000",
+      "city": "Washington",
+      "state": "DC",
+      "seal": "img/cities/1150000.png"
+    },
+    {
+      "place_geoid": "4824000",
+      "directory_id": "muni:place:4824000",
+      "city": "El Paso",
+      "state": "TX",
+      "seal": "img/cities/4824000.png"
+    },
+    {
+      "place_geoid": "3240000",
+      "directory_id": "muni:place:3240000",
+      "city": "Las Vegas",
+      "state": "NV",
+      "seal": "img/cities/3240000.png"
+    },
+    {
+      "place_geoid": "2507000",
+      "directory_id": "muni:place:2507000",
+      "city": "Boston",
+      "state": "MA",
+      "seal": "img/cities/2507000.png"
+    },
+    {
+      "place_geoid": "2622000",
+      "directory_id": "muni:place:2622000",
+      "city": "Detroit",
+      "state": "MI",
+      "seal": "img/cities/2622000.png"
+    },
+    {
+      "place_geoid": "2148006",
+      "directory_id": "muni:place:2148006",
+      "city": "Louisville",
+      "state": "KY",
+      "seal": "img/cities/2148006.png"
+    },
+    {
+      "place_geoid": "4159000",
+      "directory_id": "muni:place:4159000",
+      "city": "Portland",
+      "state": "OR",
+      "seal": "img/cities/4159000.png"
+    },
+    {
+      "place_geoid": "4748000",
+      "directory_id": "muni:place:4748000",
+      "city": "Memphis",
+      "state": "TN",
+      "seal": "img/cities/4748000.png"
+    },
+    {
+      "place_geoid": "2404000",
+      "directory_id": "muni:place:2404000",
+      "city": "Baltimore",
+      "state": "MD",
+      "seal": "img/cities/2404000.png"
+    },
+    {
+      "place_geoid": "5553000",
+      "directory_id": "muni:place:5553000",
+      "city": "Milwaukee",
+      "state": "WI",
+      "seal": "img/cities/5553000.png"
+    },
+    {
+      "place_geoid": "3502000",
+      "directory_id": "muni:place:3502000",
+      "city": "Albuquerque",
+      "state": "NM",
+      "seal": "img/cities/3502000.png"
+    },
+    {
+      "place_geoid": "0627000",
+      "directory_id": "muni:place:0627000",
+      "city": "Fresno",
+      "state": "CA",
+      "seal": "img/cities/0627000.png"
+    },
+    {
+      "place_geoid": "0477000",
+      "directory_id": "muni:place:0477000",
+      "city": "Tucson",
+      "state": "AZ",
+      "seal": null
+    },
+    {
+      "place_geoid": "0664000",
+      "directory_id": "muni:place:0664000",
+      "city": "Sacramento",
+      "state": "CA",
+      "seal": "img/cities/0664000.png"
+    },
+    {
+      "place_geoid": "1304000",
+      "directory_id": "muni:place:1304000",
+      "city": "Atlanta",
+      "state": "GA",
+      "seal": "img/cities/1304000.png"
+    },
+    {
+      "place_geoid": "2938000",
+      "directory_id": "muni:place:2938000",
+      "city": "Kansas City",
+      "state": "MO",
+      "seal": null
+    },
+    {
+      "place_geoid": "0446000",
+      "directory_id": "muni:place:0446000",
+      "city": "Mesa",
+      "state": "AZ",
+      "seal": null
+    },
+    {
+      "place_geoid": "3755000",
+      "directory_id": "muni:place:3755000",
+      "city": "Raleigh",
+      "state": "NC",
+      "seal": "img/cities/3755000.png"
+    },
+    {
+      "place_geoid": "0816000",
+      "directory_id": "muni:place:0816000",
+      "city": "Colorado Springs",
+      "state": "CO",
+      "seal": null
+    },
+    {
+      "place_geoid": "1245000",
+      "directory_id": "muni:place:1245000",
+      "city": "Miami",
+      "state": "FL",
+      "seal": "img/cities/1245000.png"
+    },
+    {
+      "place_geoid": "3137000",
+      "directory_id": "muni:place:3137000",
+      "city": "Omaha",
+      "state": "NE",
+      "seal": "img/cities/3137000.png"
+    },
+    {
+      "place_geoid": "5182000",
+      "directory_id": "muni:place:5182000",
+      "city": "Virginia Beach",
+      "state": "VA",
+      "seal": "img/cities/5182000.png"
+    },
+    {
+      "place_geoid": "0643000",
+      "directory_id": "muni:place:0643000",
+      "city": "Long Beach",
+      "state": "CA",
+      "seal": "img/cities/0643000.png"
+    },
+    {
+      "place_geoid": "0653000",
+      "directory_id": "muni:place:0653000",
+      "city": "Oakland",
+      "state": "CA",
+      "seal": "img/cities/0653000.png"
+    },
+    {
+      "place_geoid": "2743000",
+      "directory_id": "muni:place:2743000",
+      "city": "Minneapolis",
+      "state": "MN",
+      "seal": "img/cities/2743000.png"
+    },
+    {
+      "place_geoid": "0603526",
+      "directory_id": "muni:place:0603526",
+      "city": "Bakersfield",
+      "state": "CA",
+      "seal": "img/cities/0603526.png"
+    },
+    {
+      "place_geoid": "4075000",
+      "directory_id": "muni:place:4075000",
+      "city": "Tulsa",
+      "state": "OK",
+      "seal": "img/cities/4075000.png"
+    },
+    {
+      "place_geoid": "1271000",
+      "directory_id": "muni:place:1271000",
+      "city": "Tampa",
+      "state": "FL",
+      "seal": "img/cities/1271000.png"
+    },
+    {
+      "place_geoid": "0804000",
+      "directory_id": "muni:place:0804000",
+      "city": "Aurora",
+      "state": "CO",
+      "seal": "img/cities/0804000.png"
+    },
+    {
+      "place_geoid": "4804000",
+      "directory_id": "muni:place:4804000",
+      "city": "Arlington",
+      "state": "TX",
+      "seal": null
+    },
+    {
+      "place_geoid": "2079000",
+      "directory_id": "muni:place:2079000",
+      "city": "Wichita",
+      "state": "KS",
+      "seal": "img/cities/2079000.png"
+    },
+    {
+      "place_geoid": "3916000",
+      "directory_id": "muni:place:3916000",
+      "city": "Cleveland",
+      "state": "OH",
+      "seal": "img/cities/3916000.png"
+    },
+    {
+      "place_geoid": "2255000",
+      "directory_id": "muni:place:2255000",
+      "city": "New Orleans",
+      "state": "LA",
+      "seal": "img/cities/2255000.png"
+    },
+    {
+      "place_geoid": "3231900",
+      "directory_id": "muni:place:3231900",
+      "city": "Henderson",
+      "state": "NV",
+      "seal": "img/cities/3231900.png"
+    },
+    {
+      "place_geoid": "1571550",
+      "directory_id": "muni:place:1571550",
+      "city": "Honolulu",
+      "state": "HI",
+      "seal": "img/cities/1571550.png"
+    },
+    {
+      "place_geoid": "0602000",
+      "directory_id": "muni:place:0602000",
+      "city": "Anaheim",
+      "state": "CA",
+      "seal": "img/cities/0602000.png"
+    },
+    {
+      "place_geoid": "1253000",
+      "directory_id": "muni:place:1253000",
+      "city": "Orlando",
+      "state": "FL",
+      "seal": "img/cities/1253000.png"
+    },
+    {
+      "place_geoid": "2146027",
+      "directory_id": "muni:place:2146027",
+      "city": "Lexington",
+      "state": "KY",
+      "seal": "img/cities/2146027.png"
+    },
+    {
+      "place_geoid": "0675000",
+      "directory_id": "muni:place:0675000",
+      "city": "Stockton",
+      "state": "CA",
+      "seal": "img/cities/0675000.png"
+    },
+    {
+      "place_geoid": "3451000",
+      "directory_id": "muni:place:3451000",
+      "city": "Newark",
+      "state": "NJ",
+      "seal": "img/cities/3451000.png"
+    },
+    {
+      "place_geoid": "0662000",
+      "directory_id": "muni:place:0662000",
+      "city": "Riverside",
+      "state": "CA",
+      "seal": "img/cities/0662000.png"
+    },
+    {
+      "place_geoid": "0636770",
+      "directory_id": "muni:place:0636770",
+      "city": "Irvine",
+      "state": "CA",
+      "seal": "img/cities/0636770.png"
+    },
+    {
+      "place_geoid": "4817000",
+      "directory_id": "muni:place:4817000",
+      "city": "Corpus Christi",
+      "state": "TX",
+      "seal": "img/cities/4817000.png"
+    },
+    {
+      "place_geoid": "0669000",
+      "directory_id": "muni:place:0669000",
+      "city": "Santa Ana",
+      "state": "CA",
+      "seal": "img/cities/0669000.png"
+    },
+    {
+      "place_geoid": "3915000",
+      "directory_id": "muni:place:3915000",
+      "city": "Cincinnati",
+      "state": "OH",
+      "seal": "img/cities/3915000.png"
+    },
+    {
+      "place_geoid": "3728000",
+      "directory_id": "muni:place:3728000",
+      "city": "Greensboro",
+      "state": "NC",
+      "seal": "img/cities/3728000.png"
+    },
+    {
+      "place_geoid": "4261000",
+      "directory_id": "muni:place:4261000",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "seal": "img/cities/4261000.png"
+    },
+    {
+      "place_geoid": "2758000",
+      "directory_id": "muni:place:2758000",
+      "city": "St. Paul",
+      "state": "MN",
+      "seal": "img/cities/2758000.png"
+    },
+    {
+      "place_geoid": "3719000",
+      "directory_id": "muni:place:3719000",
+      "city": "Durham",
+      "state": "NC",
+      "seal": "img/cities/3719000.png"
+    },
+    {
+      "place_geoid": "3436000",
+      "directory_id": "muni:place:3436000",
+      "city": "Jersey City",
+      "state": "NJ",
+      "seal": "img/cities/3436000.png"
+    },
+    {
+      "place_geoid": "3128000",
+      "directory_id": "muni:place:3128000",
+      "city": "Lincoln",
+      "state": "NE",
+      "seal": "img/cities/3128000.png"
+    },
+    {
+      "place_geoid": "3251800",
+      "directory_id": "muni:place:3251800",
+      "city": "North Las Vegas",
+      "state": "NV",
+      "seal": null
+    },
+    {
+      "place_geoid": "4858016",
+      "directory_id": "muni:place:4858016",
+      "city": "Plano",
+      "state": "TX",
+      "seal": null
+    },
+    {
+      "place_geoid": "0427400",
+      "directory_id": "muni:place:0427400",
+      "city": "Gilbert",
+      "state": "AZ",
+      "seal": "img/cities/0427400.png"
+    },
+    {
+      "place_geoid": "0203000",
+      "directory_id": "muni:place:0203000",
+      "city": "Anchorage",
+      "state": "AK",
+      "seal": "img/cities/0203000.png"
+    },
+    {
+      "place_geoid": "5548000",
+      "directory_id": "muni:place:5548000",
+      "city": "Madison",
+      "state": "WI",
+      "seal": "img/cities/5548000.png"
+    },
+    {
+      "place_geoid": "3260600",
+      "directory_id": "muni:place:3260600",
+      "city": "Reno",
+      "state": "NV",
+      "seal": "img/cities/3260600.png"
+    },
+    {
+      "place_geoid": "0412000",
+      "directory_id": "muni:place:0412000",
+      "city": "Chandler",
+      "state": "AZ",
+      "seal": "img/cities/0412000.png"
+    },
+    {
+      "place_geoid": "2965000",
+      "directory_id": "muni:place:2965000",
+      "city": "St. Louis",
+      "state": "MO",
+      "seal": "img/cities/2965000.png"
+    },
+    {
+      "place_geoid": "0613392",
+      "directory_id": "muni:place:0613392",
+      "city": "Chula Vista",
+      "state": "CA",
+      "seal": "img/cities/0613392.png"
+    },
+    {
+      "place_geoid": "1825000",
+      "directory_id": "muni:place:1825000",
+      "city": "Fort Wayne",
+      "state": "IN",
+      "seal": "img/cities/1825000.png"
+    },
+    {
+      "place_geoid": "3611000",
+      "directory_id": "muni:place:3611000",
+      "city": "Buffalo",
+      "state": "NY",
+      "seal": "img/cities/3611000.png"
+    },
+    {
+      "place_geoid": "4845000",
+      "directory_id": "muni:place:4845000",
+      "city": "Lubbock",
+      "state": "TX",
+      "seal": null
+    },
+    {
+      "place_geoid": "4841464",
+      "directory_id": "muni:place:4841464",
+      "city": "Laredo",
+      "state": "TX",
+      "seal": "img/cities/4841464.png"
+    },
+    {
+      "place_geoid": "1258715",
+      "directory_id": "muni:place:1258715",
+      "city": "Port St. Lucie",
+      "state": "FL",
+      "seal": "img/cities/1258715.png"
+    },
+    {
+      "place_geoid": "1263000",
+      "directory_id": "muni:place:1263000",
+      "city": "St. Petersburg",
+      "state": "FL",
+      "seal": "img/cities/1263000.png"
+    },
+    {
+      "place_geoid": "3977000",
+      "directory_id": "muni:place:3977000",
+      "city": "Toledo",
+      "state": "OH",
+      "seal": "img/cities/3977000.png"
+    },
+    {
+      "place_geoid": "0427820",
+      "directory_id": "muni:place:0427820",
+      "city": "Glendale",
+      "state": "AZ",
+      "seal": null
+    },
+    {
+      "place_geoid": "3775000",
+      "directory_id": "muni:place:3775000",
+      "city": "Winston-Salem",
+      "state": "NC",
+      "seal": "img/cities/3775000.png"
+    },
+    {
+      "place_geoid": "4837000",
+      "directory_id": "muni:place:4837000",
+      "city": "Irving",
+      "state": "TX",
+      "seal": null
+    },
+    {
+      "place_geoid": "5116000",
+      "directory_id": "muni:place:5116000",
+      "city": "Chesapeake",
+      "state": "VA",
+      "seal": "img/cities/5116000.png"
+    },
+    {
+      "place_geoid": "4829000",
+      "directory_id": "muni:place:4829000",
+      "city": "Garland",
+      "state": "TX",
+      "seal": null
+    },
+    {
+      "place_geoid": "0465000",
+      "directory_id": "muni:place:0465000",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "seal": "img/cities/0465000.png"
+    },
+    {
+      "place_geoid": "1608830",
+      "directory_id": "muni:place:1608830",
+      "city": "Boise",
+      "state": "ID",
+      "seal": "img/cities/1608830.png"
+    },
+    {
+      "place_geoid": "5167000",
+      "directory_id": "muni:place:5167000",
+      "city": "Richmond",
+      "state": "VA",
+      "seal": "img/cities/5167000.png"
+    },
+    {
+      "place_geoid": "4827684",
+      "directory_id": "muni:place:4827684",
+      "city": "Frisco",
+      "state": "TX",
+      "seal": null
+    },
+    {
+      "place_geoid": "1210275",
+      "directory_id": "muni:place:1210275",
+      "city": "Cape Coral",
+      "state": "FL",
+      "seal": null
+    },
+    {
+      "place_geoid": "4845744",
+      "directory_id": "muni:place:4845744",
+      "city": "McKinney",
+      "state": "TX",
+      "seal": null
+    },
+    {
+      "place_geoid": "0137000",
+      "directory_id": "muni:place:0137000",
+      "city": "Huntsville",
+      "state": "AL",
+      "seal": "img/cities/0137000.png"
+    }
+  ]
+}
