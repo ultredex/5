@@ -1330,13 +1330,36 @@ html body.d096.listv.orgsel:not(.srchfs):not(.geofs):not(.fltfs) #barCat {
   display: none !important;
 }
 
-/* Location rows carry no icon (the gutter is reserved, not a logo). The
-   filter sheet already pads them to x=54. List view opened from the map,
-   the directory, or after closing #bInst was still on the 12px row inset,
-   so Phoenix / Surprise / Glendale sat on the left edge. */
+/* Location rows use the aligned small-logo style in every list, including
+   the sheet closed by #bInst. The 30px mark and 12px inset match the
+   filter sheet the owner picked. */
 html body.d096 #locList .lrow {
   gap: 0 !important;
-  padding-left: 54px !important;
+  padding-left: 12px !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+}
+html body.d096 #locList .lrow .th,
+html body.d096 #locList .lrow .th.org {
+  display: inline-flex !important;
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  height: 30px !important;
+  margin: 0 12px 0 0 !important;
+}
+html body.d096 #locList .lrow .th img {
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
+  object-fit: contain !important;
+}
+html body.d096 #locList .lrow .nm {
+  font-weight: 400 !important;
+  font-size: 16px !important;
 }
 html body.d096.listv #locList .rk,
 html body.d096.locv #locList .rk {
@@ -2161,7 +2184,7 @@ html body.d096.fltfs.udx-inline-inst:not(.srchfs) #barSearch {
 html body.d096.fltfs.udx-inline-inst #barCat,
 html body.d096.listv.fltfs.udx-inline-inst #barCat {
   display: flex !important;
-  top: calc(var(--sat) + 49px) !important;
+  top: calc(var(--sat) + 106px) !important;
   height: 0 !important;
   min-height: 0 !important;
   padding: 0 !important;
@@ -2176,13 +2199,14 @@ html body.d096.fltfs.udx-inline-inst #barCat #fRowCat > :not(#catMenu) {
   display: none !important;
 }
 html body.d096.fltfs.udx-inline-inst #barGeo {
-  z-index: 1011 !important;
+  display: flex !important;
+  z-index: 1294 !important;
 }
 html body.d096.fltfs.udx-inline-inst #catMenu:not([hidden]),
 html body.d096.listv.fltfs.udx-inline-inst #catMenu:not([hidden]),
 html body.d096.fltfs.udx-inline-inst #barCat #catMenu:not([hidden]) {
   position: fixed !important;
-  top: calc(var(--sat) + 49px) !important;
+  top: calc(var(--sat) + 106px) !important;
   left: 0 !important;
   right: 0 !important;
   bottom: var(--bot) !important;
@@ -2199,7 +2223,7 @@ html body.d096.fltfs.udx-inline-inst #barCat #catMenu[hidden] {
 }
 html body.d096.fltfs.udx-inline-inst .panel,
 html body.d096.listv.fltfs.udx-inline-inst:not(.srchfs):not(.geofs) .panel {
-  top: calc(var(--sat) + 49px) !important;
+  top: calc(var(--sat) + 106px) !important;
   z-index: 1280 !important;
 }
 html body.d096.fltfs.udx-inline-inst.udx-iq-menu #panel {
@@ -2228,7 +2252,7 @@ html body.d096.udx-gq-on #geoMenu {
 html body.d096.fltfs.udx-inst-stack #instHier {
   display: block !important;
   position: fixed !important;
-  top: calc(var(--sat) + 49px) !important;
+  top: calc(var(--sat) + 106px) !important;
   left: 0 !important;
   right: 0 !important;
   z-index: 1292 !important;
@@ -2260,10 +2284,10 @@ html body.d096 #instHier .udx-anc.on {
 }
 html body.d096.fltfs.udx-inline-inst.udx-inst-stack .panel,
 html body.d096.listv.fltfs.udx-inline-inst.udx-inst-stack:not(.srchfs):not(.geofs) .panel {
-  top: calc(var(--sat) + 49px + var(--udx-stack-h, 0px)) !important;
+  top: calc(var(--sat) + 106px + var(--udx-stack-h, 0px)) !important;
 }
 html body.d096.fltfs.udx-inline-inst.udx-inst-stack #catMenu:not([hidden]) {
-  top: calc(var(--sat) + 49px + var(--udx-stack-h, 0px)) !important;
+  top: calc(var(--sat) + 106px + var(--udx-stack-h, 0px)) !important;
 }
 html body.d096.fltfs #list li.udx-self {
   min-height: 64px;
@@ -2272,3 +2296,66 @@ html body.d096.fltfs #list li.udx-self {
 html body.d096.fltfs #list .mh[data-hier][hidden] {
   display: none !important;
 }
+
+/* Directory top row is the whole-Directory search. The institution filter,
+   with its logo, stays on the second row. The place stays on the bottom bar.
+   Constituent filter and rail chrome stay. */
+html body.d096:not(.srchfs) #barSearch > #qWrap,
+html body.d096:not(.srchfs) #barSearch > .fieldwrap {
+  display: flex !important;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 49px;
+  margin: 0;
+}
+html body.d096:not(.srchfs) #barSearch > #qWrap > #q {
+  display: block !important;
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  border: 0;
+  background: transparent;
+  font-size: 16px !important;
+  font-weight: 600;
+  color: rgb(28, 25, 23);
+  padding: 0;
+}
+html body.d096:not(.srchfs) #barSearch > #vtitle {
+  display: none !important;
+}
+html body.d096 #barGeo > #instLbl {
+  display: flex !important;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: rgb(17, 17, 17) !important;
+}
+html body.d096 #barGeo > #instLbl #instSum,
+html body.d096 #barGeo > #instLbl #instSum .lbl {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html body.d096 #instLbl.typing #dq,
+html body.d096 #instLbl:focus-within #dq {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+html body.d096 #instLbl.typing #instSum,
+html body.d096 #instLbl:focus-within #instSum {
+  visibility: hidden !important;
+}
+html body.d096 #barSearch > #seg,
+html body.d096 #barSearch > #dexBtn,
+html body.d096 #barSearch > .menuwrap {
+  display: none !important;
+}
+body.d096.fltfs.locv #barBottom > .fieldwrap { display: flex !important; }
+body.d096.fltfs.locv #geoCap { display: none !important; }
