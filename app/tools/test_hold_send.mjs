@@ -21,7 +21,7 @@ const { chromium, webkit } = require("playwright");
 assert.match(app, /Qo="dex362"/);
 assert.match(html, /<!-- dex362 -->/);
 assert.match(html, /<title>Ultredex<\/title>/);
-assert.equal(readFileSync(join(pub, "app.dex362.242e5764066863f73212579445346269.js")).includes('Qo="dex362"'), true);
+assert.equal(readFileSync(join(pub, "app.dex362.d44e33258ff7e0697374e328551fbb6f.js")).includes('Qo="dex362"'), true);
 assert.equal(app.split("function udxSavedHold(").length - 1, 1, "one hold function");
 assert.equal(app.includes("function udxHoldArm("), false, "no second hold function");
 const holdFn = app.slice(app.indexOf("function udxSavedHold()"), app.indexOf("\nudxSavedHold();"));

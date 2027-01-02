@@ -75,7 +75,7 @@ assert.match(js, /A\("\/cand-photos\.json"\)\.catch\(\(\)=>null\)/);
 assert.match(js, /A\("\/img\/cand\/fallback\.json"\)\.catch\(\(\)=>null\)/);
 assert.match(js, /url:uvPh\(e\.th\)/);
 assert.match(js, /function hn\(t,e,n="",s=!1,ed=""\)\{let u=uvPh\(t\),o=Ie\(u\|\|\(t&&t\.indexOf\("unitedstates\.github\.io\/images\/congress\/"\)>=0\?null:t\)\)/);
-assert.match(js, /if\(t\)\{await uvCands\(\),J=Wc\(\),udxGhostSync\(J\)\}/);
+assert.match(js, /if\(t&&!document\.body\.classList\.contains\("fltfs"\)\)\{await uvCands\(\),J=Wc\(\),udxGhostSync\(J\)\}else\{if\(i\.cf\)\{try\{await Je\(\)\}catch\(e\)\{\}try\{await uvCands\(!0\)\}catch\(e\)\{\}\}/);
 assert.match(js, /if\(n\.type==="person"\)await uvCands\(!0\)/);
 assert.match(js, /s\.th&&\(s\.th=uvPh\(s\.th\)\|\|s\.th\)/);
 const box = { Pt: [{ i: "bioguide:O000170", n: "Beto", th: "kept", s: ["48"] }], gt: true, Br: {}, uvDoc: null };

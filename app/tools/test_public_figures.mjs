@@ -67,6 +67,19 @@ assert.match(js, /A\("\/public-figures.json"\)/);
 assert.match(js, /https:\/\/v5a\.ge0r9b\.workers\.dev\/ultredex-share\/public-figures\.json/);
 assert.match(js, /function udxPeopleHtml\(\)\{if\(!document\.body\.classList\.contains\("fltfs"\)/);
 assert.equal(js.includes('function udxPeopleHtml(){return"";'), false);
+const peopleStart=js.indexOf("function udxPeopleHtml()");
+const peopleEnd=js.indexOf("function udxPaintPeople()",peopleStart);
+assert.ok(peopleStart>=0 && peopleEnd>peopleStart);
+const input={value:"Kevin Warsh"};
+const filterBox={
+ document:{body:{classList:{contains:()=>true}}},
+ i:{view:"dex",dex:""},I:s=>String(s||"").toLowerCase(),f:()=>input,
+ gt:true,Pt:[{n:"Kevin Warsh",al:[]}],
+ Ar:p=>p.n,
+};
+vm.createContext(filterBox);
+vm.runInContext(js.slice(peopleStart,peopleEnd),filterBox);
+assert.equal(filterBox.udxPeopleHtml(),"", "typing in the institution filter does not list people");
 assert.equal(/People top-filter|tPeopleFilter|peopleFilter/.test(js), false);
 
 const start = js.indexOf("var uvDoc=null");
