@@ -33,7 +33,15 @@ const BRANDS = [
 const local = app.match(/function _udxLocalLogo\(t\)\{let e=(\{.*?\});/);
 assert.ok(local, "local logo map missing");
 const map = JSON.parse(local[1]);
-assert.equal(Object.keys(map).length, 38, "local logo map size");
+assert.equal(Object.keys(map).length, 46, "local logo map size");
+assert.equal(map["wikidata:Q153417"], "/img/logos/kroger-logo.4ccd9067.png");
+assert.equal(map["wikidata:Q16846423"], "/img/logos/kroger-wireless-logo.b0b2895d.png");
+assert.equal(map["wikidata:Q7240"], "/img/logos/lockheed-martin-logo.7103bb3a.svg");
+assert.equal(map["county:24043"], "/img/logos/washington-county-md-seal.f3c8d634.png");
+assert.equal(map["county:51013"], "/img/logos/arlington-county-va-logo.027f3897.png");
+assert.equal(map["county:51127"], "/img/logos/new-kent-county-va-seal.b4f799c2.jpg");
+assert.equal(map["county:53053"], "/img/logos/pierce-county-wa-seal.650ff4a5.png");
+assert.equal(map["county:72054"], "/img/logos/florida-municipio-pr-seal.f4d534af.svg");
 assert.equal(map["wikidata:Q37158"], "/img/logos/starbucks-siren.svg");
 assert.equal(map["wikidata:Q38076"], "/img/logos/mcdonalds-golden-arches.svg");
 assert.equal(map["wikidata:Q5936320"], "/img/logos/wawa-logo.6f7bd93d.svg");
