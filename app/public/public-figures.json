@@ -1,0 +1,1188 @@
+{
+  "v": 1,
+  "asof": "2027-01-02",
+  "source_id": "ultrevote-v4-public-figures-20270102",
+  "criteria": "Current U.S. Cabinet listed on whitehouse.gov, current Supreme Court justices listed on supremecourt.gov, the Federal Reserve Board listed on federalreserve.gov, the White House Chief of Staff named on whitehouse.gov, the U.S. Representative to the United Nations listed on usun.usmission.gov, and the Joint Chiefs of Staff named on official service pages. Each row has name, thumbnail, institution, location, and title. Portraits are official U.S. government works or otherwise licensed files already allowed by the Directory share policy. Ballotpedia is excluded. Elected officials already in the Directory are not repeated here.",
+  "people": 46,
+  "with_thumb": 46,
+  "rows": [
+    {
+      "id": "pf:marco-rubio",
+      "n": "Marco Rubio",
+      "title": "Secretary of State",
+      "titles": [
+        "Secretary of State"
+      ],
+      "institution": "U.S. Department of State",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/marco-rubio.webp",
+      "lic": "public domain",
+      "credit": "U.S. Department of State, https://www.flickr.com/photos/statephotos/54295399868/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Secretary_Marco_Rubio.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of State · U.S. Department of State · Washington, DC",
+      "al": [
+        "Secretary Rubio"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:scott-bessent",
+      "n": "Scott Bessent",
+      "title": "Secretary of the Treasury",
+      "titles": [
+        "Secretary of the Treasury"
+      ],
+      "institution": "U.S. Department of the Treasury",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/scott-bessent.webp",
+      "lic": "public domain",
+      "credit": "U.S. Department of the Treasury, https://home.treasury.gov/about/general-information/officials/scott-bessent",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent_%28borderless%29_%28cropped%29.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of the Treasury · U.S. Department of the Treasury · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:pete-hegseth",
+      "n": "Pete Hegseth",
+      "title": "Secretary of War",
+      "titles": [
+        "Secretary of War"
+      ],
+      "institution": "U.S. Department of Defense",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/pete-hegseth.webp",
+      "lic": "public domain",
+      "credit": "U.S. Department of Defense, https://www.defense.gov/About/Biographies/Biography/Article/4040890/hon-pete-hegseth/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Pete_Hegseth_Official_Portrait.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of War · U.S. Department of Defense · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:todd-blanche",
+      "n": "Todd Blanche",
+      "title": "Attorney General",
+      "titles": [
+        "Attorney General"
+      ],
+      "institution": "U.S. Department of Justice",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/todd-blanche.webp",
+      "lic": "public domain",
+      "credit": "Ryan M. Biller, https://www.justice.gov/ag/staff-profile/meet-attorney-general (File)",
+      "psrc": "https://commons.wikimedia.org/wiki/File:AG_Todd_Blanche_Official_Portrait.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Attorney General · U.S. Department of Justice · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:doug-burgum",
+      "n": "Doug Burgum",
+      "title": "Secretary of the Interior",
+      "titles": [
+        "Secretary of the Interior"
+      ],
+      "institution": "U.S. Department of the Interior",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/doug-burgum.webp",
+      "lic": "public domain",
+      "credit": "United States Department of the Interior, https://www.doi.gov/secretary-doug-burgum",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Doug_Burgum_2025_DOI_portrait_%28cropped%29%28b%29.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of the Interior · U.S. Department of the Interior · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:brooke-rollins",
+      "n": "Brooke Rollins",
+      "title": "Secretary of Agriculture",
+      "titles": [
+        "Secretary of Agriculture"
+      ],
+      "institution": "U.S. Department of Agriculture",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/brooke-rollins.webp",
+      "lic": "public domain",
+      "credit": "Andrea Hanks, https://www.usda.gov/our-agency/about-usda/our-secretary",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Second_Portrait_of_Secretary_Rollins.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of Agriculture · U.S. Department of Agriculture · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:howard-lutnick",
+      "n": "Howard Lutnick",
+      "title": "Secretary of Commerce",
+      "titles": [
+        "Secretary of Commerce"
+      ],
+      "institution": "U.S. Department of Commerce",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/howard-lutnick.webp",
+      "lic": "public domain",
+      "credit": "Daniel Torok, https://www.commerce.gov/about/leadership/howard-lutnick",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Howard_Lutnick_2025.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of Commerce · U.S. Department of Commerce · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:keith-sonderling",
+      "n": "Keith Sonderling",
+      "title": "Secretary of Labor",
+      "titles": [
+        "Secretary of Labor"
+      ],
+      "institution": "U.S. Department of Labor",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/keith-sonderling.webp",
+      "lic": "public domain",
+      "credit": "Department of Labor, https://www.dol.gov/sites/dolgov/files/general/images/Keith-Sonderling-official-portrait.jpg",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Deputy_Secretary_Sonderling.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of Labor · U.S. Department of Labor · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:robert-f-kennedy-jr",
+      "n": "Robert F. Kennedy Jr.",
+      "title": "Secretary of Health and Human Services",
+      "titles": [
+        "Secretary of Health and Human Services"
+      ],
+      "institution": "U.S. Department of Health and Human Services",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/robert-f-kennedy-jr.webp",
+      "lic": "public domain",
+      "credit": "U.S. Department of Health and Human Services, https://www.hhs.gov/about/leadership/robert-kennedy.html",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Robert_F._Kennedy_Jr.%2C_official_portrait_%282025%29_%28cropped_3-4%29_%28b%29.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of Health and Human Services · U.S. Department of Health and Human Services · Washington, DC",
+      "al": [
+        "Robert F Kennedy Jr",
+        "RFK Jr",
+        "Robert Kennedy Jr"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:scott-turner",
+      "n": "Scott Turner",
+      "title": "Secretary of Housing and Urban Development",
+      "titles": [
+        "Secretary of Housing and Urban Development"
+      ],
+      "institution": "U.S. Department of Housing and Urban Development",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/scott-turner.webp",
+      "lic": "public domain",
+      "credit": "U.S. Department of Housing and Urban Development, https://www.hud.gov/aboutus/leadership/scott-turner",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Scott_Turner%2C_official_portrait_%282025%29.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of Housing and Urban Development · U.S. Department of Housing and Urban Development · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:sean-duffy",
+      "n": "Sean Duffy",
+      "title": "Secretary of Transportation",
+      "titles": [
+        "Secretary of Transportation"
+      ],
+      "institution": "U.S. Department of Transportation",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/sean-duffy.webp",
+      "lic": "public domain",
+      "credit": "U.S. Department of Transportation, https://www.transportation.gov/meet-secretary/us-transportation-secretary-sean-duffy",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Secretary_of_Transportation_Sean_Duffy_Official_Portrait.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of Transportation · U.S. Department of Transportation · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:chris-wright",
+      "n": "Chris Wright",
+      "title": "Secretary of Energy",
+      "titles": [
+        "Secretary of Energy"
+      ],
+      "institution": "U.S. Department of Energy",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/chris-wright.webp",
+      "lic": "public domain",
+      "credit": "Donica Payne, United States Department of Energy, https://www.energy.gov/person/chris-wright",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Secretary_Chris_Wright_Official_Portrait.png",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of Energy · U.S. Department of Energy · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:linda-mcmahon",
+      "n": "Linda McMahon",
+      "title": "Secretary of Education",
+      "titles": [
+        "Secretary of Education"
+      ],
+      "institution": "U.S. Department of Education",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/linda-mcmahon.webp",
+      "lic": "public domain",
+      "credit": "US Government, This image has been extracted from another file",
+      "psrc": "https://commons.wikimedia.org/wiki/File:ED_Sec_Linda_McMahon_%28cropped%29.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of Education · U.S. Department of Education · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:doug-collins",
+      "n": "Doug Collins",
+      "title": "Secretary of Veterans Affairs",
+      "titles": [
+        "Secretary of Veterans Affairs"
+      ],
+      "institution": "U.S. Department of Veterans Affairs",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/doug-collins.webp",
+      "lic": "public domain",
+      "credit": "Unknown photographer, U.S. Department of Veterans Affairs, https://department.va.gov/staff-biographies/douglas-a-collins/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Douglas_Collins%2C_U.S._Secretary_of_Veterans_Affairs.jpeg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of Veterans Affairs · U.S. Department of Veterans Affairs · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:markwayne-mullin",
+      "n": "Markwayne Mullin",
+      "title": "Secretary of Homeland Security",
+      "titles": [
+        "Secretary of Homeland Security"
+      ],
+      "institution": "U.S. Department of Homeland Security",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/markwayne-mullin.webp",
+      "lic": "public domain",
+      "credit": "U.S. Department of Homeland Security (DHS), https://www.flickr.com/photos/dhsgov/55166865268/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:DHS_Secretary_Markwayne_Mullin_Official_Portrait_%2855166865268%29.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Secretary of Homeland Security · U.S. Department of Homeland Security · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:jay-clayton",
+      "n": "Jay Clayton",
+      "title": "Director of National Intelligence",
+      "titles": [
+        "Director of National Intelligence"
+      ],
+      "institution": "Office of the Director of National Intelligence",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/jay-clayton.webp",
+      "lic": "public domain",
+      "credit": "Office of the Director of National Intelligence, https://www.odni.gov/wp-content/uploads/Jay-Clayton-8X10.jpg",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Jay_Clayton_%282026%29.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Director of National Intelligence · Office of the Director of National Intelligence · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:john-ratcliffe",
+      "n": "John Ratcliffe",
+      "title": "Director of the Central Intelligence Agency",
+      "titles": [
+        "Director of the Central Intelligence Agency"
+      ],
+      "institution": "Central Intelligence Agency",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/john-ratcliffe.webp",
+      "lic": "public domain",
+      "credit": "CIA, Central Intelligence Agency, https://www.cia.gov/about/director-of-cia/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_CIA_Director_John_Ratcliffe.webp",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Director of the Central Intelligence Agency · Central Intelligence Agency · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:jamieson-greer",
+      "n": "Jamieson Greer",
+      "title": "United States Trade Representative",
+      "titles": [
+        "United States Trade Representative"
+      ],
+      "institution": "Office of the United States Trade Representative",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/jamieson-greer.webp",
+      "lic": "public domain",
+      "credit": "Office of the United States Trade Representative, https://ustr.gov/about/leadership/jamieson-greer-united-states-trade-representative",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_U.S._Trade_Representative_Jamieson_Greer_%28cropped_1%29.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "United States Trade Representative · Office of the United States Trade Representative · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:kelly-loeffler",
+      "n": "Kelly Loeffler",
+      "title": "Administrator of the Small Business Administration",
+      "titles": [
+        "Administrator of the Small Business Administration"
+      ],
+      "institution": "U.S. Small Business Administration",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/kelly-loeffler.webp",
+      "lic": "public domain",
+      "credit": "Small Business Administration, https://www.sba.gov/person/kelly-loeffler",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Kelly_Loeffler%2C_official_portrait_%282025%29.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Administrator of the Small Business Administration · U.S. Small Business Administration · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:russ-vought",
+      "n": "Russ Vought",
+      "title": "Director of the Office of Management and Budget",
+      "titles": [
+        "Director of the Office of Management and Budget"
+      ],
+      "institution": "Office of Management and Budget",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/russ-vought.webp",
+      "lic": "public domain",
+      "credit": "Office of Management and Budget, Reagan Institute",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Russell_Vought%2C_official_portrait_%282025%29_%28cropped1%29.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Director of the Office of Management and Budget · Office of Management and Budget · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:lee-zeldin",
+      "n": "Lee Zeldin",
+      "title": "Administrator of the Environmental Protection Agency",
+      "titles": [
+        "Administrator of the Environmental Protection Agency"
+      ],
+      "institution": "U.S. Environmental Protection Agency",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/lee-zeldin.webp",
+      "lic": "public domain",
+      "credit": "Unknown authorUnknown author, https://www.epa.gov/aboutepa/epa-administrator",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Lee-Zeldin-EPA-Official-Portrait.jpg",
+      "src": "https://www.whitehouse.gov/administration/cabinet/",
+      "asof": "2027-01-01",
+      "line": "Administrator of the Environmental Protection Agency · U.S. Environmental Protection Agency · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House Cabinet"
+    },
+    {
+      "id": "pf:john-g-roberts-jr",
+      "n": "John G. Roberts, Jr.",
+      "title": "Chief Justice of the United States",
+      "titles": [
+        "Chief Justice of the United States"
+      ],
+      "institution": "Supreme Court of the United States",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/john-g-roberts-jr.webp",
+      "lic": "public domain",
+      "credit": "Steve Petteway, http://www.supremecourthistory.org/history-of-the-court/the-current-court/chief-justice-john-roberts-jr/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Official_roberts_CJ.jpg",
+      "src": "https://www.supremecourt.gov/about/biographies.aspx",
+      "asof": "2027-01-01",
+      "line": "Chief Justice of the United States · Supreme Court of the United States · Washington, DC",
+      "al": [
+        "John Roberts",
+        "John G. Roberts",
+        "John Roberts Jr",
+        "John G Roberts",
+        "Chief Justice Roberts",
+        "John G Roberts Jr"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Supreme Court of the United States"
+    },
+    {
+      "id": "pf:clarence-thomas",
+      "n": "Clarence Thomas",
+      "title": "Associate Justice",
+      "titles": [
+        "Associate Justice"
+      ],
+      "institution": "Supreme Court of the United States",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/clarence-thomas.webp",
+      "lic": "public domain",
+      "credit": "Steve Petteway, Collection of the Supreme Court of the United States, Clarence Thomas - The Oyez Project",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Clarence_Thomas_official_SCOTUS_portrait.jpg",
+      "src": "https://www.supremecourt.gov/about/biographies.aspx",
+      "asof": "2027-01-01",
+      "line": "Associate Justice · Supreme Court of the United States · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "Supreme Court of the United States"
+    },
+    {
+      "id": "pf:samuel-a-alito-jr",
+      "n": "Samuel A. Alito, Jr.",
+      "title": "Associate Justice",
+      "titles": [
+        "Associate Justice"
+      ],
+      "institution": "Supreme Court of the United States",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/samuel-a-alito-jr.webp",
+      "lic": "public domain",
+      "credit": "U.S. Government",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Samuel_Alito.jpg",
+      "src": "https://www.supremecourt.gov/about/biographies.aspx",
+      "asof": "2027-01-01",
+      "line": "Associate Justice · Supreme Court of the United States · Washington, DC",
+      "al": [
+        "Samuel Alito",
+        "Samuel A. Alito",
+        "Sam Alito",
+        "Samuel A Alito Jr"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Supreme Court of the United States"
+    },
+    {
+      "id": "pf:sonia-sotomayor",
+      "n": "Sonia Sotomayor",
+      "title": "Associate Justice",
+      "titles": [
+        "Associate Justice"
+      ],
+      "institution": "Supreme Court of the United States",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/sonia-sotomayor.webp",
+      "lic": "public domain",
+      "credit": "Collection of the Supreme Court of the United States, Steve Petteway source, http://www.oyez.org/justices/sonia_sotomayor (direct link)",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Sonia_Sotomayor_in_SCOTUS_robe.jpg",
+      "src": "https://www.supremecourt.gov/about/biographies.aspx",
+      "asof": "2027-01-01",
+      "line": "Associate Justice · Supreme Court of the United States · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "Supreme Court of the United States"
+    },
+    {
+      "id": "pf:elena-kagan",
+      "n": "Elena Kagan",
+      "title": "Associate Justice",
+      "titles": [
+        "Associate Justice"
+      ],
+      "institution": "Supreme Court of the United States",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/elena-kagan.webp",
+      "lic": "public domain",
+      "credit": "Steve Petteway, Collection of the Supreme Court of the United States, Elena Kagan - The Oyez Project",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Elena_Kagan_official_SCOTUS_portrait.jpg",
+      "src": "https://www.supremecourt.gov/about/biographies.aspx",
+      "asof": "2027-01-01",
+      "line": "Associate Justice · Supreme Court of the United States · Washington, DC",
+      "al": [],
+      "o": [
+        "public"
+      ],
+      "srcn": "Supreme Court of the United States"
+    },
+    {
+      "id": "pf:neil-m-gorsuch",
+      "n": "Neil M. Gorsuch",
+      "title": "Associate Justice",
+      "titles": [
+        "Associate Justice"
+      ],
+      "institution": "Supreme Court of the United States",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/neil-m-gorsuch.webp",
+      "lic": "public domain",
+      "credit": "Franz Jantzen, Collection of the Supreme Court of the United States, https://www.oyez.org/justices/neil_gorsuch",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Associate_Justice_Neil_Gorsuch_Official_Portrait.jpg",
+      "src": "https://www.supremecourt.gov/about/biographies.aspx",
+      "asof": "2027-01-01",
+      "line": "Associate Justice · Supreme Court of the United States · Washington, DC",
+      "al": [
+        "Neil Gorsuch",
+        "Neil M Gorsuch"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Supreme Court of the United States"
+    },
+    {
+      "id": "pf:brett-m-kavanaugh",
+      "n": "Brett M. Kavanaugh",
+      "title": "Associate Justice",
+      "titles": [
+        "Associate Justice"
+      ],
+      "institution": "Supreme Court of the United States",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/brett-m-kavanaugh.webp",
+      "lic": "public domain",
+      "credit": "The Collection of the Supreme Court of the United States, https://www.oyez.org/justices/brett_m_kavanaugh",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Associate_Justice_Brett_Kavanaugh_Official_Portrait.jpg",
+      "src": "https://www.supremecourt.gov/about/biographies.aspx",
+      "asof": "2027-01-01",
+      "line": "Associate Justice · Supreme Court of the United States · Washington, DC",
+      "al": [
+        "Brett Kavanaugh",
+        "Brett M Kavanaugh"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Supreme Court of the United States"
+    },
+    {
+      "id": "pf:amy-coney-barrett",
+      "n": "Amy Coney Barrett",
+      "title": "Associate Justice",
+      "titles": [
+        "Associate Justice"
+      ],
+      "institution": "Supreme Court of the United States",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/amy-coney-barrett.webp",
+      "lic": "CC BY 4.0",
+      "credit": "Rachel Malehorn, Direct link, smugmug.com",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Amy_Coney_Barrett.jpg",
+      "src": "https://www.supremecourt.gov/about/biographies.aspx",
+      "asof": "2027-01-01",
+      "line": "Associate Justice · Supreme Court of the United States · Washington, DC",
+      "al": [
+        "Amy Barrett"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Supreme Court of the United States"
+    },
+    {
+      "id": "pf:ketanji-brown-jackson",
+      "n": "Ketanji Brown Jackson",
+      "title": "Associate Justice",
+      "titles": [
+        "Associate Justice"
+      ],
+      "institution": "Supreme Court of the United States",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/ketanji-brown-jackson.webp",
+      "lic": "public domain",
+      "credit": "Fred Schilling / United States Supreme Court, https://www.oyez.org/justices/ketanji_brown_jackson",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Ketanji_Brown_Jackson_official_SCOTUS_portrait.jpg",
+      "src": "https://www.supremecourt.gov/about/biographies.aspx",
+      "asof": "2027-01-01",
+      "line": "Associate Justice · Supreme Court of the United States · Washington, DC",
+      "al": [
+        "Ketanji Jackson",
+        "KBJ"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Supreme Court of the United States"
+    },
+    {
+      "id": "pf:kevin-warsh",
+      "n": "Kevin Warsh",
+      "title": "Chairman",
+      "titles": [
+        "Chairman"
+      ],
+      "institution": "Board of Governors of the Federal Reserve System",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/kevin-warsh.webp",
+      "lic": "public domain",
+      "credit": "Federalreserve, https://www.flickr.com/photos/federalreserve/55341882470/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Kevin_M._Warsh_%28cropped%292.jpg",
+      "src": "https://www.federalreserve.gov/aboutthefed/bios/board/warsh.htm",
+      "asof": "2027-01-02",
+      "line": "Chairman · Board of Governors of the Federal Reserve System · Washington, DC",
+      "al": [
+        "Kevin M. Warsh",
+        "Fed Chair Warsh",
+        "Federal Reserve Chair"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Board of Governors of the Federal Reserve System"
+    },
+    {
+      "id": "pf:philip-jefferson",
+      "n": "Philip N. Jefferson",
+      "title": "Vice Chair",
+      "titles": [
+        "Vice Chair"
+      ],
+      "institution": "Board of Governors of the Federal Reserve System",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/philip-jefferson.webp",
+      "lic": "public domain",
+      "credit": "Federal Reserve Board, https://www.federalreserve.gov/aboutthefed/bios/board/jefferson.htm",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Jefferson_Philip_BDM_June_16_22-091_8x10_(52247534443).jpg",
+      "src": "https://www.federalreserve.gov/aboutthefed/bios/board/jefferson.htm",
+      "asof": "2027-01-02",
+      "line": "Vice Chair · Board of Governors of the Federal Reserve System · Washington, DC",
+      "al": [
+        "Philip Jefferson",
+        "Phil Jefferson"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Board of Governors of the Federal Reserve System"
+    },
+    {
+      "id": "pf:michelle-bowman",
+      "n": "Michelle W. Bowman",
+      "title": "Vice Chair for Supervision",
+      "titles": [
+        "Vice Chair for Supervision"
+      ],
+      "institution": "Board of Governors of the Federal Reserve System",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/michelle-bowman.webp",
+      "lic": "public domain",
+      "credit": "U.S. Federal Reserve, https://www.federalreserve.gov/aboutthefed/bios/board/bowman.htm",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Michelle_Bowman.jpg",
+      "src": "https://www.federalreserve.gov/aboutthefed/bios/board/bowman.htm",
+      "asof": "2027-01-02",
+      "line": "Vice Chair for Supervision · Board of Governors of the Federal Reserve System · Washington, DC",
+      "al": [
+        "Michelle Bowman"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Board of Governors of the Federal Reserve System"
+    },
+    {
+      "id": "pf:christopher-waller",
+      "n": "Christopher J. Waller",
+      "title": "Governor",
+      "titles": [
+        "Governor"
+      ],
+      "institution": "Board of Governors of the Federal Reserve System",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/christopher-waller.webp",
+      "lic": "public domain",
+      "credit": "Federal Reserve Board, https://www.federalreserve.gov/aboutthefed/bios/board/waller.htm",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Christopher_J._Waller,_Federal_Reserve_Governor.jpg",
+      "src": "https://www.federalreserve.gov/aboutthefed/bios/board/waller.htm",
+      "asof": "2027-01-02",
+      "line": "Governor · Board of Governors of the Federal Reserve System · Washington, DC",
+      "al": [
+        "Christopher Waller",
+        "Chris Waller"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Board of Governors of the Federal Reserve System"
+    },
+    {
+      "id": "pf:lisa-cook",
+      "n": "Lisa D. Cook",
+      "title": "Governor",
+      "titles": [
+        "Governor"
+      ],
+      "institution": "Board of Governors of the Federal Reserve System",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/lisa-cook.webp",
+      "lic": "public domain",
+      "credit": "Federal Reserve Board, https://www.federalreserve.gov/aboutthefed/bios/board/cook.htm",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Lisa_D._Cook,_Federal_Reserve_Governor.jpg",
+      "src": "https://www.federalreserve.gov/aboutthefed/bios/board/cook.htm",
+      "asof": "2027-01-02",
+      "line": "Governor · Board of Governors of the Federal Reserve System · Washington, DC",
+      "al": [
+        "Lisa Cook"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Board of Governors of the Federal Reserve System"
+    },
+    {
+      "id": "pf:michael-barr",
+      "n": "Michael S. Barr",
+      "title": "Governor",
+      "titles": [
+        "Governor"
+      ],
+      "institution": "Board of Governors of the Federal Reserve System",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/michael-barr.webp",
+      "lic": "public domain",
+      "credit": "Federal Reserve Board, https://www.federalreserve.gov/aboutthefed/bios/board/barr.htm",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Michael_S._Barr,_Federal_Reserve_Member.jpg",
+      "src": "https://www.federalreserve.gov/aboutthefed/bios/board/barr.htm",
+      "asof": "2027-01-02",
+      "line": "Governor · Board of Governors of the Federal Reserve System · Washington, DC",
+      "al": [
+        "Michael Barr",
+        "Michael S Barr"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Board of Governors of the Federal Reserve System"
+    },
+    {
+      "id": "pf:stephen-miller",
+      "n": "Stephen Miller",
+      "title": "White House Chief of Staff",
+      "titles": [
+        "White House Chief of Staff"
+      ],
+      "institution": "The White House",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/stephen-miller.webp",
+      "lic": "public domain",
+      "credit": "The White House, https://commons.wikimedia.org/wiki/File:Stephen_Miller_July_2025.jpg",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Stephen_Miller_July_2025.jpg",
+      "src": "https://www.whitehouse.gov/releases/2026/11/president-trump-names-stephen-miller-as-33rd-white-house-chief-of-staff/",
+      "asof": "2027-01-02",
+      "line": "White House Chief of Staff · The White House · Washington, DC",
+      "al": [
+        "Stephen Miller Chief of Staff"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "The White House"
+    },
+    {
+      "id": "pf:mike-waltz",
+      "n": "Mike Waltz",
+      "title": "U.S. Representative to the United Nations",
+      "titles": [
+        "U.S. Representative to the United Nations"
+      ],
+      "institution": "United States Mission to the United Nations",
+      "location": "New York, NY",
+      "st": "NY",
+      "sf": "36",
+      "th": "/img/people/public/mike-waltz.webp",
+      "lic": "public domain",
+      "credit": "United States Mission to the United Nations, https://usun.usmission.gov/ambassador-michael-waltz/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Mike_Waltz_as_the_U.S._ambassador_to_the_United_Nations.jpg",
+      "src": "https://usun.usmission.gov/ambassador-michael-waltz/",
+      "asof": "2027-01-02",
+      "line": "U.S. Representative to the United Nations · United States Mission to the United Nations · New York, NY",
+      "al": [
+        "Michael Waltz",
+        "Ambassador Mike Waltz"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "United States Mission to the United Nations"
+    },
+    {
+      "id": "pf:dan-caine",
+      "n": "Dan Caine",
+      "title": "Chairman of the Joint Chiefs of Staff",
+      "titles": [
+        "Chairman of the Joint Chiefs of Staff"
+      ],
+      "institution": "Joint Chiefs of Staff",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/dan-caine.webp",
+      "lic": "public domain",
+      "credit": "U.S. Department of Defense, https://www.jcs.mil/Leadership/Article-View/Article/1974872/gen-dan-caine/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:General_John_D._Caine.jpg",
+      "src": "https://www.jcs.mil/Leadership/Article-View/Article/1974872/gen-dan-caine/",
+      "asof": "2027-01-02",
+      "line": "Chairman of the Joint Chiefs of Staff · Joint Chiefs of Staff · Washington, DC",
+      "al": [
+        "John D. Caine",
+        "General Dan Caine"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Joint Chiefs of Staff"
+    },
+    {
+      "id": "pf:christopher-mahoney",
+      "n": "Christopher J. Mahoney",
+      "title": "Vice Chairman of the Joint Chiefs of Staff",
+      "titles": [
+        "Vice Chairman of the Joint Chiefs of Staff"
+      ],
+      "institution": "Joint Chiefs of Staff",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/christopher-mahoney.webp",
+      "lic": "public domain",
+      "credit": "U.S. Marine Corps, https://www.jcs.mil/Leadership/Article-View/Article/2022515/gen-christopher-j-mahoney/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Gen_Christopher_J._Mahoney_(2).jpg",
+      "src": "https://www.jcs.mil/Leadership/Article-View/Article/2022515/gen-christopher-j-mahoney/",
+      "asof": "2027-01-02",
+      "line": "Vice Chairman of the Joint Chiefs of Staff · Joint Chiefs of Staff · Washington, DC",
+      "al": [
+        "Christopher Mahoney",
+        "Gen. Christopher J. Mahoney"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "Joint Chiefs of Staff"
+    },
+    {
+      "id": "pf:christopher-laneve",
+      "n": "Christopher C. LaNeve",
+      "title": "Acting Chief of Staff of the Army",
+      "titles": [
+        "Acting Chief of Staff of the Army"
+      ],
+      "institution": "U.S. Army",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/christopher-laneve.webp",
+      "lic": "public domain",
+      "credit": "U.S. Army, https://www.army.mil/article/297616/from_the_army_acquisition_executive_how_the_army_fights_must_shape_how_the_army_acquires",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Christopher_C._LaNeve_(2).jpg",
+      "src": "https://www.army.mil/article/297616/from_the_army_acquisition_executive_how_the_army_fights_must_shape_how_the_army_acquires",
+      "asof": "2027-01-02",
+      "line": "Acting Chief of Staff of the Army · U.S. Army · Washington, DC",
+      "al": [
+        "Christopher LaNeve",
+        "Gen. Christopher C. LaNeve"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "U.S. Army"
+    },
+    {
+      "id": "pf:daryl-caudle",
+      "n": "Daryl Caudle",
+      "title": "Chief of Naval Operations",
+      "titles": [
+        "Chief of Naval Operations"
+      ],
+      "institution": "U.S. Navy",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/daryl-caudle.webp",
+      "lic": "public domain",
+      "credit": "U.S. Navy, https://www.navy.mil/Leadership/Flag-Officer-Biographies/Article/2236204/admiral-daryl-caudle/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:ADM_Daryl_L._Caudle_(2).jpg",
+      "src": "https://www.navy.mil/Leadership/Flag-Officer-Biographies/Article/2236204/admiral-daryl-caudle/",
+      "asof": "2027-01-02",
+      "line": "Chief of Naval Operations · U.S. Navy · Washington, DC",
+      "al": [
+        "Daryl L. Caudle",
+        "Admiral Daryl Caudle"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "U.S. Navy"
+    },
+    {
+      "id": "pf:kenneth-wilsbach",
+      "n": "Kenneth S. Wilsbach",
+      "title": "Chief of Staff of the Air Force",
+      "titles": [
+        "Chief of Staff of the Air Force"
+      ],
+      "institution": "U.S. Air Force",
+      "location": "Arlington, VA",
+      "st": "VA",
+      "sf": "51",
+      "th": "/img/people/public/kenneth-wilsbach.webp",
+      "lic": "public domain",
+      "credit": "U.S. Air Force, https://www.af.mil/About-Us/Biographies/Display/Article/108478/kenneth-s-wilsbach/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Gen_Kenneth_S._Wilsbach_(4).jpg",
+      "src": "https://www.af.mil/About-Us/Biographies/Display/Article/108478/kenneth-s-wilsbach/",
+      "asof": "2027-01-02",
+      "line": "Chief of Staff of the Air Force · U.S. Air Force · Arlington, VA",
+      "al": [
+        "Kenneth Wilsbach",
+        "Ken Wilsbach"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "U.S. Air Force"
+    },
+    {
+      "id": "pf:eric-smith",
+      "n": "Eric M. Smith",
+      "title": "Commandant of the Marine Corps",
+      "titles": [
+        "Commandant of the Marine Corps"
+      ],
+      "institution": "U.S. Marine Corps",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/eric-smith.webp",
+      "lic": "public domain",
+      "credit": "U.S. Marine Corps, https://www.cmc.marines.mil/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Eric_M._Smith_(2).jpg",
+      "src": "https://www.cmc.marines.mil/",
+      "asof": "2027-01-02",
+      "line": "Commandant of the Marine Corps · U.S. Marine Corps · Washington, DC",
+      "al": [
+        "Eric Smith",
+        "General Eric M. Smith"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "U.S. Marine Corps"
+    },
+    {
+      "id": "pf:douglas-schiess",
+      "n": "Douglas A. Schiess",
+      "title": "Chief of Space Operations",
+      "titles": [
+        "Chief of Space Operations"
+      ],
+      "institution": "U.S. Space Force",
+      "location": "Arlington, VA",
+      "st": "VA",
+      "sf": "51",
+      "th": "/img/people/public/douglas-schiess.webp",
+      "lic": "public domain",
+      "credit": "U.S. Space Force, https://www.spaceforce.mil/DesktopModules/ArticleCS/Print.aspx?Article=3027628&ModuleId=924&PortalId=2",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Maj_Gen_Douglas_A._Schiess.jpg",
+      "src": "https://www.spaceforce.mil/DesktopModules/ArticleCS/Print.aspx?Article=3027628&ModuleId=924&PortalId=2",
+      "asof": "2027-01-02",
+      "line": "Chief of Space Operations · U.S. Space Force · Arlington, VA",
+      "al": [
+        "Douglas Schiess",
+        "Doug Schiess"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "U.S. Space Force"
+    },
+    {
+      "id": "pf:steven-nordhaus",
+      "n": "Steven S. Nordhaus",
+      "title": "Chief of the National Guard Bureau",
+      "titles": [
+        "Chief of the National Guard Bureau"
+      ],
+      "institution": "National Guard Bureau",
+      "location": "Washington, DC",
+      "st": "DC",
+      "sf": "11",
+      "th": "/img/people/public/steven-nordhaus.webp",
+      "lic": "public domain",
+      "credit": "U.S. National Guard, https://www.nationalguard.mil/Leadership/CNGB/",
+      "psrc": "https://commons.wikimedia.org/wiki/File:Gen_Steven_S._Nordhaus.jpg",
+      "src": "https://www.nationalguard.mil/Leadership/CNGB/",
+      "asof": "2027-01-02",
+      "line": "Chief of the National Guard Bureau · National Guard Bureau · Washington, DC",
+      "al": [
+        "Steven Nordhaus"
+      ],
+      "o": [
+        "public"
+      ],
+      "srcn": "National Guard Bureau"
+    }
+  ]
+}
