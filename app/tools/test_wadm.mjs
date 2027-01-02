@@ -27,7 +27,7 @@ assert.equal(lstatSync(join(pub, wadmName)).isSymbolicLink(), false);
 assert.equal(createHash("md5").update(readFileSync(join(pub, wadmName))).digest("hex"), "60c70c1416c04b38e3629cbee270d44c");
 assert.match(html, /<!-- dex362 -->/);
 assert.match(app, /Qo="dex362"/);
-assert.match(html, /<script src="\/app\.dex362\.19bcbfc4ac06d5114483593ce257a1cd\.js"><\/script>\n<script src="\/wadm\.dex279\.60c70c1416c04b38e3629cbee270d44c\.js" defer><\/script>/);
+assert.match(html, /<script src="\/app\.dex362\.57b727372a0a0c167d9b2d19614fbb1b\.js"><\/script>\n<script src="\/wadm\.dex279\.60c70c1416c04b38e3629cbee270d44c\.js" defer><\/script>/);
 assert.match(wadm, /function needIndex\(\)/, "BUG-010 skips the index on a US/Canada-only view");
 assert.match(wadm, /const REGIONS = \["europe", "north_america", "south_america"\]/);
 assert.match(app, /ca-cd:/, "Canada census-division ids stay in the app");

@@ -204,6 +204,23 @@ mkdir -p "$STAGE/img/cand"
 find "$STAGE/img/cand" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
 cp -a "$ROOT/app/public/img/cand/." "$STAGE/img/cand/"
 cp "$ROOT/app/public/cand-photos.json" "$STAGE/cand-photos.json"
+# Directory public figures. The catalog and 120x150 portraits are committed.
+if [ ! -f "$ROOT/app/public/public-figures.json" ]; then
+  echo "missing public figures: $ROOT/app/public/public-figures.json" >&2
+  exit 1
+fi
+cp "$ROOT/app/public/public-figures.json" "$STAGE/public-figures.json"
+if [ ! -d "$ROOT/app/public/img/people/public" ]; then
+  echo "missing public figure portraits: $ROOT/app/public/img/people/public" >&2
+  exit 1
+fi
+mkdir -p "$STAGE/img/people/public"
+cp -a "$ROOT/app/public/img/people/public/." "$STAGE/img/people/public/"
+nfig=$(find "$STAGE/img/people/public" -name '*.webp' -type f | wc -l)
+if [ "$nfig" -lt 46 ]; then
+  echo "public figure portrait copy looks short: $nfig webps" >&2
+  exit 1
+fi
 if grep -q 'Accept-Ranges:' "$STAGE/_headers"; then
   echo "_headers still advertises Accept-Ranges after copy" >&2
   exit 1

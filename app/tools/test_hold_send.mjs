@@ -21,7 +21,7 @@ const { chromium, webkit } = require("playwright");
 assert.match(app, /Qo="dex362"/);
 assert.match(html, /<!-- dex362 -->/);
 assert.match(html, /<title>Ultredex<\/title>/);
-assert.equal(readFileSync(join(pub, "app.dex362.19bcbfc4ac06d5114483593ce257a1cd.js")).includes('Qo="dex362"'), true);
+assert.equal(readFileSync(join(pub, "app.dex362.d44e33258ff7e0697374e328551fbb6f.js")).includes('Qo="dex362"'), true);
 assert.equal(app.split("function udxSavedHold(").length - 1, 1, "one hold function");
 assert.equal(app.includes("function udxHoldArm("), false, "no second hold function");
 const holdFn = app.slice(app.indexOf("function udxSavedHold()"), app.indexOf("\nudxSavedHold();"));
@@ -293,8 +293,15 @@ async function run(browserType) {
     await page.waitForFunction(() => document.getElementById("profile").hidden && !document.body.dataset.ready || document.getElementById("profile").hidden, null, { timeout: 8000 });
 
     await page.evaluate(() => window.__udxSheet(false));
-    await page.evaluate(`(() => { document.getElementById("dexLyrBtn").click(); document.querySelector('#dexLyr .opt[data-ly="dots"]').click(); window.__udxEt("42"); const dim=document.getElementById("dexLyrDim"); if(dim) dim.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,cancelable:true})); })()`);
-    await page.waitForFunction(() => window.__dexLayer === "dots" && window.__pts && window.__pts._d && window.__pts._d.n > 0, null, { timeout: 25000 });
+    await page.evaluate(`(() => { document.getElementById("dexLyrBtn").click(); document.querySelector('#dexLyr .opt[data-ly="dots"]').click(); window.__udxSetParent("wikidata:Q38076"); window.__udxEt("42"); const dim=document.getElementById("dexLyrDim"); if(dim) dim.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,cancelable:true})); })()`);
+    await page.waitForFunction(() => {
+      const c = window.__dexCheck && window.__dexCheck();
+      const d = window.__dexDots;
+      return window.__dexLayer === "dots" && c && c.list && c.list.length === 1 && c.list[0] === "wikidata:Q38076"
+        && d && d.loaded && d.loaded.includes("42") && d.n > 0 && window.__pts && window.__pts._d && Array.isArray(window.__pts._d.seg) && window.__pts._d.seg.length === 1 && window.__pts._d.seg[0].st === "42"
+        && window.__pts && window.__pts._d && window.__pts._d.n === d.n && window.__pts.stat().painted > 0 && window.__map && window.__map.getZoom() >= 6;
+    }, null, { timeout: 25000 });
+    await page.evaluate(() => window.__udxSheet(false));
     const spot = await page.evaluate(() => new Promise((resolve, reject) => {
       const map = window.__map;
       const d = window.__pts._d;

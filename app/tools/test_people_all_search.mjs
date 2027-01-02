@@ -75,7 +75,7 @@ gt = true;
 }
 
 assert.match(app, /i\.view==="people"\|\|t&&t\.udxPerson/);
-assert.match(app, /e\.here=e\.here\.filter\(a=>!J\.some\(b=>b\.i===a\.i\)\)/);
+assert.match(app, /e\.here=e\.here\.filter\(a=>!udxSeen\.has\(a\.i\)\)/);
 assert.match(app, /udxAllPeople\(udxListed\(!1\)\)/);
 assert.match(app, /if\(!ua\(\)\|\|!i\.dex&&!i\.topic\)i\.q\.trim\(\)\.length<2\|\|uvCands\(\)/);
 assert.match(app, /typeof i<"u"&&i\.q&&i\.q\.trim\(\)&&\(qu\(\),U&&Du\(\)\)/);
