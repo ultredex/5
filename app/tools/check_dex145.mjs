@@ -14,19 +14,19 @@ const pub = join(dirname(fileURLToPath(import.meta.url)), "../public");
 
 const files = {
   "app.js": {
-    bytes: 519994,
-    sha256: "2ea96452167d7533265d0cd69ceda64709a79db799e34d6bcad96b0ac46bd075",
-    blake3: "56c8b7bb6c0af09b508ac484d4657399",
+    bytes: 520577,
+    sha256: "07d92ce1c1de889f0a348264d4a54a53b37aa97565ae78b5c8e299a19b768a27",
+    blake3: "bb4550044a8eb79726d7686c262b5813",
   },
   "app.css": {
-    bytes: 130043,
-    sha256: "fe518e85a2dd78101e635c53af546d15f6005a14a4d40bc76d3c73ed7a5ceee4",
-    blake3: "512d6f1e39f3ba582a212a40e57914e6",
+    bytes: 130582,
+    sha256: "8fa3980dc40aa75f634051c100b72499e409d294638da965eaba0e04f2728695",
+    blake3: "51fbc569fada0f46b3100c33ea5329eb",
   },
   "index.html": {
     bytes: 7938,
-    sha256: "2271cb1c97b1ba2e88140bddbf49e9f3452e1c21960e9f1d92509ed20f75772a",
-    blake3: "475286177e2d031d7b48fea3b791ee76",
+    sha256: "c7ddb306eb04f62aebf718e184a5b214a86198c966007b9aa4a8f9966ff7919c",
+    blake3: "0875dc889bbe3b8511df14f3aef35b84",
   },
   "candidates.json": {
     bytes: 202642,
@@ -46,14 +46,8 @@ const files = {
 };
 
 const links = {
-  "app.dex362.56290d80acee1438311dd43fc511cd63.js": {
-    bytes: 440480,
-    sha256: "e1d3f3b47d1d8bcecfb540b059e8cc2c56096c8bf77c98b2051ce8948a7bd617",
-  },
-  "app.dex361.58216fcb59d37c8cdbdf8fb579360406.css": {
-    bytes: 97817,
-    sha256: "c0578864e681009ab9c3142b415b37145e69cff84032a4fe333fee31c3c1f021",
-  },
+  "app.dex362.af638a63c0310782161af0dc011e9da4.js": { bytes: 440782, sha256: "c4cb55e31ab247ed04a2ae2d2d01c2e4c7a7c7ac325e905d32fc05fcfd67d338" },
+  "app.dex361.6d42d4231e030d7f3992842106edbe44.css": { bytes: 98281, sha256: "5eca8522257738189de1a8c00c67960ac5c2ed4ecaf87111cd3f1d8096560686" },
 };
 
 // Boot reads the page is allowed to keep. Everything else under these
