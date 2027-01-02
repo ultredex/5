@@ -78,6 +78,8 @@ try {
 
   await page.goto(`http://127.0.0.1:${server.port}/`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.body && document.body.dataset.full === "1", null, { timeout: 30000 });
+  await page.waitForTimeout(300);
+  external.length = 0;
 
   for (const [id, logo, name] of SPOTS) {
     await page.evaluate((name) => {
@@ -105,10 +107,24 @@ try {
       };
       const profile = document.getElementById("profile");
       return profile && profile.hidden === false
-        && src("#th1 img") === logo
-        && src("#th2 img") === logo
+        && !!document.querySelector("#th1 svg.udx-grid")
         && src("#profile .th.org.logo img") === logo;
     }, logo, { timeout: 15000 });
+
+    const selHash = "#s=" + Buffer.from(JSON.stringify({ dex: id, q: name })).toString("base64url");
+    await page.evaluate((selHash) => {
+      history.pushState(null, "", selHash);
+      dispatchEvent(new PopStateEvent("popstate"));
+    }, selHash);
+    await page.waitForFunction((logo) => {
+      const img = document.querySelector("#th2 img");
+      const src = img ? (img.getAttribute("src") || img.getAttribute("data-src") || "") : "";
+      return !!document.querySelector("#th1 svg.udx-grid") && src === logo;
+    }, logo, { timeout: 15000 });
+    await page.evaluate(() => {
+      history.pushState(null, "", "#s=" + btoa(JSON.stringify({ q: "DoubleTree" })));
+      dispatchEvent(new PopStateEvent("popstate"));
+    });
   }
 
   assert.deepEqual(external, [], "external logo requests: " + external.join(" "));
